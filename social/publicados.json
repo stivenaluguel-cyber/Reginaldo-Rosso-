@@ -574,5 +574,21 @@
   "cidade": "SAO JOSE",
   "desconto": 42,
   "com_foto": true
+ },
+ {
+  "data": "2026-11-28",
+  "uf": "RS",
+  "id": "8444425488714",
+  "cidade": "SAPUCAIA DO SUL",
+  "desconto": 51,
+  "com_foto": false
+ },
+ {
+  "data": "2026-11-28",
+  "uf": "SC",
+  "id": "8444420114506",
+  "cidade": "ARAQUARI",
+  "desconto": 77,
+  "com_foto": false
  }
 ]
