@@ -606,5 +606,21 @@
   "cidade": "CHAPECO",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2026-11-30",
+  "uf": "RS",
+  "id": "10211723",
+  "cidade": "SANTA CRUZ DO SUL",
+  "desconto": 54,
+  "com_foto": false
+ },
+ {
+  "data": "2026-11-30",
+  "uf": "SC",
+  "id": "1444418848397",
+  "cidade": "MORRO DA FUMACA",
+  "desconto": 39,
+  "com_foto": false
  }
 ]
