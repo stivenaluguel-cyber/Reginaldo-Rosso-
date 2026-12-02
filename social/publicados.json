@@ -622,5 +622,21 @@
   "cidade": "MORRO DA FUMACA",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-02",
+  "uf": "RS",
+  "id": "10178537",
+  "cidade": "RIO GRANDE",
+  "desconto": 59,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-02",
+  "uf": "SC",
+  "id": "8444433765497",
+  "cidade": "LAGES",
+  "desconto": 39,
+  "com_foto": false
  }
 ]
