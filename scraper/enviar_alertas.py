@@ -20,6 +20,7 @@ Executado pelo workflow .github/workflows/alertas-leiloes.yml (cron a cada 30min
 """
 
 import os, sys, json, logging, requests
+from html import escape
 from datetime import datetime, timezone, timedelta
 from contextlib import contextmanager
 import psycopg2
@@ -166,7 +167,7 @@ def brl(valor):
 
 
 def html_email(alerta, imovel, urgencia):
-    nome = alerta["nome"]
+    nome = escape(str(alerta["nome"]))
     cidade = imovel.get("cidade", "")
     bairro = imovel.get("bairro", "")
     uf = imovel.get("uf", "RS")
@@ -236,6 +237,7 @@ def html_email(alerta, imovel, urgencia):
 
 def html_notif_lead(alerta):
     """Email de notificacao de novo lead para os gestores."""
+    alerta = {k: escape(str(v if v is not None else "")) for k, v in alerta.items()}
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"></head>
 <body style="font-family:Arial,sans-serif;padding:24px;">
@@ -270,10 +272,10 @@ def enviar_email(destinatario, assunto, html_body):
         if resp.status_code in (200, 201):
             return True
         else:
-            logger.error(f"Resend erro {resp.status_code}: {resp.text[:200]}")
+            logger.error(f"Resend erro {resp.status_code}")
             return False
     except Exception as e:
-        logger.error(f"Excecao ao enviar email: {e}")
+        logger.error(f"Excecao ao enviar email: {type(e).__name__}")
         return False
 
 
@@ -311,7 +313,7 @@ def notificar_novos_leads():
             headers = supabase_headers()
             headers["Prefer"] = "return=minimal"
             requests.patch(patch_url, headers=headers, json={"notificado": True}, timeout=15)
-            logger.info(f"Lead notificado: {alerta['nome']} ({alerta['email']})")
+            logger.info(f"Lead notificado: alerta {alerta['id']}")
         else:
             logger.warning(f"Falha ao notificar lead {alerta['id']}")
 
@@ -383,10 +385,10 @@ def main():
             if ok:
                 marcar_enviado(alerta["id"], campo)
                 enviados += 1
-                logger.info(f"[{urgencia}] Enviado para {alerta['email']} (imovel {alerta['imovel_id']})")
+                logger.info(f"[{urgencia}] Enviado: alerta {alerta['id']} (imovel {alerta['imovel_id']})")
             else:
                 erros += 1
-                logger.error(f"[{urgencia}] Falha ao enviar para {alerta['email']}")
+                logger.error(f"[{urgencia}] Falha ao enviar: alerta {alerta['id']}")
 
     logger.info(f"Concluido: {enviados} e-mails enviados, {erros} erros.")
 

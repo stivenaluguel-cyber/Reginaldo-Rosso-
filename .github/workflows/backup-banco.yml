@@ -9,6 +9,9 @@ concurrency:
   group: backup-banco
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   backup:
     name: Backup Neon (imoveis_caixa) + Supabase (alertas_leilao)
@@ -70,7 +73,6 @@ jobs:
           echo "Registros exportados no JSON: ${COUNT_JSON}"
           if [ "$COUNT_JSON" -lt 0 ]; then
             echo "ERRO: resposta do Supabase nao e uma lista JSON valida (possivel erro de autenticacao)."
-            cat "$JSON_FILE"
             exit 1
           fi
 
@@ -85,12 +87,21 @@ jobs:
             exit 1
           fi
 
-      - name: Enviar artifacts (retencao 90 dias, NAO commitado no repo)
+      - name: Cifrar backup
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -o pipefail
+          test -n "$BACKUP_PASSPHRASE" || { echo "ERRO: secret BACKUP_PASSPHRASE ausente"; exit 1; }
+          tar -cf - "imoveis_caixa_${DATA}.dump" "alertas_leilao_${DATA}.json" \
+            | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+                  --symmetric --cipher-algo AES256 -o "backup_${DATA}.tar.gpg" 3<<<"$BACKUP_PASSPHRASE"
+          rm -f "imoveis_caixa_${DATA}.dump" "alertas_leilao_${DATA}.json"
+
+      - name: Enviar artifact cifrado (retencao 30 dias)
         uses: actions/upload-artifact@v4
         with:
           name: backup-banco-${{ github.run_id }}
-          path: |
-            imoveis_caixa_*.dump
-            alertas_leilao_*.json
-          retention-days: 90
+          path: backup_*.tar.gpg
+          retention-days: 30
           if-no-files-found: error

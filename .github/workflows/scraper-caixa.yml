@@ -138,10 +138,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX_CADEIA: "25"
+          INPUT_CADEIA: ${{ github.event.inputs.cadeia_num }}
+          INPUT_FILA_ANT: ${{ github.event.inputs.fila_anterior }}
         run: |
           FILA="${{ steps.pipeline.outputs.fila_restante }}"
-          CADEIA="${{ github.event.inputs.cadeia_num }}"
-          FILA_ANT="${{ github.event.inputs.fila_anterior }}"
+          CADEIA="$INPUT_CADEIA"
+          FILA_ANT="$INPUT_FILA_ANT"
           if [ -z "$CADEIA" ]; then CADEIA=1; fi
           if [ -z "$FILA" ]; then FILA=0; fi
           echo "[cadeia] elo=$CADEIA | fila_restante=$FILA | fila_anterior=${FILA_ANT:-n/a} | max=$MAX_CADEIA"

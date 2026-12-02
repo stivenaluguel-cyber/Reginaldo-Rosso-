@@ -847,7 +847,7 @@ track.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX
 for(var k=0;k<slides.length;k++){(function(im){if(im.complete)return;var done=false;im.addEventListener("load",function(){done=true;});im.addEventListener("error",function(){done=true;});setTimeout(function(){if(!done&&!im.complete){im.style.display="none";}},6000);})(slides[k]);}
 })();</script>` : `<div class="ph">
 <div class="pholder">${esc(i.tipo)}</div>
-<img src="${foto}" alt="${esc(titulo)}" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+<img src="${esc(foto)}" alt="${esc(titulo)}" referrerpolicy="no-referrer" onerror="this.style.display='none'">
 <span class="uf">${esc(i.uf)}</span>
 ${i.desconto>0?'<span class="off">'+Math.round(i.desconto)+'% OFF</span>':""}
 </div>

@@ -72,12 +72,14 @@ jobs:
       - name: Reconciliar
         run: |
           cd scraper
-          if [ "${{ inputs.indisponiveis }}" = "true" ]; then
-            python reconciliar_ativos.py --indisponiveis --limite "${{ inputs.limite }}"
+          if [ "$INDISPONIVEIS" = "true" ]; then
+            python reconciliar_ativos.py --indisponiveis --limite "$LIMITE"
           else
             python reconciliar_ativos.py
           fi
         env:
+          INDISPONIVEIS: ${{ inputs.indisponiveis }}
+          LIMITE: ${{ inputs.limite }}
           PYTHONUNBUFFERED: "1"
 
       - name: Gerar paginas HTML

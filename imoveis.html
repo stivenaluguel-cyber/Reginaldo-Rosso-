@@ -754,7 +754,7 @@ function labelTipo(i){
       const el=document.createElement("article");
       el.className="card";
       const foto=fotoDe(i);
-      const img = foto ? `<img src="${foto}" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'">` : "";
+      const img = foto ? `<img src="${esc(foto)}" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'">` : "";
       el.innerHTML=`
         <div class="pholder"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c6a052" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg><span style="font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4a6a8a">${labelTipo(i)}</span></div>
         ${img}
@@ -845,7 +845,7 @@ ${badgeFlagHTML(i)}
 
     sheet.innerHTML=`
       <div class="sheet__img">
-        ${foto?`<img src="${foto}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'">`:""}
+        ${foto?`<img src="${esc(foto)}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'">`:""}
         <button class="sheet__x" id="mx" aria-label="Fechar">×</button>
       </div>
       <div class="sheet__body">
@@ -859,7 +859,7 @@ ${badgeFlagHTML(i)}
         ${i.descricao?`<div class="sheet__desc"><b style="color:var(--ink)">Descrição:</b> ${esc(i.descricao)}</div>`:""}
         <div class="sheet__cta">
           <a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px" aria-hidden="true" focusable="false"><path d="M.06 24l1.68-6.16A11.9 11.9 0 01.16 11.9C.16 5.34 5.5 0 12.06 0a11.8 11.8 0 018.4 3.49 11.8 11.8 0 013.48 8.4c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.7-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.4 1.59 5.45 0 9.9-4.43 9.9-9.88a9.86 9.86 0 00-9.88-9.9C6.6 1.98 2.16 6.42 2.16 11.9c0 2.22.65 3.88 1.74 5.62l-.99 3.62 3.75-.94zm11.38-5.46c-.07-.12-.27-.2-.57-.35s-1.76-.87-2.03-.97-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.65.07a8.1 8.1 0 01-2.38-1.47 9 9 0 01-1.65-2.05c-.17-.3 0-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52s-.67-1.6-.91-2.2c-.24-.58-.49-.5-.67-.5l-.57-.01c-.2 0-.52.07-.79.37s-1.04 1.01-1.04 2.46 1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.48.71.3 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42z"/></svg> Tenho interesse — falar no WhatsApp</a>
-          <a class="btn btn--ghost" href="${i.link||(BASE_CAIXA+i.id)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> Ver ficha oficial na Caixa</a>
+          <a class="btn btn--ghost" href="${esc(/^https:\/\//i.test(i.link||'')?i.link:(BASE_CAIXA+i.id))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg> Ver ficha oficial na Caixa</a>
           <a class="btn btn--ghost" href="/imovel/${i.id}.html"><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg> Ver página completa</a>
           <button class="btn btn--share" id="mshare"><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 14.5l5-5"/><path d="M11 7l1-1a3.5 3.5 0 015 5l-1 1"/><path d="M13 17l-1 1a3.5 3.5 0 01-5-5l1-1"/></svg> Compartilhar</button>
         </div>

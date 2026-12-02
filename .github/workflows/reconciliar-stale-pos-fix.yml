@@ -47,7 +47,8 @@ jobs:
         run: cd scraper && python -m playwright install --with-deps chromium
 
       - name: Rodar reconciliar_stale_pos_fix.py
-        run: cd scraper && python reconciliar_stale_pos_fix.py --excluir "${{ github.event.inputs.excluir }}"
+        run: cd scraper && python reconciliar_stale_pos_fix.py --excluir "$EXCLUIR"
         env:
+          EXCLUIR: ${{ github.event.inputs.excluir }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           PYTHONUNBUFFERED: "1"

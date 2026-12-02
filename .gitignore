@@ -8,3 +8,14 @@ scraper/logs/*.log
 
 # Node
 node_modules/
+
+.env
+.env.*
+!.env.example
+.claude/
+.claude-flow/
+.swarm/
+.DS_Store
+scraper/backups/
+*.dump
+_entrega_*/

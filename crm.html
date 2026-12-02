@@ -174,7 +174,7 @@ $('btnCodigo').addEventListener('click',async()=>{
   const email=$('loginEmail').value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return msg('Informe um e-mail válido.');
   $('btnCodigo').disabled=true;msg('');
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/crm.html'}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+'/crm.html'}});
   $('btnCodigo').disabled=false;
   if(error)return msg(/rate|limit|seconds/i.test(error.message)?'Muitas tentativas. Aguarde um minuto e tente de novo.':'Não foi possível enviar: '+error.message);
   $('passo1').hidden=true;$('passo2').hidden=false;$('loginTxt').textContent='Enviamos o acesso para '+email+'. Confira também a caixa de spam.';
@@ -284,7 +284,7 @@ async function abrir(id){
     el('div',{class:'row'},
       l.telefone?el('a',{class:'btn wa',href:'https://wa.me/'+waNum(l.telefone)+'?text='+encodeURIComponent(txtWa),target:'_blank',rel:'noopener',text:'WhatsApp',onclick:()=>{nota(l.id,'whatsapp',nomeUser+' abriu conversa no WhatsApp.');if(l.etapa==='novo')mudarEtapa(l.id,'contatado');}}):null,
       l.telefone?el('a',{class:'btn sec',href:'tel:+'+waNum(l.telefone),text:'Ligar'}):null,
-      l.email?el('a',{class:'btn sec',href:'mailto:'+l.email,text:'E-mail'}):null,
+      l.email?el('a',{class:'btn sec',href:'mailto:'+encodeURIComponent(l.email).replace(/%40/g,'@'),text:'E-mail'}):null,
       l.imovel_id?el('a',{class:'btn sec',href:'/imovel/'+encodeURIComponent(l.imovel_id)+'.html',target:'_blank',text:'Ver imóvel'}):null),
     el('div',{class:'grid2'},...info.filter(i=>i[1]).map(([t,v])=>el('div',{},el('span',{text:t}),el('b',{text:String(v)})))),
     el('label',{class:'l',text:'Etapa'}),sel,

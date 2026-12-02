@@ -289,9 +289,11 @@ function ordenar(arr){
   return arr;
 }
 
+function escH(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
 function celStatus(r){
   var cls = r.isSaida ? "saiu" : "disp";
-  return '<span class="badge-status ' + cls + '">' + r.status + '</span>';
+  return '<span class="badge-status ' + cls + '">' + escH(r.status) + '</span>';
 }
 
 function render(){
@@ -304,9 +306,9 @@ function render(){
     for(var k=0;k<arr.length;k++){
       var r = arr[k];
       html += "<tr>";
-      html += '<td><a href="/imovel/' + r.codigo + '.html" target="_blank" rel="noopener">' + r.codigo + '</a></td>';
-      html += "<td>" + (r.cidade || "—") + (r.uf ? "/" + r.uf : "") + "</td>";
-      html += "<td>" + (r.tipo || "—") + "</td>";
+      html += '<td><a href="/imovel/' + encodeURIComponent(r.codigo) + '.html" target="_blank" rel="noopener">' + escH(r.codigo) + '</a></td>';
+      html += "<td>" + escH(r.cidade || "—") + (r.uf ? "/" + escH(r.uf) : "") + "</td>";
+      html += "<td>" + escH(r.tipo || "—") + "</td>";
       html += "<td>" + BRL(r.preco) + "</td>";
       html += "<td>" + (r.desconto!=null ? Math.round(r.desconto) + "%" : "—") + "</td>";
       html += "<td>" + (r.dias!=null ? r.dias.toLocaleString("pt-BR") : "—") + "</td>";

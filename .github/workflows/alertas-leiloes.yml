@@ -13,6 +13,9 @@ concurrency:
   group: alertas-leiloes
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   alertas:
     name: Disparar alertas de leilão
