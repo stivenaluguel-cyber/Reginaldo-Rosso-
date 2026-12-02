@@ -1513,6 +1513,7 @@ n++;
 const hoje = new Date().toISOString().slice(0,10);
 const fixas = ["/","/imoveis.html","/mapa.html","/como-funciona.html","/calculadora.html"];
 const artigos = [
+"/checklist-lance-caixa.html",
 "/venda-direta-caixa-vale-a-pena.html",
 "/quem-paga-corretor-credenciado-caixa.html",
 "/imovel-ocupado-caixa-e-seguro.html",
