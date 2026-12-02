@@ -1295,7 +1295,7 @@ console.log("historico_imoveis indisponivel (" + e2.message + ") - preco_anterio
 }
 
 const lista = r.rows.map(row => {
-row._pracas = parsePracas(row.texto_detalhe_bruto); delete row.texto_detalhe_bruto;
+row._pracas = /leil/i.test(row.modalidade||"") ? parsePracas(row.texto_detalhe_bruto) : null; delete row.texto_detalhe_bruto; // pracas so em leilao
 const id = String(row.numero_imovel).replace(/\D/g,"");
 const preco = Number(row.preco_minimo)||0;
 const aval = Number(row.preco_avaliacao)||0;
@@ -1338,6 +1338,26 @@ try { await cli.end(); } catch(_){}
 // nos ultimos 7 dias). Repositorio publico: aceitavel porque tudo
 // deriva de dados publicos da Caixa.
 // ============================================================
+// data_fim publicavel: so data futura. Se venceu e ha praca por vir, usa a praca.
+function _quandoBRT(data, hora){
+const m = String(data||"").match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}:\d{2}))?/);
+if(!m) return null;
+return Date.parse(m[3]+"-"+m[2]+"-"+m[1]+"T"+(hora||m[4]||"23:59")+":00-03:00");
+}
+function dataFimPublicavel(dataFim, pracas, agora){
+const t = agora != null ? agora : Date.now();
+if(_quandoBRT(dataFim) > t) return dataFim;
+for(const p of [pracas && pracas.primeira, pracas && pracas.segunda]){
+if(p && _quandoBRT(p.data, p.hora) > t) return p.data + (p.hora ? " "+p.hora : "");
+}
+return null;
+}
+function separarPorSnapshot(lista, snap){
+const noCsv=[], fora=[];
+for(const i of lista) (estaNoSnapshotCsvOficial({uf:i.uf, id:String(i.numero_imovel).replace(/\D/g,"")}, snap) ? noCsv : fora).push(i);
+return {noCsv, fora};
+}
+
 async function gerarPainelDados(){
 const url = process.env.DATABASE_URL;
 if(!url){ console.log("DATABASE_URL ausente - painel-dados.json nao sera gerado/atualizado nesta execucao."); return; }
@@ -1404,9 +1424,10 @@ preco_minimo: row.preco_minimo != null ? Number(row.preco_minimo) : null,
 data_saida: row.data_saida
 }));
 
-const painel = { gerado_em: new Date().toISOString(), imoveis: painelImoveis, saidas_7d: saidas7d };
+const sep = separarPorSnapshot(painelImoveis, carregarSnapshotCsvOficial(path.join(__dirname,"csv-oficial-snapshot.json")));
+const painel = { gerado_em: new Date().toISOString(), imoveis: sep.noCsv, fora_do_csv: sep.fora.length, saidas_7d: saidas7d };
 fs.writeFileSync(path.join(__dirname,"painel-dados.json"), JSON.stringify(painel));
-console.log("painel-dados.json atualizado: "+painelImoveis.length+" imoveis ativos, "+saidas7d.length+" saidas nos ultimos 7 dias.");
+console.log("painel-dados.json atualizado: "+sep.noCsv.length+" imoveis no CSV, "+sep.fora.length+" aguardando confirmacao, "+saidas7d.length+" saidas nos ultimos 7 dias.");
 } catch(e){
 console.log("Falha ao gerar painel-dados.json ("+e.message+") - arquivo anterior mantido intacto.");
 } finally {
@@ -1592,7 +1613,7 @@ fotos: (im._det && Array.isArray(im._det.fotos_urls) && !EXCLUIR_FOTOS.has(Strin
 fgts: im._det ? (im._det.aceita_fgts != null ? im._det.aceita_fgts : null) : null,
 area: (im._det && (im._det.area || im._det.area_privativa || im._det.area_total)) || parseTipoAreaFromDesc(im.descricao).area || null,
 quartos: im._det ? (im._det.quartos != null ? im._det.quartos : null) : null,
-data_fim: im._det ? (im._det.data_fim != null ? im._det.data_fim : null) : null,
+data_fim: dataFimPublicavel(im._det && im._det.data_fim, im._det && im._det._pracas),
 tipo_real: (im._det && im._det.tipo_real) || parseTipoAreaFromDesc(im.descricao).tipo_real || null,
 ocupacao: im._det ? (im._det.ocupacao != null ? im._det.ocupacao : null) : null,
 data_inclusao: im.created_at ? new Date(im.created_at).toISOString().slice(0,10) : null,
@@ -1707,4 +1728,4 @@ console.log("Geradas "+n+" paginas em /imovel/ ("+nDisp+" disponiveis, "+nEnc+" 
 
 // Exports para testes (tests/gerar-imoveis.test.js) - nao afeta a execucao
 // via `node gerar-imoveis.js` (guardada por require.main acima).
-module.exports = { parsePracas, htmlPracasDetalhe, resolverFinanciamento, resolverFgts, detectarAVistaExclusivo, htmlPrazoDetalhe, htmlPrazoCard, diasAteEncerramento, quedaDePublicacaoSuspeita, resolverTextoDebito, estaNoSnapshotCsvOficial, carregarSnapshotCsvOficial };
+module.exports = { parsePracas, htmlPracasDetalhe, resolverFinanciamento, resolverFgts, detectarAVistaExclusivo, htmlPrazoDetalhe, htmlPrazoCard, diasAteEncerramento, quedaDePublicacaoSuspeita, resolverTextoDebito, estaNoSnapshotCsvOficial, carregarSnapshotCsvOficial, dataFimPublicavel, separarPorSnapshot };

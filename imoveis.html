@@ -652,7 +652,8 @@ if(state.aovivo && !isAoVivo(i)) return false;
       if(state.ordem==="fimasc"||state.ordem==="fimdesc"){
         // Sem data_fim vai sempre pro final, nas duas direcoes - "ordenar
         // por prazo" nao deveria empurrar os sem-prazo pro topo por acaso.
-        const ta=_fimTime(a), tb=_fimTime(b);
+        const vivo=t=>t!==null&&t>Date.now()?t:null; // vencido conta como sem prazo
+        const ta=vivo(_fimTime(a)), tb=vivo(_fimTime(b));
         if(ta===null&&tb===null) return 0;
         if(ta===null) return 1;
         if(tb===null) return -1;

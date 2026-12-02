@@ -614,6 +614,9 @@ def update_csv_parsed_bulk(lista: list, batch_size: int = 500) -> int:
                             WHEN v.preco_avaliacao > 0 AND (t.preco_avaliacao IS NULL OR ABS(v.preco_avaliacao - t.preco_avaliacao) > 0.005)
                             THEN v.preco_avaliacao ELSE t.preco_avaliacao END,
                         modalidade = COALESCE(NULLIF(v.modalidade, ''), t.modalidade),
+                        data_fim = CASE
+                            WHEN NULLIF(v.modalidade, '') IS NOT NULL AND t.modalidade IS DISTINCT FROM v.modalidade
+                            THEN NULL ELSE t.data_fim END,
                         updated_at = NOW()
                     FROM (VALUES %s) AS v(numero_imovel, tipo_real, area, aceita_financiamento, descricao, cidade, bairro, endereco, uf, preco_minimo, preco_avaliacao, modalidade)
                     WHERE t.numero_imovel = v.numero_imovel
