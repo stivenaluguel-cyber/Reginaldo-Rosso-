@@ -630,6 +630,24 @@ def _persistir_snapshot_csv_oficial(todos_imoveis, estados_ok, estados_falha):
         logger.warning(f"etapa1: falha ao persistir csv-oficial-snapshot.json: {e}")
 
 
+def _ler_snapshot_anterior() -> dict:
+    """{uf: set(ids)} do ultimo snapshot valido; {} se ausente/invalido."""
+    try:
+        snap = json.loads(SNAPSHOT_CSV_PATH.read_text(encoding="utf-8"))
+        return {uf: set(snap[uf]["ids"]) for uf in ("RS", "SC")}
+    except Exception:
+        return {}
+
+def _calcular_removidos_uf(ids_csv_uf, ids_banco_uf, falhou, ids_snapshot_uf=None):
+    """IDs a sinalizar nesta UF, ou None se o CSV nao serve de base.
+    A base dos 80% e o ultimo CSV valido, nao o banco: o banco acumula
+    itens ainda nao confirmados e travava a guarda para sempre."""
+    if falhou or not ids_csv_uf:
+        return None
+    if not _uf_csv_confiavel(ids_csv_uf, ids_snapshot_uf or ids_banco_uf):
+        return None
+    return ids_banco_uf - ids_csv_uf
+
 async def _executar() -> dict:
     db.init_db()
     todos_imoveis = []
@@ -736,6 +754,7 @@ async def _executar() -> dict:
     # nao remove NADA daquela UF (so loga), mesmo que a outra UF esteja ok.
     ids_removidos = set()
     paridade_ufs = {}
+    _anterior = _ler_snapshot_anterior()
     for _estado in ESTADOS:
         _ids_csv_uf = {im["numero_imovel"] for im in todos_imoveis if im.get("uf") == _estado}
         _ids_banco_uf = db.get_ids_by_uf([_estado])
@@ -751,11 +770,12 @@ async def _executar() -> dict:
             "faltando_ids": sorted(_faltando_uf)[:30],
             "sobrando_count": len(_sobrando_uf),
         }
-        if not _uf_csv_confiavel(_ids_csv_uf, _ids_banco_uf):
-            _limiar = max(10, int(len(_ids_banco_uf) * 0.8))
-            logger.warning(f"etapa1: CSV suspeito para {_estado} (csv={len(_ids_csv_uf)}, banco={len(_ids_banco_uf)}, limiar_80pct={_limiar}). Pulando mark_unavailable para esta UF.")
+        _removidos_uf = _calcular_removidos_uf(
+            _ids_csv_uf, _ids_banco_uf, _estado in estados_falha, _anterior.get(_estado))
+        if _removidos_uf is None:
+            logger.warning(f"etapa1: CSV nao confiavel para {_estado} (csv={len(_ids_csv_uf)}, banco={len(_ids_banco_uf)}). Nenhuma suspeita nova nesta UF.")
             continue
-        ids_removidos |= (_ids_banco_uf - _ids_csv_uf)
+        ids_removidos |= _removidos_uf
     ids_novos = ids_csv - ids_banco
     _persistir_paridade(paridade_ufs)
     _persistir_snapshot_csv_oficial(todos_imoveis, estados_ok, estados_falha)
@@ -812,6 +832,7 @@ async def _executar() -> dict:
         "imoveis_novos": novos,
         "total_csv": len(ids_csv),
         "total_removidos": len(ids_removidos),
+        "ids_removidos": sorted(ids_removidos),
         "estados_ok": estados_ok,
         "estados_falha": estados_falha,
     }

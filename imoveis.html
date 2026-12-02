@@ -506,7 +506,7 @@ function atualizarSeloFrescor(){
   const quando=window._metaAtualizado, total=window._totalImoveisTxt;
   if(total==null) return;
   if(quando){ const rel=diasAtras(quando);
-    elU.textContent="Atualizado "+(rel||new Date(quando).toLocaleDateString("pt-BR"))+" · "+total+" imoveis";
+    elU.textContent="Lista da Caixa: "+(rel||new Date(quando).toLocaleDateString("pt-BR"))+" · "+total+" imoveis";
   } else { elU.textContent=total+" imoveis disponiveis"; }
 }
 function atualizarCountdownsCards(){
@@ -532,7 +532,7 @@ async function carregar(){
           if(!item.debito_tributos)  item.debito_tributos  = _parseTrib(item.descricao);
           if(!item.debito_condominio)item.debito_condominio = _parseCond(item.descricao);
         });
-        window._metaAtualizado = meta && meta.atualizado ? meta.atualizado : null;
+        window._metaAtualizado = meta ? ((meta.vitrineFonte && meta.vitrineFonte.csvOficialAtualizado) || meta.atualizado || null) : null;
         window._totalImoveisTxt = ALL.length;
         atualizarSeloFrescor();
         preencherFiltros(); aplicarHash(); aplicar(); updateFavUI(); atualizarContadoresChips();

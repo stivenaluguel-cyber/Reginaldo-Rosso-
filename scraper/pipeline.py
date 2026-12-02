@@ -71,6 +71,16 @@ def _set_github_output(key: str, value: str):
         with open(gho, "a", encoding="utf-8") as f:
             f.write(f"{key}={value}\n")
 
+def _ids_publicados():
+    """IDs hoje na vitrine (imoveis-rs/sc.json), ou None se nao der para ler."""
+    import json
+    raiz = Path(__file__).parent.parent
+    try:
+        return {str(i["id"]) for nome in ("imoveis-rs.json", "imoveis-sc.json")
+                for i in json.loads((raiz / nome).read_text(encoding="utf-8"))}
+    except Exception:
+        return None
+
 def _contar_publicados():
     """
     Le imoveis-rs.json e imoveis-sc.json do checkout local e retorna o
@@ -158,6 +168,8 @@ async def run_etapa2(lote: list):
         await asyncio.gather(*tasks, return_exceptions=True)
         await browser.close()
 
+    # tarefas puladas porque o rate limit ja vinha ativo tambem contam como aborto
+    abortado = abortado or _e2.RATE_LIMIT_ATIVO
     status = "ABORTADO por rate limit" if abortado else "concluido"
     logger.info(
         f"Etapa 2 {status}: {ok_count} OK | {fail_count} falhas | "
@@ -211,13 +223,18 @@ async def run_vigia():
         estados_ok = resultado.get("estados_ok", [])
         estados_falha = resultado.get("estados_falha", [])
         logger.info(f"CSV: {total_csv} imoveis | {len(ids_novos)} novos detectados")
+        if estados_falha:
+            raise RuntimeError(f"CSV da Caixa indisponivel para {estados_falha}: nada sinalizado, nada publicado")
 
         # Obtem IDs ativos no banco para os estados focados
         ids_no_banco = get_ids_by_uf(focos)
         logger.info(f"Banco: {len(ids_no_banco)} imoveis ativos em {focos}")
 
         # Detecta removidos: ativos no banco mas fora do CSV atual
-        ids_removidos = [i for i in ids_no_banco if i not in ids_no_csv]
+        # So o que a etapa1 calculou COM a guarda por UF e que ainda esta na vitrine.
+        publicados = _ids_publicados()
+        ids_removidos = [i for i in resultado.get("ids_removidos", [])
+                         if publicados is None or i in publicados]
         # Recuperados: voltaram a aparecer no CSV - limpa suspeita antiga.
         ids_recuperados = [i for i in ids_no_banco if i in ids_no_csv]
         if ids_recuperados:
@@ -231,7 +248,7 @@ async def run_vigia():
         # Se nada mudou: antes de encerrar, checar divergencia banco vs publicado.
         # Uma falha de push anterior pode ter deixado o site defasado silenciosamente.
         if not ids_novos and not ids_removidos:
-            total_banco = len(ids_no_banco)
+            total_banco = len(ids_no_banco & ids_no_csv)  # vitrine = banco que esta no CSV
             total_publicado = _contar_publicados()
             if total_publicado is not None and total_publicado != total_banco:
                 logger.warning(
