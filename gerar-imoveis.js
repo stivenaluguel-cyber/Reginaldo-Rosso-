@@ -572,7 +572,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*=
 <div class="addr">${esc(im.endereco||"")}</div>
 <p style="color:#6b7280;margin:.5rem 0 1.5rem">Este imóvel não está mais disponível na lista da Caixa Econômica Federal.</p>
 
-<a class="btn wa" href="${wa}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:1rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Calcular ROI Quero ser avisado de oportunidades como essa</a>
+<a class="btn wa" href="${wa}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:1rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Quero ser avisado de oportunidades como essa</a>
 <a class="btn ghost" href="${esc(fichaCaixa)}" target="_blank" rel="noopener" style="display:block;text-align:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Ver ficha na Caixa</a>
 
 ${similHTML}
@@ -588,7 +588,7 @@ Valores e situação sujeitos a alteração — confirme sempre no edital e na f
 
 <div class="sticky-cta sticky-cta--visible" id="sticky-cta-enc" aria-hidden="false">
 <span class="sticky-cta__savings">Imóvel encerrado — avise-me de similares</span>
-<a class="btn wa sticky-cta__btn" href="${wa}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Calcular ROI Quero ser avisado</a>
+<a class="btn wa sticky-cta__btn" href="${wa}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Quero ser avisado</a>
 </div>
 <a class="wafloat" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M.06 24l1.68-6.16A11.9 11.9 0 01.16 11.9C.16 5.34 5.5 0 12.06 0a11.8 11.8 0 018.4 3.49 11.8 11.8 0 013.48 8.4c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.7-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.4 1.59 5.45 0 9.9-4.43 9.9-9.88a9.86 9.86 0 00-9.88-9.9C6.6 1.98 2.16 6.42 2.16 11.9c0 2.22.65 3.88 1.74 5.62l-.99 3.62 3.75-.94z"/></svg></a>
 </body>
@@ -610,8 +610,8 @@ const maxDesconto = n > 0
 ? Math.max(...disponiveis.map(im => im.desconto || 0))
 : 0;
 const titleStr = n > 0
-? ("Leilão Caixa " + nome + ": " + n + " imóve" + (n === 1 ? "l" : "is") + (maxDesconto > 0 ? " até " + Math.round(maxDesconto) + "% abaixo da avaliação" : "") + " | Reginaldo Rosso")
-: ("Leilão Caixa " + nome + ": imóveis da Caixa com assessoria credenciada | Reginaldo Rosso");
+? ("Leilão Caixa " + nome + "/" + uf + ": " + n + " imóve" + (n === 1 ? "l" : "is") + " à venda")
+: ("Leilão Caixa " + nome + "/" + uf + " | Reginaldo Rosso");
 const descStr = n > 0
 ? ("Confira " + n + " imóve" + (n === 1 ? "l" : "is") + " da Caixa em " + nome + "/" + uf + (maxDesconto > 0 ? ", com deságio de até " + Math.round(maxDesconto) + "% sobre a avaliação" : "") + ". Corretor credenciado CRECI, assessoria gratuita na arrematação.")
 : ("Imóveis da Caixa Econômica Federal em leilão e venda direta em " + nome + "/" + uf + ". Reginaldo Rosso, corretor credenciado CRECI.");
@@ -638,6 +638,8 @@ ${htmlOcupacaoCard(im.ocupacao || (im._det ? im._det.ocupacao : null) || null)}
 </a>`;
 }).join("\n");
 
+const restantes = disponiveis.slice(20);
+const restantesHTML = restantes.length ? `<details class="faq-item"><summary class="faq-q">Ver os outros ${restantes.length} imóveis em ${esc(nome)}</summary><ul style="padding:.75rem 1rem 1rem 2rem;line-height:1.9;font-size:.9rem">${restantes.map(im => `<li><a href="${BASE}/imovel/${im.id}.html">${esc(im.tipo)} - ${esc(cap(im.bairro || im.cidade))} - ${brl(im.preco)} (cód. ${esc(im.id)})</a></li>`).join("")}</ul></details>` : "";
 const faqItems = [
 { q: "Preciso de corretor para comprar imóvel da Caixa em " + nome + "?",
 a: "Não é obrigatório, mas um corretor credenciado CRECI agiliza a análise do edital, confere a matrícula e orienta sobre a desocupação — evitando surpresas após o lance." },
@@ -760,6 +762,7 @@ ${n > 0 ? `<h2>Imóveis disponíveis em ${esc(nome)}</h2>
 <div class="cards-grid">
 ${cardsHTML}
 </div>
+${restantesHTML}
 <p style="text-align:center;margin-bottom:2rem"><a class="btn ghost" href="../../imoveis.html" style="display:inline-flex">Ver todos os imóveis RS &amp; SC</a></p>`
 : `<div class="empty-state"><p>&#127968; No momento não há imóveis listados em ${esc(nome)}.</p><p>Os dados são atualizados até 7x ao dia &mdash; volte em breve ou veja a lista completa.</p><a class="btn ghost" href="../../imoveis.html" style="display:inline-flex;margin-top:1rem">Ver todos os imóveis</a></div>`}
 
@@ -777,7 +780,7 @@ ${cardsHTML}
 <h2>Assessoria com CRECI próprio em ${esc(nome)}</h2>
 <div class="hub-cta-box">
 <p>Reginaldo Rosso &mdash; CRECI/RS 28565J &middot; CRECI/SC 8152J &mdash; confere edital, matrícula e situação de ocupação <strong>sem custo para o comprador</strong>. A comissão é paga pela Caixa.</p>
-<a class="btn wa" href="${wa}" target="_blank" rel="noopener" style="display:inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Calcular ROI Analisar um imóvel em ${esc(nome)}</a>
+<a class="btn wa" href="${wa}" target="_blank" rel="noopener" style="display:inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Analisar um imóvel em ${esc(nome)}</a>
 </div>
 
 <h2>Dúvidas frequentes sobre leilões da Caixa em ${esc(nome)}</h2>
@@ -909,7 +912,7 @@ const ld = {
 "url": url,
 "image": fotoOg,
 "identifier": String(i.id),
-"datePosted": new Date().toISOString().slice(0,10),
+"datePosted": i.created_at ? new Date(i.created_at).toISOString().slice(0,10) : undefined,
 "address": {
 "@type": "PostalAddress",
 "addressLocality": i.cidade||"",
@@ -1023,11 +1026,11 @@ return `<!doctype html>
 </header>
 <script>document.getElementById('burger').addEventListener('click',function(){document.getElementById('mainnav').classList.toggle('open');});</script>
 
-<div class="crumb"><a href="../index.html">Início</a> &rsaquo; <a href="../imoveis.html">Imóveis Caixa</a> &rsaquo; <a href="../imoveis.html#q=${encodeURIComponent(i.cidade)}">${esc(cidade)}</a> &rsaquo; <span>cod. ${esc(i.id)}</span></div>
+<div class="crumb"><a href="../index.html">Início</a> &rsaquo; <a href="../imoveis.html">Imóveis Caixa</a> &rsaquo; ${hubEntry && hubEntry.uf===i.uf ? `<a href="../leilao-caixa/${hubEntry.uf.toLowerCase()}/${hubEntry.slug}.html">Leilão Caixa ${esc(hubEntry.nome)}</a>` : `<a href="../imoveis.html#q=${encodeURIComponent(i.cidade)}">${esc(cidade)}</a>`} &rsaquo; <span>cod. ${esc(i.id)}</span></div>
 
 <div class="body dethead">
 <div class="ctype">${esc(kicker)}</div>
-<h1>${esc(cidade)}${bairro?` &middot; ${esc(bairro)}`:""}</h1>
+<h1>${esc(tipoExib)} da Caixa em ${esc(cidade)}${bairro?` &middot; ${esc(bairro)}`:""}/${esc(i.uf)}</h1>
 <div class="addr">${esc(i.endereco||"")}</div>
 ${specsHTML}
 </div>
@@ -1162,7 +1165,7 @@ Custos de arrematação (ITBI, cartório, eventual desocupação) variam por mun
 <a class="btn roi-btn" href="${roiUrl}" style="margin-top:10px;display:inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Calcular ROI</a>${roiUrl2 ? `
 <a class="btn ghost roi-btn" href="${roiUrl2}" style="margin-top:8px;display:inline-flex">Simular no 2º leilão (${brl(_v2)})</a>` : ""}
 </div>
-<p class="price-block__disclaimer">Valores do edital oficial Caixa. Estimativas não constituem promessa de resultado. Dados conferidos no site oficial da Caixa em ${new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}.</p>
+<p class="price-block__disclaimer">Valores do edital oficial Caixa. Estimativas não constituem promessa de resultado. ${atualizado ? "Ficha da Caixa lida em "+esc(atualizado)+"." : "Confirme os dados na ficha oficial da Caixa."}</p>
 </div>
 
 ${regrasHTML}
@@ -1186,7 +1189,7 @@ Valores e situação sujeitos a alteração - confirme sempre no edital e na fic
 
 <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
 <span class="sticky-cta__savings">${i.desconto>0?'Economia de '+brl(i.avaliacao-i.preco)+' ('+Math.round(i.desconto)+'%)':brl(i.preco)}</span>
-<a class="btn wa sticky-cta__btn" href="https://wa.me/${WHATS[i.uf]||WHATS.RS}?text=${encodeURIComponent('Quero a análise do imóvel '+i.id+' em '+i.cidade)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Calcular ROI Analisar este imóvel</a>
+<a class="btn wa sticky-cta__btn" href="https://wa.me/${WHATS[i.uf]||WHATS.RS}?text=${encodeURIComponent('Quero a análise do imóvel '+i.id+' em '+i.cidade)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Analisar este imóvel</a>
 </div>
 <script>
 (function(){
@@ -1567,13 +1570,20 @@ const artigos = [
 ,
 // lacuna real confirmada na auditoria de SEO (item 3b): nao havia
 // conteudo dedicado a como analisar edital e matricula.
-"/como-analisar-edital-matricula-imovel-caixa.html"
+"/como-analisar-edital-matricula-imovel-caixa.html",
+"/assessoria.html",
+"/investidores.html",
+"/comprei-imovel-ocupado-caixa-o-que-fazer.html"
 ];
+function lastmodDe(u){
+try { const m = fs.readFileSync(path.join(__dirname,u),"utf8").match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/); return m ? "<lastmod>"+m[1]+"</lastmod>" : ""; }
+catch(e){ return ""; }
+}
 let sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 for(const u of fixas) sm += " <url><loc>"+BASE+u+"</loc><lastmod>"+hoje+"</lastmod><changefreq>"+(u==="/imoveis.html"?"daily":"weekly")+"</changefreq><priority>"+(u==="/"?"1.0":(u==="/calculadora.html"?"0.7":"0.8"))+"</priority></url>\n";
-for(const u of artigos) sm += " <url><loc>"+BASE+u+"</loc><lastmod>"+hoje+"</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n";
+for(const u of artigos) sm += " <url><loc>"+BASE+u+"</loc>"+lastmodDe(u)+"<changefreq>weekly</changefreq><priority>0.9</priority></url>\n";
 for(const h of HUB_CIDADES) sm += " <url><loc>"+BASE+"/leilao-caixa/"+h.uf.toLowerCase()+"/"+h.slug+".html</loc><lastmod>"+hoje+"</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n";
-for(const im of imoveis) { if((im.status||"Disponivel")==="Disponivel") sm += " <url><loc>"+BASE+"/imovel/"+im.id+".html</loc><lastmod>"+hoje+"</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n"; }
+for(const im of imoveis) { if((im.status||"Disponivel")==="Disponivel") sm += " <url><loc>"+BASE+"/imovel/"+im.id+".html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n"; }
 sm += "</urlset>\n";
 fs.writeFileSync(path.join(__dirname,"sitemap.xml"), sm);
 
@@ -1661,7 +1671,18 @@ throw new Error(
 
 fs.writeFileSync(path.join(__dirname,"imoveis-rs.json"), JSON.stringify(imoveisRS));
 fs.writeFileSync(path.join(__dirname,"imoveis-sc.json"), JSON.stringify(imoveisSC));
+const _comDesagio = imoveisRS.concat(imoveisSC).filter(i => i.preco > 0 && i.avaliacao > i.preco);
+const _pct = i => (1 - i.preco / i.avaliacao) * 100;
+const _um = v => Math.round(v * 10) / 10;
+const _media = l => l.length ? _um(l.reduce((s, i) => s + _pct(i), 0) / l.length) : null;
+const _entrada = _comDesagio.filter(i => i.preco <= 150000);
 const meta = {
+comDesagio: _comDesagio.length,
+desagioMedio: _media(_comDesagio),
+desagioMax: _comDesagio.length ? _um(Math.max(..._comDesagio.map(_pct))) : null,
+entradaQtd: _entrada.length,
+entradaDesagio: _media(_entrada),
+acima50: _comDesagio.filter(i => _pct(i) >= 50).length,
 atualizado: new Date().toISOString(),
 // total = publicados (Disponivel), consistente com porEstado. imoveis.length
 // inclui tambem os Indisponivel (mantidos so pra pagina de detalhe historica/

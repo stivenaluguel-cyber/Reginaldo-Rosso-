@@ -213,7 +213,11 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*=
 
 <script>
 fetch('/meta.json').then(function(r){return r.json()}).then(function(m){
-  // stats fixos (faixa de investimento) permanecem os do levantamento mensal; se quiser dinamizar por faixa de preço, precisa de campo dedicado no meta.json
+  function pt(v){return String(v).replace('.',',')}
+  function set(k,v){document.querySelectorAll('[data-stat="'+k+'"]').forEach(function(el){el.textContent=v})}
+  if(m.entradaQtd)set('entrada',m.entradaQtd);
+  if(m.entradaDesagio)set('desagio-entrada',pt(m.entradaDesagio)+'%');
+  if(m.acima50)set('acima50',m.acima50);
 }).catch(function(){});
 
 document.getElementById('leadform').addEventListener('submit',function(e){
