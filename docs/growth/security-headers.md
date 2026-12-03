@@ -62,3 +62,34 @@ Pra ter os 4 headers de verdade (CSP completa + X-Frame-Options + HSTS + X-Conte
 5. Testar com `curl -I https://reginaldorosso.com.br/` depois de propagar (pode levar algumas horas) pra confirmar que os 4 headers aparecem.
 
 Isso é uma mudança de infraestrutura com efeito em todo o tráfego do site (inclusive as campanhas pagas que acabamos de auditar) — por isso não mexi em nada, fica sua decisão de quando fazer.
+
+## Atualização 03/12/2026: CSP x tags do Google
+
+A política acima bloqueava a tag Google Ads (`AW-872430371`). Corrigido em
+`d771598` conforme o
+[guia de CSP do Google](https://developers.google.com/tag-platform/security/guides/csp)
+(Analytics, Ads e Ads User Data), mais `googleads.g.doubleclick.net` em
+`script-src` (fora da tabela do guia, mas a tag AW carrega script dali).
+`tests/csp-google.test.js` cobre a lista.
+
+O que a política antiga barrava, medido em servidor local com Chromium headless:
+
+- script e imagem de `viewthroughconversion` (a cadeia de remarketing parava aí);
+- a imagem `googletagmanager.com/td`;
+- numa conversão simulada (rótulo falso), o envio principal para
+  `googleadservices.com/pagead/conversion` já passava; era barrada a chamada
+  `pagead/1p-conversion`, que depende de `www.google.com.br`.
+
+O código do site não dispara evento `conversion` com `send_to`, só eventos GA4.
+Como as conversões são contadas na conta do Google Ads não foi conferido.
+
+Pendências:
+
+- O guia pede um item por domínio de país do Google. Só `google.com.br` está
+  liberado; visitante em outro país pode perder o pixel de remarketing.
+- O domínio hoje passa pela Cloudflare (as seções acima, que dizem o contrário,
+  são anteriores). Ela injeta `static.cloudflareinsights.com/beacon.min.js`, que
+  segue bloqueado até decisão do dono. Para liberar: acrescentar
+  `https://static.cloudflareinsights.com` em `script-src` (na injeção automática o
+  envio vai para `/cdn-cgi/rum`, no próprio domínio). Para não usar: desligar o
+  Web Analytics no painel da Cloudflare.
