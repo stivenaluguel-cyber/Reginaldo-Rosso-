@@ -87,9 +87,14 @@ Pendências:
 
 - O guia pede um item por domínio de país do Google. Só `google.com.br` está
   liberado; visitante em outro país pode perder o pixel de remarketing.
-- O domínio hoje passa pela Cloudflare (as seções acima, que dizem o contrário,
-  são anteriores). Ela injeta `static.cloudflareinsights.com/beacon.min.js`, que
-  segue bloqueado até decisão do dono. Para liberar: acrescentar
-  `https://static.cloudflareinsights.com` em `script-src` (na injeção automática o
-  envio vai para `/cdn-cgi/rum`, no próprio domínio). Para não usar: desligar o
-  Web Analytics no painel da Cloudflare.
+
+### Beacon da Cloudflare
+
+O domínio hoje passa pela Cloudflare (as seções acima, que dizem o contrário, são
+anteriores) e ela injeta `static.cloudflareinsights.com/beacon.min.js`. Liberado
+por decisão do dono em 03/12/2026: `https://static.cloudflareinsights.com` em
+`script-src` das páginas públicas, dos templates do `gerar-imoveis.js` e do
+`scripts/lista_semana.py`. O envio vai para `/cdn-cgi/rum`, no próprio domínio.
+`crm.html`, `painel-interno.html` e `atualizar.html` ficam sem o beacon.
+`tests/csp-cloudflare.test.js` cobre as duas regras. A `privacidade.html` ainda
+não cita a Cloudflare.

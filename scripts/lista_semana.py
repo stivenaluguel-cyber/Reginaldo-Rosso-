@@ -43,7 +43,7 @@ def gerar(sel, segunda, destino):
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.facebook.com; connect-src 'self' https://*.facebook.com https://*.facebook.net; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.facebook.com; connect-src 'self' https://*.facebook.com https://*.facebook.net; base-uri 'self'; object-src 'none'">
 <title>Lista da semana: imóveis da Caixa sem leilão | Reginaldo Rosso</title>
 <meta name="description" content="{len(sel)} imóveis da Caixa no RS e SC sem leilão, todos {dmin}% ou mais abaixo da avaliação. Assessoria grátis: quem paga o corretor é a Caixa.">
 <meta property="og:title" content="Lista da semana: {len(sel)} imóveis da Caixa sem leilão">
