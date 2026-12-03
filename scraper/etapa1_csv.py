@@ -317,6 +317,65 @@ def _parse_csv(conteudo, estado):
         logger.warning(f"etapa1: parse {estado}: {e}", exc_info=True)
     return imoveis
 
+# ---------- Contingencia: lista baixada A MAO no navegador ----------
+def _data_geracao(conteudo: bytes):
+    """Data escrita na linha de titulo da lista ("Data de geracao"), ou None."""
+    import re
+    for linha in conteudo[:1000].decode("latin-1", errors="replace").splitlines()[:6]:
+        if "gera" in linha.lower():
+            m = re.search(r"(\d{2})/(\d{2})/(\d{4})", linha)
+            if m:
+                try:
+                    return datetime(int(m[3]), int(m[2]), int(m[1])).date()
+                except ValueError:
+                    return None
+    return None
+
+
+def _queda_liberada(uf: str, total: int) -> bool:
+    """Liberacao consciente de uma queda maior que 20%: vale so no modo de
+    lista local e so para a contagem exata declarada (LIBERAR_QUEDA="SC:187")."""
+    if not os.getenv("CSV_LOCAL_DIR"):
+        return False
+    pares = [p.strip().upper() for p in os.getenv("LIBERAR_QUEDA", "").split(",")]
+    return f"{uf}:{total}" in pares
+
+
+def _ler_listas_locais(hoje=None) -> dict:
+    """{uf: imoveis} lidos de CSV_LOCAL_DIR; {} sem a variavel. Roda antes de
+    qualquer acesso ao banco: uma lista ausente, velha, invalida ou com queda
+    nao liberada em qualquer UF aborta tudo (RuntimeError)."""
+    pasta = os.getenv("CSV_LOCAL_DIR")
+    if not pasta:
+        return {}
+    maximo = int(os.getenv("CSV_LOCAL_MAX_DIAS", "3"))
+    anterior = _ler_snapshot_anterior()
+    listas = {}
+    for uf in ESTADOS:
+        arq = Path(pasta) / f"Lista_imoveis_{uf}.csv"
+        if not arq.is_file():
+            raise RuntimeError(f"{uf}: {arq} nao encontrado")
+        dados = arq.read_bytes()
+        if not _is_csv_valido(dados):
+            raise RuntimeError(f"{uf}: arquivo nao e a lista da Caixa (pagina web ou CAPTCHA?)")
+        gerada = _data_geracao(dados)
+        if gerada is None:
+            raise RuntimeError(f"{uf}: lista sem data de geracao")
+        idade = ((hoje or datetime.now(timezone.utc).date()) - gerada).days
+        if idade < 0 or idade > maximo:
+            raise RuntimeError(f"{uf}: lista gerada em {gerada:%d/%m/%Y} ({idade} dias, maximo {maximo})")
+        imoveis = _parse_csv(dados, uf)
+        ids = {im["numero_imovel"] for im in imoveis if im.get("uf") == uf}
+        if not ids:
+            raise RuntimeError(f"{uf}: nenhum imovel lido")
+        if anterior.get(uf) and not _uf_csv_confiavel(ids, anterior[uf]) and not _queda_liberada(uf, len(ids)):
+            raise RuntimeError(
+                f"{uf}: queda anormal ({len(anterior[uf])} -> {len(ids)}). "
+                f"Se for real, repita com LIBERAR_QUEDA={uf}:{len(ids)}")
+        listas[uf] = imoveis
+    return listas
+
+
 async def _download_via_httpx(estado: str, session: httpx.AsyncClient) -> Optional[bytes]:
     """Estrategia 0: httpx com HTTP/2, reutilizando sessao para cookies."""
     url = CAIXA_CSV_URL.format(estado=estado)
@@ -589,7 +648,7 @@ def _gerar_snapshot_csv_oficial(todos_imoveis, estados_ok, estados_falha, snapsh
         for uf in ("RS", "SC"):
             antigo = snapshot_anterior.get(uf, {}).get("total", 0)
             novo = len(ids_por_uf[uf])
-            if antigo > 10 and novo < antigo * LIMIAR_QUEDA_SNAPSHOT:
+            if antigo > 10 and novo < antigo * LIMIAR_QUEDA_SNAPSHOT and not _queda_liberada(uf, novo):
                 return None, (
                     f"{uf}: queda anormal ({antigo} -> {novo}, abaixo de {LIMIAR_QUEDA_SNAPSHOT*100:.0f}% do anterior) "
                     "- snapshot nao atualizado"
@@ -638,21 +697,26 @@ def _ler_snapshot_anterior() -> dict:
     except Exception:
         return {}
 
-def _calcular_removidos_uf(ids_csv_uf, ids_banco_uf, falhou, ids_snapshot_uf=None):
+def _calcular_removidos_uf(ids_csv_uf, ids_banco_uf, falhou, ids_snapshot_uf=None, liberado=False):
     """IDs a sinalizar nesta UF, ou None se o CSV nao serve de base.
     A base dos 80% e o ultimo CSV valido, nao o banco: o banco acumula
     itens ainda nao confirmados e travava a guarda para sempre."""
     if falhou or not ids_csv_uf:
         return None
-    if not _uf_csv_confiavel(ids_csv_uf, ids_snapshot_uf or ids_banco_uf):
+    if not liberado and not _uf_csv_confiavel(ids_csv_uf, ids_snapshot_uf or ids_banco_uf):
         return None
     return ids_banco_uf - ids_csv_uf
 
 async def _executar() -> dict:
+    listas_locais = _ler_listas_locais()
     db.init_db()
     todos_imoveis = []
     estados_ok = []
     estados_falha = []
+    for _uf, _imoveis in listas_locais.items():
+        todos_imoveis.extend(_imoveis)
+        estados_ok.append(_uf)
+        logger.info(f"etapa1: {_uf} lido de CSV_LOCAL_DIR ({len(_imoveis)} imoveis)")
 
     restantes = [e for e in ESTADOS if e not in ESTADOS_PRIORIDADE]
     ordenados = ESTADOS_PRIORIDADE + restantes
@@ -667,7 +731,7 @@ async def _executar() -> dict:
         verify=True,
         proxies=proxies,
     ) as session:
-        for estado in ordenados:
+        for estado in [e for e in ordenados if e not in estados_ok]:
             try:
                 data = await _download_via_httpx(estado, session)
                 if data:
@@ -771,7 +835,8 @@ async def _executar() -> dict:
             "sobrando_count": len(_sobrando_uf),
         }
         _removidos_uf = _calcular_removidos_uf(
-            _ids_csv_uf, _ids_banco_uf, _estado in estados_falha, _anterior.get(_estado))
+            _ids_csv_uf, _ids_banco_uf, _estado in estados_falha, _anterior.get(_estado),
+            liberado=_queda_liberada(_estado, len(_ids_csv_uf)))
         if _removidos_uf is None:
             logger.warning(f"etapa1: CSV nao confiavel para {_estado} (csv={len(_ids_csv_uf)}, banco={len(_ids_banco_uf)}). Nenhuma suspeita nova nesta UF.")
             continue

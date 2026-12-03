@@ -1,0 +1,74 @@
+name: Lista manual da Caixa (grava no banco)
+
+# Contingencia para quando a Caixa bloqueia o robo. As listas sao baixadas A MAO
+# no navegador e commitadas em listas-manuais/. So roda por disparo manual.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Digite GRAVAR para atualizar o banco e o site'
+        required: true
+      liberar_queda:
+        description: 'Opcional. Queda maior que 20% conferida por voce, no formato SC:187'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: scraper-caixa
+  cancel-in-progress: false
+
+jobs:
+  lista:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      CONFIRMAR: ${{ inputs.confirmar }}
+      LIBERAR_QUEDA: ${{ inputs.liberar_queda }}
+    steps:
+      - name: Conferir confirmacao
+        run: |
+          test "$CONFIRMAR" = "GRAVAR" || { echo "ERRO: confirmacao ausente"; exit 1; }
+          printf '%s' "$LIBERAR_QUEDA" | grep -Eq '^$|^(RS|SC):[0-9]+(,(RS|SC):[0-9]+)?$' || { echo "ERRO: liberar_queda fora do formato"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Dependencias
+        run: cd scraper && pip install -r requirements.txt
+
+      - name: Aplicar a lista local
+        run: cd scraper && python pipeline.py --etapa 1
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          CSV_LOCAL_DIR: ${{ github.workspace }}/listas-manuais
+          FOCO_ESTADOS: RS,SC
+          PYTHONUNBUFFERED: '1'
+
+      - name: Publicar snapshot e paridade
+        run: |
+          git config user.name "robo-imoveis"
+          git config user.email "robo@users.noreply.github.com"
+          git add csv-oficial-snapshot.json paridade-csv.json
+          if git diff --cached --quiet; then
+            echo "ERRO: o snapshot nao mudou; o site nao seria atualizado."
+            exit 1
+          fi
+          git commit -m "chore: atualiza lista da Caixa a partir de arquivo baixado a mao"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase --autostash origin main
+          done
+          exit 1
+
+      - name: Publicar site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run gerar-imoveis.yml --repo "${{ github.repository }}" --ref main
