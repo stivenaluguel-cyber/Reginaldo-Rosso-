@@ -638,5 +638,21 @@
   "cidade": "LAGES",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-03",
+  "uf": "RS",
+  "id": "1444405970083",
+  "cidade": "SANANDUVA",
+  "desconto": 40,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-03",
+  "uf": "SC",
+  "id": "10306959",
+  "cidade": "BALNEARIO ARROIO DO SILVA",
+  "desconto": 39,
+  "com_foto": false
  }
 ]
