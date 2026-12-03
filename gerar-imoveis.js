@@ -549,18 +549,20 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*=
 <a href="tel:5551991104976">(51) 99110-4976 - RS</a>
 <a href="tel:5548991642332">(48) 99164-2332 - SC</a>
 </div>
+<button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="main-nav" style="background:#27405f;padding:0.5rem 1rem;display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem;justify-content:center">
-<a href="../index.html" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">Início</a>
-<a href="../imoveis.html" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">Imóveis Caixa</a>
-<a href="../mapa.html" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">Mapa</a>
-<a href="../como-funciona.html" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">Como funciona</a>
-<a href="https://sagestao.com" target="_blank" rel="noopener" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">SA Gestão</a>
-<a href="../calculadora.html" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">Calculadora ROI</a>
-<a href="../assessoria.html" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">Assessoria Grátis</a>
-<a href="../index.html#contato" style="color:#c6a052;font-weight:600;font-size:0.93rem;text-decoration:none">Contato</a>
+<nav class="main-nav" id="mainnav">
+<a href="../index.html">Início</a>
+<a href="../imoveis.html">Imóveis Caixa</a>
+<a href="../mapa.html">Mapa</a>
+<a href="../como-funciona.html">Como funciona</a>
+<a href="https://sagestao.com" target="_blank" rel="noopener">SA Gestão</a>
+<a href="../calculadora.html">Calculadora ROI</a>
+<a href="../assessoria.html">Assessoria Grátis</a>
+<a href="../index.html#contato">Contato</a>
 </nav>
 </header>
+<script>document.getElementById('burger').addEventListener('click',function(){document.getElementById('mainnav').classList.toggle('open');});</script>
 
 <div class="crumb"><a href="../index.html">Início</a> &rsaquo; <a href="../imoveis.html">Imóveis Caixa</a> &rsaquo; <span>cod. ${esc(im.id)}</span></div>
 
@@ -730,18 +732,20 @@ details[open] .faq-q::before{content:"- "}
 <a href="tel:5551991104976">(51) 99110-4976 - RS</a>
 <a href="tel:5548991642332">(48) 99164-2332 - SC</a>
 </div>
+<button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="main-nav" style="background:#1a2d4a;padding:0.5rem 1rem;display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem;justify-content:center">
-<a href="../../index.html" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">Início</a>
-<a href="../../imoveis.html" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">Imóveis Caixa</a>
-<a href="../../mapa.html" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">Mapa</a>
-<a href="../../como-funciona.html" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">Como funciona</a>
-<a href="https://sagestao.com" target="_blank" rel="noopener" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">SA Gestão</a>
-<a href="../../calculadora.html" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">Calculadora ROI</a>
-<a href="../../assessoria.html" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">Assessoria Grátis</a>
-<a href="../../index.html#contato" style="color:#e3cd9c;font-weight:600;font-size:0.93rem;text-decoration:none">Contato</a>
+<nav class="main-nav" id="mainnav">
+<a href="../../index.html">Início</a>
+<a href="../../imoveis.html">Imóveis Caixa</a>
+<a href="../../mapa.html">Mapa</a>
+<a href="../../como-funciona.html">Como funciona</a>
+<a href="https://sagestao.com" target="_blank" rel="noopener">SA Gestão</a>
+<a href="../../calculadora.html">Calculadora ROI</a>
+<a href="../../assessoria.html">Assessoria Grátis</a>
+<a href="../../index.html#contato">Contato</a>
 </nav>
 </header>
+<script>document.getElementById('burger').addEventListener('click',function(){document.getElementById('mainnav').classList.toggle('open');});</script>
 
 <nav class="crumb" style="max-width:960px;margin:0 auto;padding:.5rem 1rem;font-size:.8rem;color:var(--muted)">
 <a href="../../index.html">Início</a> &rsaquo; <a href="../../imoveis.html">Imóveis Caixa</a> &rsaquo; <span>Leilão Caixa ${esc(nome)}</span>
