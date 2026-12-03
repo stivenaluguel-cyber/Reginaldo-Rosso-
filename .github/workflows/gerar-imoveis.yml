@@ -54,9 +54,6 @@ jobs:
           git diff --cached --stat
           git commit -m "Atualiza páginas de imóveis ($(date +%F))" || echo "Sem mudanças."
           git push
-      - name: Frescor da lista oficial da Caixa (max 36h)
-        run: |
-          node -e 'const m=require("./meta.json");const h=(Date.now()-Date.parse(m.vitrineFonte&&m.vitrineFonte.csvOficialAtualizado))/36e5;if(!(h<=36)){console.log("::error::lista oficial da Caixa com "+Math.round(h)+"h (limite 36h)");process.exit(1)}console.log("lista da Caixa: "+Math.round(h)+"h")'
       - name: Auto-verificacao (meta.json publicado <2h)
         run: |
           echo "Aguardando deploy do GitHub Pages..."
@@ -79,3 +76,6 @@ jobs:
           done
           echo "::error::meta.json nao ficou fresco apos varias tentativas. Ultimo: atualizado=$ATUALIZADO idade=${IDADE}min"
           exit 1
+      - name: Frescor da lista oficial da Caixa (max 36h)
+        run: |
+          node -e 'const m=require("./meta.json");const h=(Date.now()-Date.parse(m.vitrineFonte&&m.vitrineFonte.csvOficialAtualizado))/36e5;if(!(h<=36)){console.log("::error::lista oficial da Caixa com "+Math.round(h)+"h (limite 36h)");process.exit(1)}console.log("lista da Caixa: "+Math.round(h)+"h")'

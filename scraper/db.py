@@ -617,6 +617,9 @@ def update_csv_parsed_bulk(lista: list, batch_size: int = 500) -> int:
                         data_fim = CASE
                             WHEN NULLIF(v.modalidade, '') IS NOT NULL AND t.modalidade IS DISTINCT FROM v.modalidade
                             THEN NULL ELSE t.data_fim END,
+                        scraped_at = CASE
+                            WHEN NULLIF(v.modalidade, '') IS NOT NULL AND t.modalidade IS DISTINCT FROM v.modalidade
+                            THEN NULL ELSE t.scraped_at END,
                         updated_at = NOW()
                     FROM (VALUES %s) AS v(numero_imovel, tipo_real, area, aceita_financiamento, descricao, cidade, bairro, endereco, uf, preco_minimo, preco_avaliacao, modalidade)
                     WHERE t.numero_imovel = v.numero_imovel

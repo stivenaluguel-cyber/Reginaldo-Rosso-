@@ -33,7 +33,7 @@ from datetime import datetime
 from pathlib import Path
 from playwright.async_api import async_playwright
 from config import MAX_WORKERS
-from etapa1_csv import _executar as etapa1_executar
+from etapa1_csv import _executar as etapa1_executar, _ler_snapshot_anterior
 from etapa2_scraper import scrape_imovel, baixar_matriculas_em_massa
 from db import (upsert_imovel, upsert_imoveis_bulk, get_pendentes_com_uf,
                 get_uf_por_ids, get_pendentes_matricula_com_uf,
@@ -248,7 +248,9 @@ async def run_vigia():
         # Se nada mudou: antes de encerrar, checar divergencia banco vs publicado.
         # Uma falha de push anterior pode ter deixado o site defasado silenciosamente.
         if not ids_novos and not ids_removidos:
-            total_banco = len(ids_no_banco & ids_no_csv)  # vitrine = banco que esta no CSV
+            snap = _ler_snapshot_anterior()  # filtro real da vitrine (so muda se o CSV passou na guarda)
+            base = set().union(*snap.values()) if snap else ids_no_csv
+            total_banco = len(ids_no_banco & base)
             total_publicado = _contar_publicados()
             if total_publicado is not None and total_publicado != total_banco:
                 logger.warning(
