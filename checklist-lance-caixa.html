@@ -122,7 +122,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*=
 document.getElementById('iscaform').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,btn=f.querySelector('button'),msg=document.getElementById('iscamsg');
-  var destino='/checklist-lance-caixa-lista.html'+rrLead.utms(location.search);
+  var destino='/checklist-lance-caixa-lista.html'+(window.rrLead?rrLead.utms(location.search):'');
+  if(!window.rrLead){location.href=destino;return}
   var d={nome:f.nome.value,telefone:f.telefone.value,email:f.email.value,regiao:f.uf.value,consentimento:f.consentimento.checked,interesse:'Isca: checklist antes do lance'};
   var erro=rrLead.validar(d);
   if(erro){msg.textContent=erro;msg.hidden=false;return}

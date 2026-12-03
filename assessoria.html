@@ -129,7 +129,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*=
 <div class="row2">
 <div>
 <label for="f-cidade">Cidade de interesse</label>
-<input id="f-cidade" name="cidade" type="text" required placeholder="Ex.: Porto Alegre">
+<input id="f-cidade" name="cidade" type="text" maxlength="80" required placeholder="Ex.: Porto Alegre">
 </div>
 <div>
 <label for="f-uf">Estado</label>
@@ -234,7 +234,7 @@ document.getElementById('leadform').addEventListener('submit',function(e){
   var f=e.target,btn=f.querySelector('button'),msg=document.getElementById('leadmsg');
   var nome=f.nome.value.trim(),cidade=f.cidade.value.trim(),uf=f.uf.value,obj=f.objetivo.value,pag=f.pagamento.value;
   var d={nome:nome,telefone:f.telefone.value,email:f.email.value,regiao:(cidade+'/'+uf),objetivo:obj,pagamento:pag,consentimento:f.consentimento.checked,interesse:'Assessoria gratuita (página de assessoria)'};
-  var erro=rrLead.validar(d)||(cidade?'':'Informe a cidade de interesse.');
+  var erro=(window.rrLead?rrLead.validar(d):'')||(cidade?'':'Informe a cidade de interesse.');
   if(erro){msg.textContent=erro;msg.hidden=false;return}
   var numero=(uf==='SC')?'5548991642332':'5551991104976';
   var leadId='assessoria-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
@@ -242,7 +242,7 @@ document.getElementById('leadform').addEventListener('submit',function(e){
     +'Nome: '+nome+'\nCidade: '+cidade+'/'+uf+'\nObjetivo: '+obj+'\nPagamento: '+pag;
   function abrir(){window.location.href='https://wa.me/'+numero+'?text='+encodeURIComponent(texto)}
   msg.hidden=true;
-  if(f.botcheck.checked){abrir();return}
+  if(f.botcheck.checked||!window.rrLead){abrir();return}
   btn.disabled=true;
   rrLead.salvar(d).then(function(r){
     if(r.gravado){
