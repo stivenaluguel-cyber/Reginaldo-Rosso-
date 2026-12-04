@@ -654,5 +654,21 @@
   "cidade": "BALNEARIO ARROIO DO SILVA",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-04",
+  "uf": "RS",
+  "id": "8555511199930",
+  "cidade": "URUGUAIANA",
+  "desconto": 49,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-04",
+  "uf": "SC",
+  "id": "10305191",
+  "cidade": "CRICIUMA",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
