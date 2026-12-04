@@ -1,30 +1,18 @@
 {
   "RS": {
-    "atualizado": "2026-12-03T14:09:28.870663+00:00",
-    "total_csv": 1186,
-    "total_banco_disponivel": 1887,
-    "faltando_count": 9,
-    "faltando_ids": [
-      "10210516",
-      "10229371",
-      "1444402332825",
-      "1444407581688",
-      "1555534402415",
-      "8787703830779",
-      "8787704130100",
-      "8787711779167",
-      "8787713038547"
-    ],
-    "sobrando_count": 710
+    "atualizado": "2026-12-04T08:28:39.804458+00:00",
+    "total_csv": 0,
+    "total_banco_disponivel": 1896,
+    "faltando_count": 0,
+    "faltando_ids": [],
+    "sobrando_count": 1896
   },
   "SC": {
-    "atualizado": "2026-12-03T14:09:29.933017+00:00",
-    "total_csv": 187,
-    "total_banco_disponivel": 350,
-    "faltando_count": 1,
-    "faltando_ids": [
-      "10308544"
-    ],
-    "sobrando_count": 164
+    "atualizado": "2026-12-04T08:28:41.316365+00:00",
+    "total_csv": 0,
+    "total_banco_disponivel": 351,
+    "faltando_count": 0,
+    "faltando_ids": [],
+    "sobrando_count": 351
   }
 }
