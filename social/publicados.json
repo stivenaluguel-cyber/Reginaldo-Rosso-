@@ -670,5 +670,13 @@
   "cidade": "CRICIUMA",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-05",
+  "uf": "RS",
+  "id": "8444433881063",
+  "cidade": "ALVORADA",
+  "desconto": 54,
+  "com_foto": false
  }
 ]
