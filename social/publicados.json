@@ -710,5 +710,21 @@
   "cidade": "BRUSQUE",
   "desconto": 43,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-08",
+  "uf": "RS",
+  "id": "10291010",
+  "cidade": "LAJEADO",
+  "desconto": 36,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-08",
+  "uf": "SC",
+  "id": "1444421408661",
+  "cidade": "SAO FRANCISCO DO SUL",
+  "desconto": 38,
+  "com_foto": false
  }
 ]
