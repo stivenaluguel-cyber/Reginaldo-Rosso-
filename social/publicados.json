@@ -694,5 +694,21 @@
   "cidade": "XANXERE",
   "desconto": 54,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-07",
+  "uf": "RS",
+  "id": "10139821",
+  "cidade": "PORTO ALEGRE",
+  "desconto": 50,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-07",
+  "uf": "SC",
+  "id": "1444415815684",
+  "cidade": "BRUSQUE",
+  "desconto": 43,
+  "com_foto": false
  }
 ]
