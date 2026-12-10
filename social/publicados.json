@@ -726,5 +726,21 @@
   "cidade": "SAO FRANCISCO DO SUL",
   "desconto": 38,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-09",
+  "uf": "RS",
+  "id": "10176583",
+  "cidade": "ITAQUI",
+  "desconto": 42,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-09",
+  "uf": "SC",
+  "id": "1444417115809",
+  "cidade": "ITAPEMA",
+  "desconto": 39,
+  "com_foto": false
  }
 ]
