@@ -742,5 +742,21 @@
   "cidade": "ITAPEMA",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-11",
+  "uf": "RS",
+  "id": "8444427180415",
+  "cidade": "GRAVATAI",
+  "desconto": 46,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-11",
+  "uf": "SC",
+  "id": "8444407172336",
+  "cidade": "RIO DO OESTE",
+  "desconto": 40,
+  "com_foto": false
  }
 ]
