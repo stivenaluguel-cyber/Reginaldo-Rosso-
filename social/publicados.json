@@ -758,5 +758,13 @@
   "cidade": "RIO DO OESTE",
   "desconto": 40,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-12",
+  "uf": "RS",
+  "id": "10008320",
+  "cidade": "GRAMADO",
+  "desconto": 53,
+  "com_foto": false
  }
 ]
