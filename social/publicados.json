@@ -766,5 +766,21 @@
   "cidade": "GRAMADO",
   "desconto": 53,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-13",
+  "uf": "RS",
+  "id": "1444407580029",
+  "cidade": "SANTA MARIA",
+  "desconto": 42,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-13",
+  "uf": "SC",
+  "id": "1600000160770",
+  "cidade": "SAO JOSE",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
