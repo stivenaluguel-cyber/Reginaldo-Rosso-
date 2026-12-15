@@ -55,10 +55,9 @@ def sem_caixa(monkeypatch):
     async def proibido_async(*a, **k):
         raise AssertionError("tentou acessar o site da Caixa")
 
-    monkeypatch.setattr(e1, "_download_via_httpx", proibido_async)
-    monkeypatch.setattr(e1, "_download_via_curl", proibido_async)
-    monkeypatch.setattr(e1, "_baixar_csv_estado", proibido_async)
-    monkeypatch.setattr(e1, "async_playwright", proibido)
+    # Desde 15/12/2026 a etapa 1 so tem um caminho de rede (1 pedido honesto
+    # por UF); curl e navegador sairam do arquivo.
+    monkeypatch.setattr(e1, "_baixar_lista_uf", proibido_async)
     monkeypatch.setattr(e1.httpx, "AsyncClient", proibido)
 
 

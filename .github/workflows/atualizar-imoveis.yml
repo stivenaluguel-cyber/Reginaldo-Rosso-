@@ -24,27 +24,26 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Baixar listas da Caixa (curl com sessão aquecida)
+      - name: Baixar listas da Caixa (robô identificado, 1 pedido por estado)
         run: |
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          # Regra do dono (15/12/2026): sem disfarce. O robô se identifica,
+          # faz 1 pedido por estado, sem cookie, Referer ou nova tentativa,
+          # e para no primeiro bloqueio (403/429/CAPTCHA).
+          UA="ReginaldoRossoBot/1.0 (+https://reginaldorosso.com.br; robo de consulta de imoveis da Caixa)"
           BASE="https://venda-imoveis.caixa.gov.br"
-          # 1) aquece a sessão para receber o cookie (igual a um navegador)
-          curl -s -c cookies.txt -A "$UA" --connect-timeout 30 --max-time 90 \
-            "$BASE/sistema/busca-imovel.asp" -o /dev/null || true
-          sleep 5
-          # 2) baixa cada estado com até 5 tentativas
           for UF in RS SC; do
-            for try in 1 2 3 4 5; do
-              curl -s -b cookies.txt -A "$UA" -e "$BASE/sistema/busca-imovel.asp" \
-                --connect-timeout 30 --max-time 180 \
-                "$BASE/listaweb/Lista_imoveis_${UF}.csv" -o "raw-${UF}.csv" || true
-              SZ=$(wc -c < "raw-${UF}.csv" 2>/dev/null || echo 0)
-              echo ">> $UF tentativa $try -> $SZ bytes"
-              if [ "$SZ" -gt 5000 ]; then break; fi
+            CODE=$(curl -sL -A "$UA" --connect-timeout 30 --max-time 180 \
+              -w "%{http_code}" -o "raw-${UF}.csv" \
+              "$BASE/listaweb/Lista_imoveis_${UF}.csv" || echo 000)
+            SZ=$(wc -c < "raw-${UF}.csv" 2>/dev/null || echo 0)
+            echo ">> $UF HTTP $CODE -> $SZ bytes"
+            if [ "$CODE" != "200" ] || [ "$SZ" -lt 5000 ] || \
+               grep -qiE "radware|__uzdbm|data-sitekey|<html" "raw-${UF}.csv"; then
               rm -f "raw-${UF}.csv"
-              sleep $((try * 15))
-            done
-            sleep 8
+              echo "::error::A Caixa bloqueou o robô em $UF (HTTP $CODE). Parando sem nova tentativa."
+              exit 1
+            fi
+            sleep 10
           done
 
       - name: Converter para JSON

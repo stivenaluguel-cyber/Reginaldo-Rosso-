@@ -1,42 +1,42 @@
 #!/bin/bash
 # ============================================================
-#  Atualizar imoveis Caixa - rode no SEU Mac (IP brasileiro)
+#  Atualizar imoveis Caixa - rode no SEU Mac
 #  Baixa as listas reais da Caixa (RS e SC) e salva raw-RS.csv
 #  e raw-SC.csv. Depois suba esses 2 arquivos no GitHub.
+#
+#  Sem disfarce (regra do dono, 15/12/2026): o robo se identifica,
+#  faz 1 pedido por estado e para no primeiro bloqueio da Caixa.
 # ============================================================
 cd "$(dirname "$0")"
-UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+UA="ReginaldoRossoBot/1.0 (+https://reginaldorosso.com.br; robo de consulta de imoveis da Caixa)"
 BASE="https://venda-imoveis.caixa.gov.br"
 
 echo "============================================"
 echo " Baixando imoveis da Caixa (RS e SC)"
 echo "============================================"
 echo ""
-echo "Aquecendo a sessao..."
-curl -sL -c cookies.txt -A "$UA" --connect-timeout 30 "$BASE/sistema/busca-imovel.asp" -o /dev/null
-sleep 3
 
 for UF in RS SC; do
-  OK=0
-  for TRY in 1 2 3 4; do
-    curl -sL -b cookies.txt -A "$UA" -e "$BASE/sistema/busca-imovel.asp" \
-      --connect-timeout 30 --max-time 180 \
-      "$BASE/listaweb/Lista_imoveis_${UF}.csv" -o "raw-${UF}.csv"
-    SZ=$(wc -c < "raw-${UF}.csv" 2>/dev/null | tr -d ' ')
-    [ -z "$SZ" ] && SZ=0
-    echo "  $UF tentativa $TRY -> $SZ bytes"
-    if [ "$SZ" -gt 5000 ]; then OK=1; break; fi
-    sleep 5
-  done
-  if [ "$OK" = "1" ]; then echo "  $UF: OK!"; else echo "  $UF: nao baixou - tente de novo em 1 minuto."; rm -f "raw-${UF}.csv"; fi
+  CODE=$(curl -sL -A "$UA" --connect-timeout 30 --max-time 180 \
+    -w "%{http_code}" -o "raw-${UF}.csv" \
+    "$BASE/listaweb/Lista_imoveis_${UF}.csv" || echo 000)
+  SZ=$(wc -c < "raw-${UF}.csv" 2>/dev/null | tr -d ' ')
+  [ -z "$SZ" ] && SZ=0
+  echo "  $UF: HTTP $CODE -> $SZ bytes"
+  if [ "$CODE" != "200" ] || [ "$SZ" -lt 5000 ] || \
+     grep -qiE "radware|__uzdbm|data-sitekey|<html" "raw-${UF}.csv"; then
+    rm -f "raw-${UF}.csv"
+    echo "  $UF: a Caixa bloqueou ou nao mandou a lista. Parando aqui, sem nova tentativa."
+    break
+  fi
+  echo "  $UF: OK!"
   echo ""
-  sleep 4
+  sleep 10
 done
-rm -f cookies.txt
 
 echo "============================================"
 echo " Concluido!"
-echo " Suba raw-RS.csv e raw-SC.csv no GitHub."
+echo " Suba os raw-*.csv que deram OK no GitHub."
 echo "============================================"
 echo ""
 read -p "Pressione Enter para sair..."

@@ -1,16 +1,21 @@
 @echo off
+rem Sem disfarce (regra do dono, 15/12/2026): o robo se identifica,
+rem faz 1 pedido por estado e para no primeiro bloqueio da Caixa.
 cd /d "%~dp0"
-set "UA=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+set "UA=ReginaldoRossoBot/1.0 (+https://reginaldorosso.com.br; robo de consulta de imoveis da Caixa)"
 set "BASE=https://venda-imoveis.caixa.gov.br"
 echo Baixando imoveis da Caixa (RS e SC)...
-echo Aquecendo a sessao...
-curl -sL -c cookies.txt -A "%UA%" "%BASE%/sistema/busca-imovel.asp" -o NUL
-timeout /t 3 >NUL
 for %%U in (RS SC) do (
-  curl -sL -b cookies.txt -A "%UA%" -e "%BASE%/sistema/busca-imovel.asp" --max-time 180 "%BASE%/listaweb/Lista_imoveis_%%U.csv" -o "raw-%%U.csv"
+  curl -sL -A "%UA%" --max-time 180 -f "%BASE%/listaweb/Lista_imoveis_%%U.csv" -o "raw-%%U.csv"
+  if errorlevel 1 (
+    del "raw-%%U.csv" >NUL 2>&1
+    echo   %%U: a Caixa bloqueou ou nao mandou a lista. Parando aqui, sem nova tentativa.
+    goto fim
+  )
   for %%S in ("raw-%%U.csv") do echo   %%U baixado: %%~zS bytes
+  timeout /t 10 >NUL
 )
-del cookies.txt >NUL 2>&1
+:fim
 echo.
-echo Concluido! Suba raw-RS.csv e raw-SC.csv no GitHub.
+echo Concluido! Suba os raw-*.csv que deram certo no GitHub.
 pause

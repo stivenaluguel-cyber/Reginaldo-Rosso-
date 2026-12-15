@@ -10,8 +10,10 @@ um link/aba "Acompanhe os lances" (texto real ja visto:
 o que renderiza + os XHRs que dispara.
 
 So investigacao - nao grava nada no banco, nao altera scrape_imovel.
-Respeita anti-WAF: so 2-3 paginas, delay entre elas, aborta o resto do
-lote se detectar bloqueio (mesmos sinais de etapa2_scraper.py).
+Sem disfarce (regra do dono, 15/12/2026): robo identificado
+(config.USER_AGENT_ROBO), Chromium comum. So 2-3 paginas, delay entre
+elas; aborta o resto do lote no primeiro 403/429, CAPTCHA ou aviso do WAF
+(mesmos sinais de etapa2_scraper.py), sem resolver CAPTCHA e sem repetir.
 """
 import asyncio
 import random
@@ -21,15 +23,10 @@ import unicodedata
 
 from playwright.async_api import async_playwright
 
+from bloqueio_caixa import STATUS_BLOQUEIO, sinal_captcha
 from config import (
-    URL_BASE_DETALHE, USER_AGENT, LOCALE, TIMEZONE, HEADLESS, TIMEOUT_MS,
+    URL_BASE_DETALHE, USER_AGENT_ROBO, LOCALE, TIMEZONE, HEADLESS, TIMEOUT_MS,
 )
-
-try:
-    from playwright_stealth import stealth_async
-except Exception:
-    async def stealth_async(page):
-        return None
 
 import db
 
@@ -82,14 +79,20 @@ async def _sondar_um(browser, numero_imovel):
                     entrada["body"] = f"[erro lendo body: {e}]"
             respostas.append(entrada)
 
-    context = await browser.new_context(user_agent=USER_AGENT, locale=LOCALE, timezone_id=TIMEZONE)
+    context = await browser.new_context(user_agent=USER_AGENT_ROBO, locale=LOCALE, timezone_id=TIMEZONE)
     page = await context.new_page()
-    await stealth_async(page)
     page.on("response", on_response)
 
     url = URL_BASE_DETALHE + str(numero_imovel)
     try:
-        await page.goto(url, timeout=TIMEOUT_MS, wait_until="domcontentloaded")
+        resp = await page.goto(url, timeout=TIMEOUT_MS, wait_until="domcontentloaded")
+        status = getattr(resp, "status", None)
+        marca = None if status in STATUS_BLOQUEIO else sinal_captcha(await page.content())
+        if status in STATUS_BLOQUEIO or marca:
+            motivo = f"HTTP {status}" if status in STATUS_BLOQUEIO else f"CAPTCHA ({marca})"
+            print(f"  BLOQUEIO da Caixa ({motivo}) - parando a sonda, sem resolver CAPTCHA e sem repetir.")
+            await context.close()
+            return "bloqueado", []
         await page.wait_for_timeout(5000)
 
         full_text = await page.inner_text("body")

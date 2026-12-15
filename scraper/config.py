@@ -39,20 +39,13 @@ URL_BASE_DETALHE = "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.as
 
 # -- Navegador ---
 # Robo identificado (15/12/2026, regra do dono: sem disfarce). Mesmo nome do
-# robo da VPS que baixa a lista. A etapa 2 (PDFs e paginas de detalhe, usada
-# pelos vigia-lances e pelo reconciliar) so usa este. Fixo de proposito: nao
-# ha variavel de ambiente para voltar a se passar por navegador.
+# robo da VPS que baixa a lista. Etapa 1 (lista), etapa 2 (PDFs e paginas de
+# detalhe, usada pelos vigia-lances e pelo reconciliar) e a sonda usam este.
+# Fixo de proposito: nao ha variavel de ambiente nem constante de navegador
+# para voltar a se passar por Chrome.
 USER_AGENT_ROBO = (
     "ReginaldoRossoBot/1.0 "
     "(+https://reginaldorosso.com.br; robo de consulta de imoveis da Caixa)"
-)
-
-# Legado: User-Agent de navegador. A etapa 2 nao usa mais; ainda aparece
-# em etapa1_csv.py e sonda_lance_venda_online.py.
-USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/124.0.0.0 Safari/537.36"
 )
 LOCALE   = "pt-BR"
 TIMEZONE = "America/Sao_Paulo"

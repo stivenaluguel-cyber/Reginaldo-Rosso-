@@ -36,6 +36,7 @@ from config import (
     HEADLESS, TIMEOUT_MS, MAX_RETRIES, CAIXA_BASE_URL,
     EXCLUIR_FOTOS_LGPD,
 )
+from bloqueio_caixa import motivo_bloqueio, sinal_captcha
 from s3_uploader import upload_bytes
 from db import upsert_imovel, set_matricula_url  # noqa: F401
 from financiamento_heuristica import eh_financiavel
@@ -262,40 +263,14 @@ def _baixar_pdf_determinisitco(numero_imovel, uf):
 # ---------------------------------------------------------------------------
 # Regra do dono (15/12/2026): nada de burlar anti-robo. Se a Caixa responder
 # 403/429 ou mostrar CAPTCHA, o lote para na hora. Nenhum resolvedor de
-# CAPTCHA e chamado daqui.
-#
-# Marcas da pagina de CAPTCHA do Radware Bot Manager (vista nos logs do
-# GitHub em 15/12) e do widget de CAPTCHA. A pagina de detalhe normal nao
-# tem nenhuma: ate 28/11 os runs liam 40 imoveis por vez sem nenhum
-# elemento [data-sitekey] na pagina.
-_MARCAS_CAPTCHA = (
-    "radware bot manager",
-    "__uzdbm",
-    "perfdrive",
-    "data-sitekey",
-)
-
-
-def _sinal_captcha(html):
-    """Devolve a marca de CAPTCHA/anti-robo achada no HTML, ou None."""
-    if not isinstance(html, str) or not html:
-        return None
-    h = html.lower()
-    for marca in _MARCAS_CAPTCHA:
-        if marca in h:
-            return marca
-    return None
+# CAPTCHA e chamado daqui. As marcas de CAPTCHA ficam em bloqueio_caixa.py,
+# compartilhadas com a etapa 1 e a sonda.
+_sinal_captcha = sinal_captcha
 
 
 def _motivo_bloqueio_http(resp, ctype):
     """Motivo do bloqueio numa resposta HTTP (403/429 ou HTML de CAPTCHA), ou None."""
-    if resp.status_code in (403, 429):
-        return f"HTTP {resp.status_code}"
-    if "html" in (ctype or "").lower():
-        marca = _sinal_captcha(resp.text)
-        if marca:
-            return f"CAPTCHA ({marca})"
-    return None
+    return motivo_bloqueio(resp.status_code, resp.text, ctype)
 
 
 def _marcar_bloqueio(numero_imovel, motivo):
