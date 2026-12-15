@@ -2,12 +2,50 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=https://reginaldorosso.com.br/imoveis.html">
-<link rel="canonical" href="https://reginaldorosso.com.br/imoveis.html">
-<meta name="robots" content="noindex,nofollow">
-<title>Redirecionando...</title>
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Reginaldo Rosso</title>
+<link rel="stylesheet" href="/imovel.css">
+<style>.wrap{max-width:860px;margin:0 auto;padding:1.5rem 1rem}.chips{display:flex;flex-wrap:wrap;gap:.4rem}.chip{border:1px solid var(--line);border-radius:50px;padding:.25rem .7rem;font-size:.85rem;text-decoration:none;color:var(--navy)}.fonte{font-size:.8rem;color:var(--muted)}h1{font-family:var(--serif);color:var(--navy)}</style>
 </head>
 <body>
-<p>Redirecionando para <a href="https://reginaldorosso.com.br/imoveis.html">https://reginaldorosso.com.br/imoveis.html</a>...</p>
+<main class="wrap" id="t404"><p>Procurando a página&hellip;</p><noscript><p><a href="/imoveis.html">Ver todos os imóveis da Caixa no RS e em SC</a></p></noscript></main>
+<footer class="wrap fonte" id="t404-rodape"></footer>
+<script>
+(function(){
+var IDS={"RS":{"rodape":"\u003cb>Reginaldo Rosso\u003c/b> - Corretor de Imóveis &middot; CRECI/RS 28565J\u003cbr>Valores e situação sujeitos a alteração &mdash; confirme sempre no edital e na ficha oficial da Caixa. Site de um corretor credenciado; não é um site oficial da CAIXA. Reginaldo Rosso é corretor de imóveis credenciado; não é leiloeiro oficial. Os leilões da Caixa são conduzidos por leiloeiros oficiais matriculados na Junta Comercial, e o registro no CRECI não se confunde com essa matrícula.","whatsapp":"5551991104976"},"SC":{"rodape":"\u003cb>Reginaldo Rosso\u003c/b> - Corretor de Imóveis &middot; CRECI/SC 8152J\u003cbr>Valores e situação sujeitos a alteração &mdash; confirme sempre no edital e na ficha oficial da Caixa. Site de um corretor credenciado; não é um site oficial da CAIXA. Reginaldo Rosso é corretor de imóveis credenciado; não é leiloeiro oficial. Os leilões da Caixa são conduzidos por leiloeiros oficiais matriculados na Junta Comercial, e o registro no CRECI não se confunde com essa matrícula.","whatsapp":"5548991642332"}};
+var m=location.pathname.match(/^\/leilao-caixa\/(rs|sc)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?(?:\.html)?\/?$/);
+if(!m){location.replace('/imoveis.html');return;}
+var uf=m[1],UF=uf.toUpperCase(),ms=m[2],ls=m[3]||null,el=document.getElementById('t404');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function km(a,b){if(a.y==null||b.y==null)return 1e9;var r=Math.PI/180,dl=(b.y-a.y)*r,dn=(b.x-a.x)*r,s=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.y*r)*Math.cos(b.y*r)*Math.sin(dn/2)*Math.sin(dn/2);return 12742*Math.asin(Math.sqrt(s));}
+document.getElementById('t404-rodape').innerHTML=IDS[UF].rodape;
+fetch('/territorial/dados/indice-'+uf+'.json').then(function(r){return r.json();}).then(function(ix){
+var mu=null;ix.municipios.forEach(function(x){if(x.p===ms)mu=x;});
+if(!mu){location.replace('/leilao-caixa/'+uf+'.html');return;}
+var prox=ix.municipios.filter(function(x){return x.a>0&&x!==mu;}).sort(function(a,b){return km(mu,a)-km(mu,b);}).slice(0,6);
+var linkMun=mu.g?'<a href="'+mu.u+'">'+esc(mu.n)+'/'+UF+'</a>':esc(mu.n)+'/'+UF;
+var wa='https://wa.me/'+IDS[UF].whatsapp+'?text='+encodeURIComponent('Olá Reginaldo! Quero ser avisado quando surgir imóvel da Caixa em '+mu.n+'/'+UF+'.');
+function render(loc){
+var nome=loc?(loc.nome+', '+mu.n):mu.n;
+document.title=nome+'/'+UF+': sem imóveis da Caixa agora | Reginaldo Rosso';
+var h='<p class="fonte"><a href="/">Início</a> &rsaquo; <a href="/leilao-caixa/'+uf+'.html">'+(UF==='RS'?'Rio Grande do Sul':'Santa Catarina')+'</a> &rsaquo; '+linkMun+(loc?' &rsaquo; '+esc(loc.nome):'')+'</p>';
+h+='<h1>Imóveis da Caixa em '+esc(nome)+'</h1>';
+h+='<p>Ainda não há imóvel da Caixa registrado aqui. A lista da Caixa muda várias vezes por semana.</p>';
+if(loc&&loc.cat)h+='<p class="fonte">Na base territorial: '+esc(loc.cat)+'. Fonte: '+esc(loc.fonte||'base territorial')+'. Confiança: '+esc(loc.conf||'')+'.</p>';
+if(mu.pop)h+='<p class="fonte">'+esc(mu.n)+' tem '+Number(mu.pop).toLocaleString('pt-BR')+' habitantes (IBGE, Censo 2022).</p>';
+h+='<p><a class="btn wa" href="'+wa+'" target="_blank" rel="noopener">Quero ser avisado</a></p>';
+if(prox.length){h+='<h2>Cidades próximas com imóveis da Caixa</h2><div class="chips">';prox.forEach(function(p){h+='<a class="chip" href="'+p.u+'">'+esc(p.n)+' ('+p.a+')</a>';});h+='</div>';}
+h+='<p><a href="/leilao-caixa/'+uf+'.html">Ver todas as cidades '+(UF==='RS'?'do RS':'de SC')+'</a></p>';
+el.innerHTML=h;}
+if(!ls){render(null);return;}
+fetch('/territorial/dados/localidades/'+uf+'/'+mu.s+'.json').then(function(r){return r.json();}).then(function(d){
+var l=null;(d.localidades||[]).forEach(function(x){if(x.slug===ls)l=x;});
+if(!l){location.replace(mu.g?mu.u:'/leilao-caixa/'+uf+'.html');return;}
+render({nome:l.nome,cat:(l.categoria||'').replace(/_/g,' ')+(l.subcategoria?' ('+String(l.subcategoria).replace(/_/g,' ')+')':''),fonte:l.fonte_principal&&l.fonte_principal.nome,conf:l.confianca});
+}).catch(function(){render(null);});
+}).catch(function(){location.replace('/imoveis.html');});
+})();
+</script>
 </body>
 </html>

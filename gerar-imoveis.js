@@ -67,6 +67,44 @@ function hubResolver(cidadeUpper, uf) {
   if (conhecido) return { slug: conhecido.slug, cidade: cidadeUpper, uf: uf, nome: conhecido.nome };
   return { slug: hubSlugify(cidadeUpper), cidade: cidadeUpper, uf: uf, nome: hubTitulo(cidadeUpper) };
 }
+// Hubs de cidade: HUB_FIXAS + top 10 por volume ativo + hubs ja publicados em disco.
+// (Extraido do main sem mudanca de regra, para o gerador territorial local usar igual.)
+function calcularHubCidades(imoveis, raiz) {
+    const disponiveisPorCidade = {};
+    for (const im of imoveis) {
+      if ((im.status||"Disponivel") !== "Disponivel") continue;
+      const cid = (im.cidade||"").toUpperCase().trim();
+      if (!cid) continue;
+      const key = cid + "|" + im.uf;
+      disponiveisPorCidade[key] = (disponiveisPorCidade[key]||0) + 1;
+    }
+    const candidatos = new Map();
+    for (const h of HUB_FIXAS) candidatos.set(h.cidade+"|"+h.uf, h);
+    const top10 = Object.keys(disponiveisPorCidade).sort((a,b)=>disponiveisPorCidade[b]-disponiveisPorCidade[a]).slice(0,10);
+    for (const key of top10) {
+      if (candidatos.has(key)) continue;
+      const partes = key.split("|");
+      candidatos.set(key, hubResolver(partes[0], partes[1]));
+    }
+    for (const ufDir of ["rs","sc"]) {
+      const dir = path.join(raiz, "leilao-caixa", ufDir);
+      if (!fs.existsSync(dir)) continue;
+      for (const f of fs.readdirSync(dir)) {
+        if (!f.endsWith(".html")) continue;
+        const slugExistente = f.replace(".html","");
+        let jaTem = false;
+        for (const h of candidatos.values()) { if (h.slug === slugExistente && h.uf.toLowerCase() === ufDir) { jaTem = true; break; } }
+        if (jaTem) continue;
+        const ufUpper = ufDir.toUpperCase();
+        let cidadeEncontrada = null;
+        for (const chave in HUB_NOMES_CONHECIDOS) {
+          if (chave.endsWith("|"+ufUpper) && HUB_NOMES_CONHECIDOS[chave].slug === slugExistente) { cidadeEncontrada = chave.split("|")[0]; break; }
+        }
+        if (cidadeEncontrada) candidatos.set(cidadeEncontrada+"|"+ufUpper, hubResolver(cidadeEncontrada, ufUpper));
+      }
+    }
+  return Array.from(candidatos.values());
+}
 // HUB_CIDADES/HUB_MAPA finais sao recalculados mais abaixo, apos carregar os imoveis
 // (top 10 por volume ativo, uniao com HUB_FIXAS e com hubs ja publicados em disco).
 let HUB_CIDADES = HUB_FIXAS.slice();
@@ -128,6 +166,25 @@ const n=parseFloat(t); return isNaN(n)?0:n; }
 // description/OG/CTA - achado da auditoria de SEO (32 imoveis afetados).
 function brl(n){ if(n==null || isNaN(n) || n<=0) return "Consulte o valor"; return "R$ "+Math.round(n).toLocaleString("pt-BR"); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+// Identificacao profissional por UF (territorial/config/identidade-profissional.json):
+// pagina do RS mostra so o CRECI do RS; pagina de SC, so o de SC.
+const identidadeUF = require("./territorial/identidade");
+function rodapeUF(uf){
+try { return identidadeUF.rodapeHTML(uf==="SC"?"SC":"RS"); }
+catch(e){ return "<b>Reginaldo Rosso</b> - Corretor de Imóveis credenciado pela Caixa<br>Valores e situação sujeitos a alteração - confirme sempre no edital e na ficha oficial da Caixa. Site de um corretor credenciado; não é um site oficial da CAIXA."; }
+}
+function registroUF(uf){
+try { return identidadeUF.daUF(uf==="SC"?"SC":"RS").registro || "corretor credenciado"; }
+catch(e){ return "corretor credenciado"; }
+}
+// Ligacao imovel -> municipio/bairro (camada territorial). Preenchido no main;
+// null quando a camada territorial falha (as paginas seguem como antes).
+let TERR_PREP = null;
+let TERR = null;
+function terrLinks(id){
+if (!TERR || !TERR_PREP) return null;
+try { return TERR.linksDoImovel(TERR_PREP, id); } catch(e){ return null; }
+}
 function cap(s){ s=String(s||"").toLowerCase(); const _part=new Set(["do","da","de","dos","das","e","em","no","na","nos","nas"]); return s.replace(/(^|[\s\-\/])(\w+)/g,(m,a,b)=>a+(_part.has(b)&&a?b:b.charAt(0).toUpperCase()+b.slice(1))); }
 // Classificador de tipo unico, usado tanto por tipoDe() (campo `tipo`, CSV-only
 // e fallback de imovelParaJson) quanto por parseTipoAreaFromDesc() (campo
@@ -584,8 +641,7 @@ ${similHTML}
 </main>
 
 <footer style="padding:1.5rem 1rem;white-space:normal;word-break:normal;text-align:center"><div class="footer-inner">
-<b>Reginaldo Rosso</b> - Corretor de Imóveis &middot; CRECI/RS 28565J &middot; CRECI/SC 8152J<br>
-Valores e situação sujeitos a alteração — confirme sempre no edital e na ficha oficial da Caixa. Site de um corretor credenciado; não é um site oficial da CAIXA.
+${rodapeUF(im.uf)}
 </div></footer>
 
 <div class="sticky-cta sticky-cta--visible" id="sticky-cta-enc" aria-hidden="false">
@@ -600,10 +656,12 @@ Valores e situação sujeitos a alteração — confirme sempre no edital e na f
 // ============================================================
 // Hub de cidade: pagina programatica SEO para cada cidade
 // ============================================================
-function gerarHubCidade(hub, imoveis, todosHubs) {
+// extras (opcional, camada territorial): { disponiveis, secaoTerritorial, faq, estado:{nome,url}, ldPlace }
+function gerarHubCidade(hub, imoveis, todosHubs, extras) {
+extras = extras || {};
 const { slug, cidade, uf, nome } = hub;
 const wa = "https://wa.me/" + (WHATS[uf] || WHATS.RS) + "?text=" + encodeURIComponent("Olá Reginaldo! Quero ver imóveis da Caixa em " + nome + ".");
-const disponiveis = imoveis.filter(im =>
+const disponiveis = Array.isArray(extras.disponiveis) ? extras.disponiveis : imoveis.filter(im =>
 (im.status || "Disponivel") === "Disponivel" &&
 (im.cidade || "").toUpperCase() === cidade
 );
@@ -642,7 +700,7 @@ ${htmlOcupacaoCard(im.ocupacao || (im._det ? im._det.ocupacao : null) || null)}
 
 const restantes = disponiveis.slice(20);
 const restantesHTML = restantes.length ? `<details class="faq-item"><summary class="faq-q">Ver os outros ${restantes.length} imóveis em ${esc(nome)}</summary><ul style="padding:.75rem 1rem 1rem 2rem;line-height:1.9;font-size:.9rem">${restantes.map(im => `<li><a href="${BASE}/imovel/${im.id}.html">${esc(im.tipo)} - ${esc(cap(im.bairro || im.cidade))} - ${brl(im.preco)} (cód. ${esc(im.id)})</a></li>`).join("")}</ul></details>` : "";
-const faqItems = [
+const faqItems = (Array.isArray(extras.faq) ? extras.faq : []).concat([
 { q: "Preciso de corretor para comprar imóvel da Caixa em " + nome + "?",
 a: "Não é obrigatório, mas um corretor credenciado CRECI agiliza a análise do edital, confere a matrícula e orienta sobre a desocupação — evitando surpresas após o lance." },
 { q: "O FGTS pode ser usado em imóveis da Caixa em " + nome + "?",
@@ -651,14 +709,16 @@ a: "Depende de cada edital. Muitos imóveis de venda direta aceitam FGTS; leilõ
 a: "ITBI (varia por município), emolumentos de cartório, eventual comissão de leiloeiro (5% nos leilões) e, se o imóvel estiver ocupado, custos de desocupação. Use nossa Calculadora ROI para estimar." },
 { q: "Como funciona a vistoria do imóvel antes do lance em " + nome + "?",
 a: "A Caixa não garante vistoria interna. Avalie a localização, consulte a matrícula e, quando possível, veja o exterior. Imóveis ocupados têm risco adicional de danos." }
-];
+]);
 const faqHTML = faqItems.map((f, i2) => `<details class="faq-item"${i2 === 0 ? " open" : ""}>
 <summary class="faq-q">${esc(f.q)}</summary>
 <p class="faq-a">${esc(f.a)}</p>
 </details>`).join("\n");
 
 const ldItemList = { "@context":"https://schema.org","@type":"ItemList","name":"Imóveis da Caixa em "+nome,"url":hubUrl,"numberOfItems":n,"itemListElement":disponiveis.slice(0,10).map((im,i2)=>({"@type":"ListItem","position":i2+1,"url":BASE+"/imovel/"+im.id+".html","name":im.tipo+" em "+cap(im.cidade)+" — "+brl(im.preco)})) };
-const ldBreadcrumb = { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Imóveis Caixa","item":BASE+"/imoveis.html"},{"@type":"ListItem","position":3,"name":"Leilão Caixa "+nome,"item":hubUrl}] };
+const ldBreadcrumb = { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":(extras.estado
+? [{"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":extras.estado.nome,"item":BASE+extras.estado.url},{"@type":"ListItem","position":3,"name":"Leilão Caixa "+nome,"item":hubUrl}]
+: [{"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Imóveis Caixa","item":BASE+"/imoveis.html"},{"@type":"ListItem","position":3,"name":"Leilão Caixa "+nome,"item":hubUrl}]) };
 const ldFaq = { "@context":"https://schema.org","@type":"FAQPage","mainEntity":faqItems.map(f2=>({"@type":"Question","name":f2.q,"acceptedAnswer":{"@type":"Answer","text":f2.a}})) };
 
 return `<!doctype html>
@@ -689,7 +749,12 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*=
 <script type="application/ld+json">${JSON.stringify(ldItemList).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify(ldBreadcrumb).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify(ldFaq).replace(/</g, '\\u003c')}</script>
+${extras.ldPlace ? `<script type="application/ld+json">${JSON.stringify(extras.ldPlace).replace(/</g, '\\u003c')}</script>` : ""}
 <style>
+.tabela{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:1.5rem}.tabela th,.tabela td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}.tabela th{color:var(--navy)}.tabela td.n,.tabela th.n{text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1.5rem}.chip{display:inline-block;background:#fff;border:1px solid var(--gold);border-radius:50px;padding:.25rem .7rem;font-size:.82rem;color:var(--navy);font-weight:600;text-decoration:none}
+.fatos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem;margin-bottom:1rem}.fato{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:.88rem;color:var(--ink2)}.fato b{display:block;color:var(--navy);font-size:1rem}
+.fonte{font-size:.78rem;color:var(--muted);margin-bottom:1.5rem}.fonte a{color:var(--muted)}
 .hub-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy-d) 0%,var(--navy2) 100%);color:#fff;padding:2.5rem 1rem 2rem;text-align:center}
 .hub-hero h1{font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.1rem);font-weight:600;margin:0 0 .5rem;color:#fff}
 .hub-hero p{color:#c3d0e0;margin:0;font-size:1rem}
@@ -748,7 +813,7 @@ details[open] .faq-q::before{content:"- "}
 <script>document.getElementById('burger').addEventListener('click',function(){document.getElementById('mainnav').classList.toggle('open');});</script>
 
 <nav class="crumb" style="max-width:960px;margin:0 auto;padding:.5rem 1rem;font-size:.8rem;color:var(--muted)">
-<a href="../../index.html">Início</a> &rsaquo; <a href="../../imoveis.html">Imóveis Caixa</a> &rsaquo; <span>Leilão Caixa ${esc(nome)}</span>
+<a href="../../index.html">Início</a> &rsaquo; ${extras.estado ? `<a href="${extras.estado.url}">${esc(extras.estado.nome)}</a>` : `<a href="../../imoveis.html">Imóveis Caixa</a>`} &rsaquo; <span>Leilão Caixa ${esc(nome)}</span>
 </nav>
 
 <section class="hub-hero">
@@ -770,6 +835,8 @@ ${restantesHTML}
 <p style="text-align:center;margin-bottom:2rem"><a class="btn ghost" href="../../imoveis.html" style="display:inline-flex">Ver todos os imóveis RS &amp; SC</a></p>`
 : `<div class="empty-state"><p>&#127968; No momento não há imóveis listados em ${esc(nome)}.</p><p>Os dados são atualizados até 7x ao dia &mdash; volte em breve ou veja a lista completa.</p><a class="btn ghost" href="../../imoveis.html" style="display:inline-flex;margin-top:1rem">Ver todos os imóveis</a></div>`}
 
+${extras.secaoTerritorial || ""}
+
 <h2>Como funciona a arrematação em ${esc(nome)}</h2>
 <div class="hub-text">
 <p>Imóveis da Caixa Econômica Federal em ${esc(nome)} são ofertados em duas modalidades principais: <strong>leilão extrajudicial</strong> (com leiloeiro oficial e comissão de 5%) e <strong>venda direta online</strong> (sem comissão de leiloeiro). Em ambos os casos, o comprador é responsável pelos custos de transferência, incluindo:</p>
@@ -783,7 +850,7 @@ ${restantesHTML}
 
 <h2>Assessoria com CRECI próprio em ${esc(nome)}</h2>
 <div class="hub-cta-box">
-<p>Reginaldo Rosso &mdash; CRECI/RS 28565J &middot; CRECI/SC 8152J &mdash; confere edital, matrícula e situação de ocupação <strong>sem custo para o comprador</strong>. A comissão é paga pela Caixa.</p>
+<p>Reginaldo Rosso &mdash; ${esc(registroUF(uf))} &mdash; confere edital, matrícula e situação de ocupação <strong>sem custo para o comprador</strong>. A comissão é paga pela Caixa.</p>
 <a class="btn wa" href="${wa}" target="_blank" rel="noopener" style="display:inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Analisar um imóvel em ${esc(nome)}</a>
 </div>
 
@@ -795,8 +862,7 @@ ${outrasCidadesHTML ? `<div class="hub-outras-cidades" style="margin-top:1.5rem;
 </div>
 
 <footer style="padding:1.5rem 1rem;text-align:center;font-size:.85rem;color:var(--muted)"><div class="footer-inner">
-<b>Reginaldo Rosso</b> - Corretor de Imóveis &middot; CRECI/RS 28565J &middot; CRECI/SC 8152J<br>
-Valores e situação sujeitos a alteração &mdash; confirme sempre no edital e na ficha oficial da Caixa. Site de um corretor credenciado; não é um site oficial da CAIXA.
+${rodapeUF(uf)}
 </div></footer>
 <a class="wafloat" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M.06 24l1.68-6.16A11.9 11.9 0 01.16 11.9C.16 5.34 5.5 0 12.06 0a11.8 11.8 0 018.4 3.49 11.8 11.8 0 013.48 8.4c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.7-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.4 1.59 5.45 0 9.9-4.43 9.9-9.88a9.86 9.86 0 00-9.88-9.9C6.6 1.98 2.16 6.42 2.16 11.9c0 2.22.65 3.88 1.74 5.62l-.99 3.62 3.75-.94z"/></svg></a>
 </body>
@@ -934,10 +1000,17 @@ const ld = {
 }
 };
 const hubEntry = HUB_MAPA[(i.cidade||"").toUpperCase()];
+// Camada territorial: Inicio > cidade > bairro > imovel (quando a cidade/bairro tem pagina)
+const tl = terrLinks(i.id);
 const ldBreadcrumb = {
 "@context": "https://schema.org",
 "@type": "BreadcrumbList",
-"itemListElement": [
+"itemListElement": tl
+? [{ "@type": "ListItem", "position": 1, "name": "Início", "item": BASE + "/" },
+{ "@type": "ListItem", "position": 2, "name": "Leilão Caixa " + tl.municipio.nome, "item": BASE + tl.municipio.url }]
+.concat(tl.localidade ? [{ "@type": "ListItem", "position": 3, "name": tl.localidade.nome, "item": BASE + tl.localidade.url }] : [])
+.concat([{ "@type": "ListItem", "position": tl.localidade ? 4 : 3, "name": titulo, "item": url }])
+: [
 { "@type": "ListItem", "position": 1, "name": "Início", "item": BASE + "/" },
 hubEntry
 ? { "@type": "ListItem", "position": 2, "name": "Leilão Caixa " + hubEntry.nome, "item": BASE + "/leilao-caixa/" + hubEntry.uf.toLowerCase() + "/" + hubEntry.slug + ".html" }
@@ -1030,7 +1103,7 @@ return `<!doctype html>
 </header>
 <script>document.getElementById('burger').addEventListener('click',function(){document.getElementById('mainnav').classList.toggle('open');});</script>
 
-<div class="crumb"><a href="../index.html">Início</a> &rsaquo; <a href="../imoveis.html">Imóveis Caixa</a> &rsaquo; ${hubEntry && hubEntry.uf===i.uf ? `<a href="../leilao-caixa/${hubEntry.uf.toLowerCase()}/${hubEntry.slug}.html">Leilão Caixa ${esc(hubEntry.nome)}</a>` : `<a href="../imoveis.html#q=${encodeURIComponent(i.cidade)}">${esc(cidade)}</a>`} &rsaquo; <span>cod. ${esc(i.id)}</span></div>
+<div class="crumb"><a href="../index.html">Início</a> &rsaquo; <a href="../imoveis.html">Imóveis Caixa</a> &rsaquo; ${tl ? `<a href="..${tl.municipio.url}">Leilão Caixa ${esc(tl.municipio.nome)}</a>${tl.localidade ? ` &rsaquo; <a href="..${tl.localidade.url}">${esc(tl.localidade.nome)}</a>` : ""}` : hubEntry && hubEntry.uf===i.uf ? `<a href="../leilao-caixa/${hubEntry.uf.toLowerCase()}/${hubEntry.slug}.html">Leilão Caixa ${esc(hubEntry.nome)}</a>` : `<a href="../imoveis.html#q=${encodeURIComponent(i.cidade)}">${esc(cidade)}</a>`} &rsaquo; <span>cod. ${esc(i.id)}</span></div>
 
 <div class="body dethead">
 <div class="ctype">${esc(kicker)}</div>
@@ -1187,8 +1260,7 @@ ${notaHTML}
 <p class="back"><a href="../imoveis.html">&larr; Ver todos os imóveis</a></p>
 
 <footer style="padding:1.5rem 1rem;white-space:normal;word-break:normal;text-align:center"><div class="footer-inner">
-<b>Reginaldo Rosso</b> - Corretor de Imoveis &middot; CRECI/RS 28565J &middot; CRECI/SC 8152J<br>
-Valores e situação sujeitos a alteração - confirme sempre no edital e na ficha oficial da Caixa. Site de um corretor credenciado; não é um site oficial da CAIXA.
+${rodapeUF(i.uf)}
 </div></footer>
 
 <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
@@ -1486,43 +1558,26 @@ console.log("Imoveis: "+imoveis.length+" | com ficha detalhada do banco: "+comDe
 
   // ===== Hubs de cidade: recalcula TOP 10 por volume + mantem fixas e ja existentes vivos =====
   {
-    const disponiveisPorCidade = {};
-    for (const im of imoveis) {
-      if ((im.status||"Disponivel") !== "Disponivel") continue;
-      const cid = (im.cidade||"").toUpperCase().trim();
-      if (!cid) continue;
-      const key = cid + "|" + im.uf;
-      disponiveisPorCidade[key] = (disponiveisPorCidade[key]||0) + 1;
-    }
-    const candidatos = new Map();
-    for (const h of HUB_FIXAS) candidatos.set(h.cidade+"|"+h.uf, h);
-    const top10 = Object.keys(disponiveisPorCidade).sort((a,b)=>disponiveisPorCidade[b]-disponiveisPorCidade[a]).slice(0,10);
-    for (const key of top10) {
-      if (candidatos.has(key)) continue;
-      const partes = key.split("|");
-      candidatos.set(key, hubResolver(partes[0], partes[1]));
-    }
-    for (const ufDir of ["rs","sc"]) {
-      const dir = path.join(__dirname, "leilao-caixa", ufDir);
-      if (!fs.existsSync(dir)) continue;
-      for (const f of fs.readdirSync(dir)) {
-        if (!f.endsWith(".html")) continue;
-        const slugExistente = f.replace(".html","");
-        let jaTem = false;
-        for (const h of candidatos.values()) { if (h.slug === slugExistente && h.uf.toLowerCase() === ufDir) { jaTem = true; break; } }
-        if (jaTem) continue;
-        const ufUpper = ufDir.toUpperCase();
-        let cidadeEncontrada = null;
-        for (const chave in HUB_NOMES_CONHECIDOS) {
-          if (chave.endsWith("|"+ufUpper) && HUB_NOMES_CONHECIDOS[chave].slug === slugExistente) { cidadeEncontrada = chave.split("|")[0]; break; }
-        }
-        if (cidadeEncontrada) candidatos.set(cidadeEncontrada+"|"+ufUpper, hubResolver(cidadeEncontrada, ufUpper));
-      }
-    }
-    HUB_CIDADES = Array.from(candidatos.values());
+    HUB_CIDADES = calcularHubCidades(imoveis, __dirname);
     HUB_MAPA = {};
     for (const h of HUB_CIDADES) HUB_MAPA[h.cidade] = h;
     console.log("Hubs de cidade: "+HUB_CIDADES.length+" no total ("+HUB_FIXAS.length+" fixas, top 10 por volume e hubs ja publicados em disco).");
+  }
+
+  // ===== Camada territorial (estado > municipio > bairro, ver territorial/) =====
+  // Isolada: se falhar, o site segue gerando exatamente como antes.
+  try {
+    for (const im of imoveis) {
+      const rf = resolverFinanciamento(im._det, im.financiamento!=null?im.financiamento:null, im.descricao);
+      Object.defineProperty(im, "_financiavel", { value: rf==="Sim"?true:rf==="Não"?false:null, enumerable: false, configurable: true });
+    }
+    TERR = require("./territorial/gerar-territorial");
+    TERR_PREP = TERR.prepararTerritorial({ imoveis: imoveis, hubs: HUB_CIDADES, raiz: __dirname });
+    const tt = TERR_PREP.totais;
+    console.log("Territorial: "+tt.ativos_com_municipio+"/"+tt.ativos+" ativos com municipio, "+tt.ativos_com_localidade+" com bairro/localidade.");
+  } catch (e) {
+    TERR = null; TERR_PREP = null;
+    console.log("Camada territorial falhou (paginas seguem sem ela): " + (e && e.message));
   }
 
 if(!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR,{recursive:true});
@@ -1741,10 +1796,25 @@ console.log("Orfaos convertidos em stubs de redirect: " + orfaosGerados);
 for (const hub of HUB_CIDADES) {
 const hubDir = path.join(__dirname, "leilao-caixa", hub.uf.toLowerCase());
 if (!fs.existsSync(hubDir)) fs.mkdirSync(hubDir, { recursive: true });
-const hubHtml = gerarHubCidade(hub, imoveis, HUB_CIDADES);
+let hubExtras;
+try { hubExtras = (TERR && TERR_PREP) ? (TERR.extrasDoHub(TERR_PREP, hub) || undefined) : undefined; } catch(e){ hubExtras = undefined; }
+const hubHtml = gerarHubCidade(hub, imoveis, HUB_CIDADES, hubExtras);
 fs.writeFileSync(path.join(hubDir, hub.slug + ".html"), hubHtml);
 const disp = imoveis.filter(im => (im.status||"Disponivel")==="Disponivel" && (im.cidade||"").toUpperCase()===hub.cidade).length;
 console.log("Hub gerado: /leilao-caixa/" + hub.uf.toLowerCase() + "/" + hub.slug + ".html (" + disp + " imoveis)");
+}
+
+// === Paginas territoriais: estado, cidades sem hub, bairros, 404 e sitemaps territoriais ===
+if (TERR && TERR_PREP) {
+try {
+const rt = TERR.gerarTerritorial(TERR_PREP, {
+gerarHub: gerarHubCidade, imoveis: imoveis, hubs: HUB_CIDADES,
+fotoDe: function(im){ return EXCLUIR_FOTOS.has(String(im.id)) ? PLACEHOLDER_URL : "https://venda-imoveis.caixa.gov.br/fotos/F" + im.id + "21.jpg"; }
+});
+console.log("Paginas territoriais: "+rt.paginas.length+" no manifesto ("+rt.cobertura.paginas.indexaveis+" indexaveis), "+rt.gravadas+" arquivos alterados.");
+} catch (e) {
+console.log("Paginas territoriais falharam (resto do site gerado normalmente): " + (e && e.message));
+}
 }
 
 console.log("Geradas "+n+" paginas em /imovel/ ("+nDisp+" disponiveis, "+nEnc+" encerradas, "+comDetalhe+" com ficha) e sitemap com "+(nDisp+fixas.length)+" URLs.");
@@ -1753,4 +1823,4 @@ console.log("Geradas "+n+" paginas em /imovel/ ("+nDisp+" disponiveis, "+nEnc+" 
 
 // Exports para testes (tests/gerar-imoveis.test.js) - nao afeta a execucao
 // via `node gerar-imoveis.js` (guardada por require.main acima).
-module.exports = { parsePracas, htmlPracasDetalhe, resolverFinanciamento, resolverFgts, detectarAVistaExclusivo, htmlPrazoDetalhe, htmlPrazoCard, diasAteEncerramento, quedaDePublicacaoSuspeita, resolverTextoDebito, estaNoSnapshotCsvOficial, carregarSnapshotCsvOficial, dataFimPublicavel, separarPorSnapshot };
+module.exports = { gerarHubCidade, calcularHubCidades, hubSlugify, parsePracas, htmlPracasDetalhe, resolverFinanciamento, resolverFgts, detectarAVistaExclusivo, htmlPrazoDetalhe, htmlPrazoCard, diasAteEncerramento, quedaDePublicacaoSuspeita, resolverTextoDebito, estaNoSnapshotCsvOficial, carregarSnapshotCsvOficial, dataFimPublicavel, separarPorSnapshot };

@@ -1,0 +1,41 @@
+{
+  "importado_em": "2026-12-14",
+  "data_coleta_da_base": "2026-12-14",
+  "descricao": "Base publica de municipios e localidades de RS e SC (IBGE, OpenStreetMap, OpenCEP, leis municipais). Nenhum dado de cliente ou de outro portal.",
+  "arquivos_de_entrada": {
+    "bairros.json": {
+      "sha256": "6d63a47449405254555bb6ad6f196b01a3d2a7d49af95d73dad152228e670769",
+      "bytes": 14336298
+    },
+    "municipios.json": {
+      "sha256": "69871a17e408584461b7c004a381891fb9bd9ba72d4bf41b1743607a830cbf3d",
+      "bytes": 224160
+    },
+    "fontes_leis_municipais.csv": {
+      "sha256": "29125193da4fd4ce8c82f45ef150604f9a543f0fdcab7051661b3016d14fff60",
+      "bytes": 39265
+    },
+    "malha_municipios_RS.geojson": {
+      "sha256": "d7fc1ba914870a2a9f94c39fcc29091e4c276d3ca9e5fafbc328bf887e767f46",
+      "bytes": 3784308
+    },
+    "malha_municipios_SC.geojson": {
+      "sha256": "e78b893fec953b9586d4fed77d9c615bdb8f58e15e02df4367eb1c3ec606ce86",
+      "bytes": 2317254
+    }
+  },
+  "fontes": {
+    "municipios_distritos": "API IBGE Localidades (servicodados.ibge.gov.br/api/v1/localidades)",
+    "populacao_municipio": "IBGE SIDRA tabela 4709 (Censo 2022)",
+    "bairros_ibge_2022": "https://www.ipea.gov.br/geobr/data_gpkg/neighborhood/2022/neighborhoods_2022.gpkg (malha de bairros do Censo 2022, conferida com SIDRA 9923)",
+    "openstreetmap": "https://download.geofabrik.de/south-america/brazil/sul-latest.osm.pbf (extrato de 2026-12-13)",
+    "cep": "OpenCEP 2.0.1 (licenca MIT), cobertura parcial do DNE dos Correios",
+    "leis_municipais": "pesquisa em 124 municipios, URLs em export/fontes_leis_municipais.csv",
+    "malha_municipal": "API de malhas do IBGE v3 (centroide calculado pelo script)"
+  },
+  "totais": {
+    "municipios": 792,
+    "localidades": 20758
+  },
+  "erros": []
+}

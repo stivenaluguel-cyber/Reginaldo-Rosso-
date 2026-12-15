@@ -1,0 +1,43 @@
+name: Revalidar base territorial
+
+# Toda segunda de manha: confere a base territorial contra o IBGE e roda os
+# testes da camada territorial. So relata (resumo do job); nao commita nada.
+on:
+  schedule:
+    - cron: '17 9 * * 1'   # segunda, 06:17 em Brasilia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: territorial-revalidar
+  cancel-in-progress: true
+
+jobs:
+  revalidar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Testes da camada territorial
+        run: node --test tests/territorial.test.js
+
+      - name: Base contra a API do IBGE
+        run: node territorial/scripts/revalidar-ibge.js --markdown revalidacao.md
+
+      - name: Resumo
+        if: always()
+        run: |
+          if [ -f revalidacao.md ]; then cat revalidacao.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f territorial/dados/cobertura.json ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            node -e 'const c=require("./territorial/dados/cobertura.json");const a=c.associacao;console.log("Associação: "+a.ativos_com_localidade+"/"+a.imoveis_ativos+" imóveis à venda com bairro ("+a.pct_ativos_com_localidade+"%). Bairros da Caixa sem localidade: "+a.bairros_da_caixa_sem_localidade+". Páginas indexáveis: "+c.paginas.indexaveis+".")' >> "$GITHUB_STEP_SUMMARY"
+          fi

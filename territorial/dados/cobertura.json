@@ -1,0 +1,113 @@
+{
+ "regras": {
+  "_leia": "Regras de publicacao das paginas territoriais. A = tem imovel da Caixa a venda agora (pagina publicada e indexavel). B = sem imovel a venda agora, mas com historico real de imoveis da Caixa no lugar (pagina publicada e indexavel). C = sem conteudo suficiente: nenhum arquivo e gerado; a URL e atendida pelo 404.html (status HTTP 404, noindex) com os dados da base territorial. Pagina que ja foi publicada e caiu para C continua no ar com noindex.",
+  "municipio": {
+   "A_min_ativos": 1,
+   "B_min_encerrados": 3
+  },
+  "localidade": {
+   "A_min_ativos": 1,
+   "B_min_encerrados": 3,
+   "metodos_aceitos": [
+    "exata",
+    "expandida",
+    "sem_prefixo",
+    "nucleo",
+    "parenteses_exata",
+    "parenteses_expandida",
+    "parenteses_sem_prefixo",
+    "parenteses_nucleo"
+   ]
+  },
+  "cards_por_pagina": 24,
+  "encerrados_listados": 12,
+  "cidades_proximas": 6,
+  "bairros_proximos": 8
+ },
+ "por_uf": {
+  "RS": {
+   "municipios_na_base": 497,
+   "localidades_na_base": 12045,
+   "por_categoria": {
+    "bairro_oficial": 2301,
+    "bairro_popular": 2529,
+    "distrito": 2820,
+    "localidade_rural": 5346,
+    "loteamento_condominio": 832,
+    "praia_balneario": 86
+   },
+   "por_confianca": {
+    "alta": 3711,
+    "media": 319,
+    "baixa": 8015
+   },
+   "municipios_com_bairros_oficiais": 163,
+   "municipios_so_com_bairros_nao_oficiais": 334,
+   "municipios_sem_bairros": 0,
+   "municipios_A": 95,
+   "municipios_B": 5,
+   "municipios_C": 397,
+   "municipios_com_pagina": 100,
+   "localidades_A": 349,
+   "localidades_B": 11,
+   "localidades_com_imovel_associado": 569,
+   "imoveis_ativos": 1186
+  },
+  "SC": {
+   "municipios_na_base": 295,
+   "localidades_na_base": 8713,
+   "por_categoria": {
+    "bairro_oficial": 1878,
+    "bairro_popular": 1585,
+    "distrito": 948,
+    "localidade_rural": 3986,
+    "loteamento_condominio": 1422,
+    "praia_balneario": 158
+   },
+   "por_confianca": {
+    "alta": 2352,
+    "media": 245,
+    "baixa": 6116
+   },
+   "municipios_com_bairros_oficiais": 131,
+   "municipios_so_com_bairros_nao_oficiais": 164,
+   "municipios_sem_bairros": 0,
+   "municipios_A": 58,
+   "municipios_B": 3,
+   "municipios_C": 234,
+   "municipios_com_pagina": 61,
+   "localidades_A": 126,
+   "localidades_B": 10,
+   "localidades_com_imovel_associado": 259,
+   "imoveis_ativos": 187
+  }
+ },
+ "associacao": {
+  "imoveis_lidos": 2873,
+  "imoveis_ativos": 1373,
+  "ativos_com_municipio": 1373,
+  "ativos_com_localidade": 1316,
+  "pct_ativos_com_municipio": 100,
+  "pct_ativos_com_localidade": 95.8,
+  "metodos": {
+   "ambiguo_exata": 5,
+   "exata": 2684,
+   "expandida": 3,
+   "nucleo": 2,
+   "parenteses_exata": 10,
+   "parenteses_sem_prefixo": 1,
+   "sem_correspondencia": 145,
+   "sem_prefixo": 23
+  },
+  "cidades_da_caixa_sem_municipio": [],
+  "bairros_da_caixa_sem_localidade": 137
+ },
+ "paginas": {
+  "estado": 2,
+  "municipio_hub": 26,
+  "municipio_novas": 135,
+  "localidade": 496,
+  "indexaveis": 659,
+  "noindex_mantidas": 0
+ }
+}
