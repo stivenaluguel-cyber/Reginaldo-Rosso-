@@ -782,5 +782,21 @@
   "cidade": "SAO JOSE",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-15",
+  "uf": "RS",
+  "id": "8444413608450",
+  "cidade": "CANOAS",
+  "desconto": 51,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-15",
+  "uf": "SC",
+  "id": "1444419173903",
+  "cidade": "MORRO DA FUMACA",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
