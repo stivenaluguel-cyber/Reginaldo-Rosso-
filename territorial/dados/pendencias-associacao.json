@@ -1,0 +1,1810 @@
+{
+ "_leia": "Bairros escritos pela Caixa que nao casaram com nenhuma localidade da base (candidatos a localidade nova ou a apelido). Ordem: mais imoveis a venda primeiro.",
+ "bairros": [
+  {
+   "uf": "RS",
+   "municipio": "Rio Grande",
+   "codigo_ibge": "4315602",
+   "bairro_caixa": "VILA RURAL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 7,
+   "total": 7,
+   "ids": [
+    "10318263",
+    "10318264",
+    "8555520105101",
+    "10318267",
+    "10318265"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Viamão",
+   "codigo_ibge": "4323002",
+   "bairro_caixa": "MORRO SANTANA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 2,
+   "total": 2,
+   "ids": [
+    "8787708639600",
+    "8787701403318"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Viamão",
+   "codigo_ibge": "4323002",
+   "bairro_caixa": "ESTALAGEM",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 2,
+   "ids": [
+    "8787712330392",
+    "8787718546028"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Criciúma",
+   "codigo_ibge": "4204608",
+   "bairro_caixa": "VILA FLORESTA II",
+   "metodo": "ambiguo_exata",
+   "candidatos": [
+    "vila-floresta-i",
+    "vila-floresta-ii"
+   ],
+   "ativos": 1,
+   "total": 2,
+   "ids": [
+    "8444429469650",
+    "1444418997198"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "LOT PQ RES SÃO PEDRO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444422908704"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "PQ RES UMBU",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444433597640"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "VILA DUAS FIGUEIRAS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444429802359"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "VILA MORUMBY",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444425479502"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Bagé",
+   "codigo_ibge": "4301602",
+   "bairro_caixa": "VILA BRUNO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444420393989"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Cachoeirinha",
+   "codigo_ibge": "4303103",
+   "bairro_caixa": "Parque da Matriz I",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444415804915"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Capão da Canoa",
+   "codigo_ibge": "4304630",
+   "bairro_caixa": "PRAIA ZONA NORTE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444438767102"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Carazinho",
+   "codigo_ibge": "4304705",
+   "bairro_caixa": "Floresta",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8555503234799"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Carazinho",
+   "codigo_ibge": "4304705",
+   "bairro_caixa": "Vila Oriental",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444434241033"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Carazinho",
+   "codigo_ibge": "4304705",
+   "bairro_caixa": "VILA PRINCESA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444415163512"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Charqueadas",
+   "codigo_ibge": "4305355",
+   "bairro_caixa": "PQ RES MANOEL JOAO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444435183584"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Eldorado do Sul",
+   "codigo_ibge": "4306767",
+   "bairro_caixa": "Flor do Conde",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444414440318"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Eldorado do Sul",
+   "codigo_ibge": "4306767",
+   "bairro_caixa": "LOT PQ CIDADE VERDE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444430185732"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Gravataí",
+   "codigo_ibge": "4309209",
+   "bairro_caixa": "BOM SUCESSO",
+   "metodo": "ambiguo_exata",
+   "candidatos": [
+    "bom-sucesso",
+    "bonsucesso"
+   ],
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444403179859"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Guaíba",
+   "codigo_ibge": "4309308",
+   "bairro_caixa": "ZONA URBANA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8787717459393"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Igrejinha",
+   "codigo_ibge": "4310108",
+   "bairro_caixa": "XV de Novembro",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444434445895"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Imbé",
+   "codigo_ibge": "4310330",
+   "bairro_caixa": "BALNEÁRIO ST TEREZIN",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444413689930"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Imbé",
+   "codigo_ibge": "4310330",
+   "bairro_caixa": "HARMONIA EXTENCAO B",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444426400675"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Imbé",
+   "codigo_ibge": "4310330",
+   "bairro_caixa": "LAGOA VERMELHA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444410401466"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Itaqui",
+   "codigo_ibge": "4310603",
+   "bairro_caixa": "SESMARIA TUPARAI",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "10306953"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Itaqui",
+   "codigo_ibge": "4310603",
+   "bairro_caixa": "VILA COHAB",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "10176583"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Osório",
+   "codigo_ibge": "4313508",
+   "bairro_caixa": "PALMITAL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444412520861"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Passo Fundo",
+   "codigo_ibge": "4314100",
+   "bairro_caixa": "VILA DONARIA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8787710723567"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Pelotas",
+   "codigo_ibge": "4314407",
+   "bairro_caixa": "TRES VENDA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444426974795"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Porto Alegre",
+   "codigo_ibge": "4314902",
+   "bairro_caixa": "VILA DONA LEOPOLDINA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8787700585676"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Borja",
+   "codigo_ibge": "4318002",
+   "bairro_caixa": "PASSO DE SAO BORJA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444414442116"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Francisco de Paula",
+   "codigo_ibge": "4318200",
+   "bairro_caixa": "INDUSTRIAL ALTMAYER",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444422000011"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Sapiranga",
+   "codigo_ibge": "4319901",
+   "bairro_caixa": "MARIA DE OLIVEIRA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444419777140"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Tapejara",
+   "codigo_ibge": "4320909",
+   "bairro_caixa": "LOT RES ISIDORO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444434155650"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Tramandaí",
+   "codigo_ibge": "4321600",
+   "bairro_caixa": "NOVA TRAMANDAI Z N",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444436423678"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Três Coroas",
+   "codigo_ibge": "4321709",
+   "bairro_caixa": "ZONA URBADA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444423958120"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Três Passos",
+   "codigo_ibge": "4321907",
+   "bairro_caixa": "LOT LARSEN",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444410715940"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Uruguaiana",
+   "codigo_ibge": "4322400",
+   "bairro_caixa": "ITAPITOCAI",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444421847401"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Uruguaiana",
+   "codigo_ibge": "4322400",
+   "bairro_caixa": "LOT GUSTAVO IBARRA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444407962558"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Vera Cruz",
+   "codigo_ibge": "4322707",
+   "bairro_caixa": "LOT RES GRAMADO II",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444434887510"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Viamão",
+   "codigo_ibge": "4323002",
+   "bairro_caixa": "PASSO DA FIGUEIRA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444425900755"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Viamão",
+   "codigo_ibge": "4323002",
+   "bairro_caixa": "RINCAO DOS TELLES",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8787711497706"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Balneário Arroio do Silva",
+   "codigo_ibge": "4201950",
+   "bairro_caixa": "SANTA HELENA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "10306959"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Balneário Rincão",
+   "codigo_ibge": "4220000",
+   "bairro_caixa": "COM R. PROJETADA 4",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444416800697"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Cunhataí",
+   "codigo_ibge": "4204756",
+   "bairro_caixa": "LOT ERNESTO DIEL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444401657720"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Laguna",
+   "codigo_ibge": "4209409",
+   "bairro_caixa": "LOT PRAIA DO SOL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444421168105"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Morro da Fumaça",
+   "codigo_ibge": "4211207",
+   "bairro_caixa": "DIST EST DE COCAL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "1444419173903"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Passo de Torres",
+   "codigo_ibge": "4212254",
+   "bairro_caixa": "BALNEÁRIO BELLATORRE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444422302520"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Quilombo",
+   "codigo_ibge": "4214201",
+   "bairro_caixa": "LOT COLINA DO SOL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8555516831138"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "São José",
+   "codigo_ibge": "4216602",
+   "bairro_caixa": "FORQUILHINHAS LESTE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8787712889489"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Tubarão",
+   "codigo_ibge": "4218707",
+   "bairro_caixa": "PARQUE RES PINHEIROS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8555511568692"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Cachoeirinha",
+   "codigo_ibge": "4303103",
+   "bairro_caixa": "AGUAS MORTAS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 2,
+   "ids": [
+    "8555534094832",
+    "8787716450724"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Cachoeirinha",
+   "codigo_ibge": "4303103",
+   "bairro_caixa": "BOM PRINCIPIO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 2,
+   "ids": [
+    "1043020831993",
+    "8044200428930"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Eldorado do Sul",
+   "codigo_ibge": "4306767",
+   "bairro_caixa": "LOT RURAL ELDORADO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 2,
+   "ids": [
+    "1444419994974",
+    "1444421130965"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Porto Alegre",
+   "codigo_ibge": "4314902",
+   "bairro_caixa": "ALTO PETRÓPOLIS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 2,
+   "ids": [
+    "8042810001160",
+    "8555502697884"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "LOT RES VALE VERDE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787703259680"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "LOT VILA VASCONCELOS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444426847955"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "PASSO DA FIGUEIRA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444429829222"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "PASSO DORNELES",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8044500518845"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "PQ. RES. VALE VERDE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787703218666"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Bagé",
+   "codigo_ibge": "4301602",
+   "bairro_caixa": "NOVA ESPERANÇA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787716901149"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Bagé",
+   "codigo_ibge": "4301602",
+   "bairro_caixa": "SÃO BERNARDO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444419688901"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Cachoeirinha",
+   "codigo_ibge": "4303103",
+   "bairro_caixa": "CHACARA DAS ROSAS II",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787700179392"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Cachoeirinha",
+   "codigo_ibge": "4303103",
+   "bairro_caixa": "JARDIM DOS ESTADOS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787705682858"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Canoas",
+   "codigo_ibge": "4304606",
+   "bairro_caixa": "LOT RESID CANOAS LES",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787701835137"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Capão da Canoa",
+   "codigo_ibge": "4304630",
+   "bairro_caixa": "PRAIA CAPAO NOVO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444419175973"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Capão do Leão",
+   "codigo_ibge": "4304663",
+   "bairro_caixa": "LOTEAMENTO ZONA SUL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444420929240"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Carazinho",
+   "codigo_ibge": "4304705",
+   "bairro_caixa": "SOMMER",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444434799450"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Caxias do Sul",
+   "codigo_ibge": "4305108",
+   "bairro_caixa": "JARDIM DO AMAZONAS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1787700462614"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Caxias do Sul",
+   "codigo_ibge": "4305108",
+   "bairro_caixa": "LOT. COLINA DO SOL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444407593234"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Caxias do Sul",
+   "codigo_ibge": "4305108",
+   "bairro_caixa": "RESIDENCIAL PRISCILA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444425826318"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Caxias do Sul",
+   "codigo_ibge": "4305108",
+   "bairro_caixa": "VILA ALPINA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444429739410"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Charqueadas",
+   "codigo_ibge": "4305355",
+   "bairro_caixa": "LOT PQ ORVALINO DORN",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8555512745121"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Charqueadas",
+   "codigo_ibge": "4305355",
+   "bairro_caixa": "PARQUE ORVALINO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444402605570"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Farroupilha",
+   "codigo_ibge": "4307906",
+   "bairro_caixa": "DO MAIO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787703429985"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Feliz",
+   "codigo_ibge": "4308102",
+   "bairro_caixa": "PICADA CARÁ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444421964270"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Frederico Westphalen",
+   "codigo_ibge": "4308508",
+   "bairro_caixa": "S. FRANCISCO PAULA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444414245556"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "General Câmara",
+   "codigo_ibge": "4308805",
+   "bairro_caixa": "SUBURBIOS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10286293"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Horizontina",
+   "codigo_ibge": "4309605",
+   "bairro_caixa": "VILA BELO HORIZONTE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10286304"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Jaguarão",
+   "codigo_ibge": "4311007",
+   "bairro_caixa": "BAIRRO LUCAS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444418151378"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Marau",
+   "codigo_ibge": "4311809",
+   "bairro_caixa": "BAIRRO SANTA HELENA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444417012457"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Nonoai",
+   "codigo_ibge": "4312708",
+   "bairro_caixa": "LOT NASCER DO SOL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444408755718"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Nonoai",
+   "codigo_ibge": "4312708",
+   "bairro_caixa": "LOTEAMENTO ANILOC",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10187974"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Nova Santa Rita",
+   "codigo_ibge": "4313375",
+   "bairro_caixa": "FLORESTA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444428193740"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Osório",
+   "codigo_ibge": "4313508",
+   "bairro_caixa": "ARROIO DAS PEDRAS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10208356"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Osório",
+   "codigo_ibge": "4313508",
+   "bairro_caixa": "RETIRO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444420275811"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Paraí",
+   "codigo_ibge": "4314001",
+   "bairro_caixa": "LOTEAMENTO SAO LUCAS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787708622210"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Parobé",
+   "codigo_ibge": "4314050",
+   "bairro_caixa": "COLINA DO LEAO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444417615710"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Parobé",
+   "codigo_ibge": "4314050",
+   "bairro_caixa": "EMANCIPAÇÃO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444429220929"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Parobé",
+   "codigo_ibge": "4314050",
+   "bairro_caixa": "GUARUJÁ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10214658"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Parobé",
+   "codigo_ibge": "4314050",
+   "bairro_caixa": "PARAÍSO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10164105"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Parobé",
+   "codigo_ibge": "4314050",
+   "bairro_caixa": "PARAOBÉ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444427340480"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Passo Fundo",
+   "codigo_ibge": "4314100",
+   "bairro_caixa": "JABOTICABAL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444420992696"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Pelotas",
+   "codigo_ibge": "4314407",
+   "bairro_caixa": "JARDIM EUROPA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444424471362"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Pelotas",
+   "codigo_ibge": "4314407",
+   "bairro_caixa": "LOT RES PAINEIRAS I",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444424446716"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Pelotas",
+   "codigo_ibge": "4314407",
+   "bairro_caixa": "VILA SILVA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444404673662"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Pelotas",
+   "codigo_ibge": "4314407",
+   "bairro_caixa": "ZONA NORTE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787708487843"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Portão",
+   "codigo_ibge": "4314803",
+   "bairro_caixa": "VÁRZEA DO PORTÃO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10286390"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Porto Alegre",
+   "codigo_ibge": "4314902",
+   "bairro_caixa": "IPANEMA IMPERIAL PQ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1600000091794"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Porto Alegre",
+   "codigo_ibge": "4314902",
+   "bairro_caixa": "JARDIM LEOPOLDINA II",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444414732970"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Porto Alegre",
+   "codigo_ibge": "4314902",
+   "bairro_caixa": "LOT PORTAL PORTO SEC",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8555535679141"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Rio Grande",
+   "codigo_ibge": "4315602",
+   "bairro_caixa": "VILA BRAZ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787708484895"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Sananduva",
+   "codigo_ibge": "4316600",
+   "bairro_caixa": "COHASA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444405970083"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Sant'Ana do Livramento",
+   "codigo_ibge": "4317103",
+   "bairro_caixa": "JARDIM RESIDENCIAL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444403033862"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Santa Cruz do Sul",
+   "codigo_ibge": "4316808",
+   "bairro_caixa": "LOT N SANTA CRUZ  II",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444411638344"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Santo Antônio da Patrulha",
+   "codigo_ibge": "4317608",
+   "bairro_caixa": "NV BOM PRINCIPIO II",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444433448459"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Luiz Gonzaga",
+   "codigo_ibge": "4318903",
+   "bairro_caixa": "BAIRRO PAZ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444411709748"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Marcos",
+   "codigo_ibge": "4319000",
+   "bairro_caixa": "FRANCISCO DONATO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8555511822580"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Marcos",
+   "codigo_ibge": "4319000",
+   "bairro_caixa": "JARDIM DOS PLATANOS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10283598"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Sepé",
+   "codigo_ibge": "4319604",
+   "bairro_caixa": "LOT DUDU CONSTRUÇÕES",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444416240365"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Sepé",
+   "codigo_ibge": "4319604",
+   "bairro_caixa": "VILA KURTZ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444409019691"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Sapiranga",
+   "codigo_ibge": "4319901",
+   "bairro_caixa": "ST 10 PLANO DIRETOR",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444407179837"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Sarandi",
+   "codigo_ibge": "4320107",
+   "bairro_caixa": "LT SANTA GEMA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8555506485733"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Serafina Corrêa",
+   "codigo_ibge": "4320404",
+   "bairro_caixa": "BAIRRO SÃO CRISTOVÃO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444423737903"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Serafina Corrêa",
+   "codigo_ibge": "4320404",
+   "bairro_caixa": "INDUSTRIAL SALETE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10210455"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Serafina Corrêa",
+   "codigo_ibge": "4320404",
+   "bairro_caixa": "LOT CALGARO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444428509429"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Serafina Corrêa",
+   "codigo_ibge": "4320404",
+   "bairro_caixa": "MONTE GRAPPA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444405867744"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Tapera",
+   "codigo_ibge": "4321006",
+   "bairro_caixa": "LOT HAUMPENTHAL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444412475058"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Tramandaí",
+   "codigo_ibge": "4321600",
+   "bairro_caixa": "EMBOABA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444419824564"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Tramandaí",
+   "codigo_ibge": "4321600",
+   "bairro_caixa": "SÃO GERALDO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444415309272"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Três Passos",
+   "codigo_ibge": "4321907",
+   "bairro_caixa": "LOTEAM. LEINDECKER",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1555508152679"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Vera Cruz",
+   "codigo_ibge": "4322707",
+   "bairro_caixa": "BOS DE VILLA THEREZA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444402067879"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Xangri-lá",
+   "codigo_ibge": "4323804",
+   "bairro_caixa": "PRAIA RAINHA DO MAR",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1555517731937"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Xangri-lá",
+   "codigo_ibge": "4323804",
+   "bairro_caixa": "QUINTAS DO LAGO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444411055340"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Campos Novos",
+   "codigo_ibge": "4203600",
+   "bairro_caixa": "N SRA LOURDES",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444419015291"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Capinzal",
+   "codigo_ibge": "4203907",
+   "bairro_caixa": "SAO CRISTOVAO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444418642762"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Catanduvas",
+   "codigo_ibge": "4204004",
+   "bairro_caixa": "SAYONARA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444403532097"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Chapecó",
+   "codigo_ibge": "4204202",
+   "bairro_caixa": "MARECHALL BORMANN",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444418822426"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Coronel Freitas",
+   "codigo_ibge": "4204400",
+   "bairro_caixa": "HABITACIONAL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444415733503"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Criciúma",
+   "codigo_ibge": "4204608",
+   "bairro_caixa": "VILA ZULEIMA",
+   "metodo": "ambiguo_exata",
+   "candidatos": [
+    "vila-zuleima",
+    "vila-zuleima-2"
+   ],
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787711492887"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Guatambú",
+   "codigo_ibge": "4206652",
+   "bairro_caixa": "B. EXPANSÃO URBANA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444401028098"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Herval d'Oeste",
+   "codigo_ibge": "4206702",
+   "bairro_caixa": "ESTACAO RESERVA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444405801697"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Irani",
+   "codigo_ibge": "4207809",
+   "bairro_caixa": "ALTO IRANI",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444411099516"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Joinville",
+   "codigo_ibge": "4209102",
+   "bairro_caixa": "JARDIM IRIRIU",
+   "metodo": "ambiguo_exata",
+   "candidatos": [
+    "iririu",
+    "jardim-iririu"
+   ],
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444412900689"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Nova Veneza",
+   "codigo_ibge": "4211603",
+   "bairro_caixa": "LOT TREVIGLIO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444420550411"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Palhoça",
+   "codigo_ibge": "4211900",
+   "bairro_caixa": "LOT PQ VALE VERDE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787715865750"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Santo Amaro da Imperatriz",
+   "codigo_ibge": "4215703",
+   "bairro_caixa": "SÃO FRANCISCO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444422580328"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Videira",
+   "codigo_ibge": "4219309",
+   "bairro_caixa": "LOT POP LINHA BONITA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787700664371"
+   ]
+  }
+ ],
+ "cidades_sem_municipio": []
+}

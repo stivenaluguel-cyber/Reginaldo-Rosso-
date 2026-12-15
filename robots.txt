@@ -4,5 +4,9 @@ Disallow: /gestao.html
 Disallow: /painel-interno.html
 Disallow: /painel-dados.json
 Disallow: /social/
+# dados brutos da base territorial (lidos pela busca e pelo 404, nao sao paginas)
+Disallow: /territorial/
 
 Sitemap: https://reginaldorosso.com.br/sitemap.xml
+Sitemap: https://reginaldorosso.com.br/sitemap-territorial-rs.xml
+Sitemap: https://reginaldorosso.com.br/sitemap-territorial-sc.xml

@@ -1,0 +1,32 @@
+{
+  "_leia": "Fonte unica da identificacao profissional por UF. Toda pagina territorial, de cidade e de imovel pega daqui o registro da UF da propria pagina. Nao trocar numero sem documento do CRECI. Ver docs/territorial/CRECI-POR-UF.md.",
+  "responsavel": "Reginaldo Rosso",
+  "atividade": "Corretor de imóveis credenciado pela Caixa",
+  "aviso_leiloeiro": "Reginaldo Rosso é corretor de imóveis credenciado; não é leiloeiro oficial. Os leilões da Caixa são conduzidos por leiloeiros oficiais matriculados na Junta Comercial, e o registro no CRECI não se confunde com essa matrícula.",
+  "por_uf": {
+    "RS": {
+      "uf": "RS",
+      "estado": "Rio Grande do Sul",
+      "conselho": "CRECI-RS (3ª Região)",
+      "numero": "28565",
+      "sufixo": "J",
+      "registro_exibicao": "CRECI/RS 28565J",
+      "whatsapp": "5551991104976",
+      "telefone_exibicao": "(51) 99110-4976",
+      "situacao": "em_uso_no_site",
+      "origem_do_dado": "Numero ja publicado em todo o site (index.html, rodapes, paginas de imovel) antes desta configuracao. Conferencia documental pendente: ver docs/territorial/CRECI-POR-UF.md."
+    },
+    "SC": {
+      "uf": "SC",
+      "estado": "Santa Catarina",
+      "conselho": "CRECI-SC (11ª Região)",
+      "numero": "8152",
+      "sufixo": "J",
+      "registro_exibicao": "CRECI/SC 8152J",
+      "whatsapp": "5548991642332",
+      "telefone_exibicao": "(48) 99164-2332",
+      "situacao": "em_uso_no_site",
+      "origem_do_dado": "Numero ja publicado em todo o site (index.html, rodapes, paginas de imovel) antes desta configuracao. Conferencia documental pendente: ver docs/territorial/CRECI-POR-UF.md."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_leia": "Regras de publicacao das paginas territoriais. A = tem imovel da Caixa a venda agora (pagina publicada e indexavel). B = sem imovel a venda agora, mas com historico real de imoveis da Caixa no lugar (pagina publicada e indexavel). C = sem conteudo suficiente: nenhum arquivo e gerado; a URL e atendida pelo 404.html (status HTTP 404, noindex) com os dados da base territorial. Pagina que ja foi publicada e caiu para C continua no ar com noindex.",
+  "municipio": {
+    "A_min_ativos": 1,
+    "B_min_encerrados": 3
+  },
+  "localidade": {
+    "A_min_ativos": 1,
+    "B_min_encerrados": 3,
+    "metodos_aceitos": ["exata", "expandida", "sem_prefixo", "nucleo", "parenteses_exata", "parenteses_expandida", "parenteses_sem_prefixo", "parenteses_nucleo"]
+  },
+  "cards_por_pagina": 24,
+  "encerrados_listados": 12,
+  "cidades_proximas": 6,
+  "bairros_proximos": 8
+}

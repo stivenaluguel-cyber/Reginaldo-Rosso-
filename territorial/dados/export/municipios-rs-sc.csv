@@ -1,0 +1,793 @@
+uf,codigo_ibge,municipio,slug,populacao_2022,regiao_imediata,regiao_intermediaria,lat,lon,n_distritos,n_localidades,n_bairros_oficiais,n_bairros_populares,n_localidades_rurais,n_loteamentos_condominios,n_praias_balnearios,status_cobertura
+RS,4300034,Aceguá,acegua,4170,Bagé,Pelotas,-31.69065,-54.13918,4,27,3,1,19,0,0,bairros_oficiais
+RS,4300059,Água Santa,agua-santa,3912,Tapejara - Sananduva,Passo Fundo,-28.21385,-52.05174,4,16,0,1,11,0,0,bairros_nao_oficiais
+RS,4300109,Agudo,agudo,16041,Santa Maria,Santa Maria,-29.60809,-53.22656,1,41,0,3,37,0,0,bairros_nao_oficiais
+RS,4300208,Ajuricaba,ajuricaba,6720,Ijuí,Ijuí,-28.20992,-53.73722,2,15,0,2,11,0,0,bairros_nao_oficiais
+RS,4300307,Alecrim,alecrim,6123,Santa Rosa,Ijuí,-27.65175,-54.78321,1,50,0,3,45,2,0,bairros_nao_oficiais
+RS,4300406,Alegrete,alegrete,72409,Uruguaiana,Uruguaiana,-29.76396,-55.83572,1,139,60,12,51,2,0,bairros_oficiais
+RS,4300455,Alegria,alegria,3651,Três de Maio,Ijuí,-27.81355,-54.05619,2,29,0,1,25,0,2,bairros_nao_oficiais
+RS,4300471,Almirante Tamandaré do Sul,almirante-tamandare-do-sul,1969,Carazinho,Passo Fundo,-28.12995,-52.90764,3,16,1,1,11,0,0,bairros_oficiais
+RS,4300505,Alpestre,alpestre,7117,Nonoai,Passo Fundo,-27.21728,-53.06351,4,30,0,9,17,0,0,bairros_nao_oficiais
+RS,4300554,Alto Alegre,alto-alegre,1800,Passo Fundo,Passo Fundo,-28.80432,-52.98891,5,6,0,1,0,0,0,bairros_nao_oficiais
+RS,4300570,Alto Feliz,alto-feliz,3072,Caxias do Sul,Caxias do Sul,-29.36307,-51.30451,1,4,0,2,1,0,0,bairros_nao_oficiais
+RS,4300604,Alvorada,alvorada,187315,Porto Alegre,Porto Alegre,-29.99496,-51.03742,2,38,0,23,1,0,0,bairros_nao_oficiais
+RS,4300638,Amaral Ferrador,amaral-ferrador,5310,Camaquã,Porto Alegre,-30.81022,-52.31739,1,23,0,1,21,0,0,bairros_nao_oficiais
+RS,4300646,Ametista do Sul,ametista-do-sul,7650,Frederico Westphalen,Passo Fundo,-27.36558,-53.19262,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4300661,André da Rocha,andre-da-rocha,1135,Nova Prata - Guaporé,Caxias do Sul,-28.59427,-51.50419,1,16,0,2,12,2,0,bairros_nao_oficiais
+RS,4300703,Anta Gorda,anta-gorda,5957,Encantado,Santa Cruz do Sul - Lajeado,-28.97016,-51.9946,2,12,0,1,9,0,0,bairros_nao_oficiais
+RS,4300802,Antônio Prado,antonio-prado,13045,Caxias do Sul,Caxias do Sul,-28.88227,-51.31632,3,31,9,2,9,16,0,bairros_oficiais
+RS,4300851,Arambaré,arambare,4112,Camaquã,Porto Alegre,-30.91862,-51.57861,2,9,1,2,4,0,0,bairros_oficiais
+RS,4300877,Araricá,ararica,8525,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.63496,-50.93458,1,19,8,7,1,4,0,bairros_oficiais
+RS,4300901,Aratiba,aratiba,6483,Erechim,Passo Fundo,-27.38748,-52.30237,6,15,0,9,0,0,0,bairros_nao_oficiais
+RS,4301008,Arroio do Meio,arroio-do-meio,21958,Lajeado,Santa Cruz do Sul - Lajeado,-29.36212,-51.96502,4,18,12,0,2,0,0,bairros_oficiais
+RS,4301073,Arroio do Padre,arroio-do-padre,2599,Pelotas,Pelotas,-31.44035,-52.3975,1,8,6,0,1,0,0,bairros_oficiais
+RS,4301057,Arroio do Sal,arroio-do-sal,11057,Torres,Porto Alegre,-29.52042,-49.89313,1,59,0,52,4,0,4,bairros_nao_oficiais
+RS,4301206,Arroio do Tigre,arroio-do-tigre,12058,Sobradinho,Santa Cruz do Sul - Lajeado,-29.25887,-53.05226,7,19,11,1,0,0,0,bairros_oficiais
+RS,4301107,Arroio dos Ratos,arroio-dos-ratos,14601,Porto Alegre,Porto Alegre,-30.19293,-51.75198,1,36,14,4,16,2,0,bairros_oficiais
+RS,4301305,Arroio Grande,arroio-grande,17558,Pelotas,Pelotas,-32.18842,-52.91984,4,59,0,16,38,2,0,bairros_nao_oficiais
+RS,4301404,Arvorezinha,arvorezinha,10322,Soledade,Passo Fundo,-28.86394,-52.18703,2,36,0,7,27,0,0,bairros_nao_oficiais
+RS,4301503,Augusto Pestana,augusto-pestana,7149,Ijuí,Ijuí,-28.53386,-54.00729,2,9,1,1,5,0,0,bairros_oficiais
+RS,4301552,Áurea,aurea,3396,Erechim,Passo Fundo,-27.70848,-52.07645,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4301602,Bagé,bage,117938,Bagé,Pelotas,-31.23649,-54.01658,5,49,0,25,19,0,0,bairros_nao_oficiais
+RS,4301636,Balneário Pinhal,balneario-pinhal,14955,Tramandaí - Osório,Porto Alegre,-30.21122,-50.29376,3,5,0,2,0,0,0,bairros_nao_oficiais
+RS,4301651,Barão,barao,6461,Bento Gonçalves,Caxias do Sul,-29.38509,-51.4889,5,11,3,1,2,0,0,bairros_oficiais
+RS,4301701,Barão de Cotegipe,barao-de-cotegipe,7144,Erechim,Passo Fundo,-27.56768,-52.41722,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4301750,Barão do Triunfo,barao-do-triunfo,5889,Porto Alegre,Porto Alegre,-30.41737,-51.79849,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4301859,Barra do Guarita,barra-do-guarita,3161,Três Passos,Ijuí,-27.20531,-53.76364,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4301875,Barra do Quaraí,barra-do-quarai,4241,Uruguaiana,Uruguaiana,-30.15137,-57.33529,4,12,0,3,5,0,0,bairros_nao_oficiais
+RS,4301909,Barra do Ribeiro,barra-do-ribeiro,12225,Porto Alegre,Porto Alegre,-30.37388,-51.35763,2,19,8,0,9,0,0,bairros_oficiais
+RS,4301925,Barra do Rio Azul,barra-do-rio-azul,1696,Erechim,Passo Fundo,-27.40307,-52.4067,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4301958,Barra Funda,barra-funda,2498,Carazinho,Passo Fundo,-27.92168,-53.0167,1,6,4,1,0,0,0,bairros_oficiais
+RS,4301800,Barracão,barracao,4831,Lagoa Vermelha,Passo Fundo,-27.72314,-51.43863,2,48,4,1,41,0,0,bairros_oficiais
+RS,4302006,Barros Cassal,barros-cassal,9296,Soledade,Passo Fundo,-29.11334,-52.58865,1,22,0,1,20,0,0,bairros_nao_oficiais
+RS,4302055,Benjamin Constant do Sul,benjamin-constant-do-sul,2082,Erechim,Passo Fundo,-27.48477,-52.64262,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4302105,Bento Gonçalves,bento-goncalves,123151,Bento Gonçalves,Caxias do Sul,-29.12536,-51.55148,5,70,46,1,16,4,0,bairros_oficiais
+RS,4302154,Boa Vista das Missões,boa-vista-das-missoes,1933,Frederico Westphalen,Passo Fundo,-27.70159,-53.34152,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4302204,Boa Vista do Buricá,boa-vista-do-burica,6966,Três de Maio,Ijuí,-27.6748,-54.09978,1,15,0,1,13,0,0,bairros_nao_oficiais
+RS,4302220,Boa Vista do Cadeado,boa-vista-do-cadeado,2229,Cruz Alta,Passo Fundo,-28.6561,-53.83762,7,8,0,1,0,0,0,bairros_nao_oficiais
+RS,4302238,Boa Vista do Incra,boa-vista-do-incra,2271,Cruz Alta,Passo Fundo,-28.86523,-53.46152,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4302253,Boa Vista do Sul,boa-vista-do-sul,2779,Bento Gonçalves,Caxias do Sul,-29.35105,-51.67196,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4302303,Bom Jesus,bom-jesus,11202,Vacaria,Caxias do Sul,-28.59816,-50.42326,6,141,17,0,118,0,0,bairros_oficiais
+RS,4302352,Bom Princípio,bom-principio,13142,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.47041,-51.3634,1,8,0,2,5,0,0,bairros_nao_oficiais
+RS,4302378,Bom Progresso,bom-progresso,2096,Três Passos,Ijuí,-27.54525,-53.8489,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4302402,Bom Retiro do Sul,bom-retiro-do-sul,12294,Lajeado,Santa Cruz do Sul - Lajeado,-29.63773,-51.92256,2,20,13,3,2,0,0,bairros_oficiais
+RS,4302451,Boqueirão do Leão,boqueirao-do-leao,6247,Lajeado,Santa Cruz do Sul - Lajeado,-29.30573,-52.41392,1,32,0,1,30,0,0,bairros_nao_oficiais
+RS,4302501,Bossoroca,bossoroca,5890,São Luiz Gonzaga,Ijuí,-28.66174,-54.97139,4,10,4,1,1,0,0,bairros_oficiais
+RS,4302584,Bozano,bozano,2151,Ijuí,Ijuí,-28.35433,-53.75179,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4302600,Braga,braga,3268,Três Passos,Ijuí,-27.58122,-53.74214,2,6,3,1,0,0,0,bairros_oficiais
+RS,4302659,Brochier,brochier,4966,Montenegro,Porto Alegre,-29.53705,-51.62229,2,13,0,1,10,0,0,bairros_nao_oficiais
+RS,4302709,Butiá,butia,19084,Charqueadas - Triunfo - São Jerônimo,Porto Alegre,-30.1836,-52.00484,2,45,16,2,25,0,0,bairros_oficiais
+RS,4302808,Caçapava do Sul,cacapava-do-sul,32515,São Gabriel - Caçapava do Sul,Santa Maria,-30.59339,-53.47782,6,65,0,5,54,0,0,bairros_nao_oficiais
+RS,4302907,Cacequi,cacequi,11157,Santa Maria,Santa Maria,-29.92042,-54.80279,3,40,0,13,23,2,0,bairros_nao_oficiais
+RS,4303004,Cachoeira do Sul,cachoeira-do-sul,80070,Cachoeira do Sul,Santa Maria,-30.20619,-52.98644,7,148,1,61,72,10,4,bairros_oficiais
+RS,4303103,Cachoeirinha,cachoeirinha,136258,Porto Alegre,Porto Alegre,-29.92092,-51.09533,1,61,0,53,3,8,0,bairros_nao_oficiais
+RS,4303202,Cacique Doble,cacique-doble,4603,Lagoa Vermelha,Passo Fundo,-27.81411,-51.67694,2,25,0,1,22,0,0,bairros_nao_oficiais
+RS,4303301,Caibaté,caibate,4704,São Luiz Gonzaga,Ijuí,-28.33532,-54.65528,1,9,1,1,6,0,0,bairros_oficiais
+RS,4303400,Caiçara,caicara,4836,Frederico Westphalen,Passo Fundo,-27.24654,-53.46655,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4303509,Camaquã,camaqua,62200,Camaquã,Porto Alegre,-30.92272,-51.78851,8,58,29,1,19,0,2,bairros_oficiais
+RS,4303558,Camargo,camargo,2981,Marau,Passo Fundo,-28.61641,-52.22126,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4303608,Cambará do Sul,cambara-do-sul,6361,Caxias do Sul,Caxias do Sul,-29.05819,-50.13527,3,18,0,4,11,0,0,bairros_nao_oficiais
+RS,4303673,Campestre da Serra,campestre-da-serra,3242,Caxias do Sul,Caxias do Sul,-28.72623,-51.09875,1,14,0,1,12,0,0,bairros_nao_oficiais
+RS,4303707,Campina das Missões,campina-das-missoes,5882,Santa Rosa,Ijuí,-27.96298,-54.83411,1,36,1,5,28,2,0,bairros_oficiais
+RS,4303806,Campinas do Sul,campinas-do-sul,5284,Erechim,Passo Fundo,-27.73626,-52.65745,1,9,0,1,4,6,0,bairros_nao_oficiais
+RS,4303905,Campo Bom,campo-bom,62886,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.67267,-51.04853,1,37,1,23,0,24,0,bairros_oficiais
+RS,4304002,Campo Novo,campo-novo,4975,Três Passos,Ijuí,-27.66832,-53.82461,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4304101,Campos Borges,campos-borges,3613,Passo Fundo,Passo Fundo,-28.90559,-53.05772,7,9,0,2,0,0,0,bairros_nao_oficiais
+RS,4304200,Candelária,candelaria,28906,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.70038,-52.81322,6,31,10,0,14,0,2,bairros_oficiais
+RS,4304309,Cândido Godói,candido-godoi,6294,Santa Rosa,Ijuí,-27.93371,-54.71946,1,29,0,1,27,0,0,bairros_nao_oficiais
+RS,4304358,Candiota,candiota,10710,Bagé,Pelotas,-31.55444,-53.74572,5,52,0,6,40,2,0,bairros_nao_oficiais
+RS,4304408,Canela,canela,48946,Caxias do Sul,Caxias do Sul,-29.35137,-50.77519,1,62,36,10,13,4,0,bairros_oficiais
+RS,4304507,Canguçu,cangucu,49680,Pelotas,Pelotas,-31.2174,-52.66953,5,118,8,1,102,4,0,bairros_oficiais
+RS,4304606,Canoas,canoas,347657,Porto Alegre,Porto Alegre,-29.91221,-51.17965,1,23,18,3,0,2,0,bairros_oficiais
+RS,4304614,Canudos do Vale,canudos-do-vale,1656,Lajeado,Santa Cruz do Sul - Lajeado,-29.327,-52.23415,1,12,0,1,10,0,0,bairros_nao_oficiais
+RS,4304622,Capão Bonito do Sul,capao-bonito-do-sul,1733,Lagoa Vermelha,Passo Fundo,-28.1524,-51.38916,2,11,0,1,8,0,0,bairros_nao_oficiais
+RS,4304630,Capão da Canoa,capao-da-canoa,63594,Tramandaí - Osório,Porto Alegre,-29.67979,-49.99982,4,26,19,0,2,0,2,bairros_oficiais
+RS,4304655,Capão do Cipó,capao-do-cipo,3119,Santiago,Santa Maria,-28.95928,-54.58241,1,7,1,1,4,0,0,bairros_oficiais
+RS,4304663,Capão do Leão,capao-do-leao,26487,Pelotas,Pelotas,-31.83333,-52.53825,4,24,4,1,15,0,0,bairros_oficiais
+RS,4304689,Capela de Santana,capela-de-santana,11159,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.70589,-51.3574,6,14,7,0,1,0,0,bairros_oficiais
+RS,4304697,Capitão,capitao,2921,Lajeado,Santa Cruz do Sul - Lajeado,-29.28321,-51.98434,1,7,0,2,4,0,0,bairros_nao_oficiais
+RS,4304671,Capivari do Sul,capivari-do-sul,3991,Porto Alegre,Porto Alegre,-30.13483,-50.51183,3,7,0,1,3,0,0,bairros_nao_oficiais
+RS,4304713,Caraá,caraa,7394,Porto Alegre,Porto Alegre,-29.7722,-50.34177,1,19,0,1,17,0,0,bairros_nao_oficiais
+RS,4304705,Carazinho,carazinho,61804,Carazinho,Passo Fundo,-28.27788,-52.86363,3,12,0,7,0,4,0,bairros_nao_oficiais
+RS,4304804,Carlos Barbosa,carlos-barbosa,30420,Bento Gonçalves,Caxias do Sul,-29.32136,-51.50319,5,34,15,1,13,0,0,bairros_oficiais
+RS,4304853,Carlos Gomes,carlos-gomes,1368,Erechim,Passo Fundo,-27.70432,-51.92977,1,14,0,1,12,0,0,bairros_nao_oficiais
+RS,4304903,Casca,casca,9465,Marau,Passo Fundo,-28.59438,-51.96719,2,23,0,15,6,0,0,bairros_nao_oficiais
+RS,4304952,Caseiros,caseiros,3000,Lagoa Vermelha,Passo Fundo,-28.24842,-51.73696,1,3,1,1,0,0,0,bairros_oficiais
+RS,4305009,Catuípe,catuipe,8674,Ijuí,Ijuí,-28.16849,-54.03437,7,22,10,0,5,0,0,bairros_oficiais
+RS,4305108,Caxias do Sul,caxias-do-sul,463501,Caxias do Sul,Caxias do Sul,-29.10221,-51.02367,7,255,80,30,107,30,2,bairros_oficiais
+RS,4305116,Centenário,centenario,2721,Erechim,Passo Fundo,-27.77544,-52.00312,1,23,0,1,20,2,0,bairros_nao_oficiais
+RS,4305124,Cerrito,cerrito,5808,Pelotas,Pelotas,-31.72971,-52.796,3,15,0,2,10,0,0,bairros_nao_oficiais
+RS,4305132,Cerro Branco,cerro-branco,3802,Cachoeira do Sul,Santa Maria,-29.62706,-52.99546,1,6,4,0,1,0,0,bairros_oficiais
+RS,4305157,Cerro Grande,cerro-grande,2379,Palmeira das Missões,Passo Fundo,-27.62855,-53.16308,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4305173,Cerro Grande do Sul,cerro-grande-do-sul,9178,Camaquã,Porto Alegre,-30.58392,-51.76023,1,14,0,1,12,0,0,bairros_nao_oficiais
+RS,4305207,Cerro Largo,cerro-largo,13705,Cerro Largo,Ijuí,-28.13097,-54.73939,3,52,1,25,19,8,0,bairros_oficiais
+RS,4305306,Chapada,chapada,9540,Carazinho,Passo Fundo,-28.09691,-53.11508,6,13,7,0,0,0,0,bairros_oficiais
+RS,4305355,Charqueadas,charqueadas,35012,Charqueadas - Triunfo - São Jerônimo,Porto Alegre,-29.99019,-51.55621,1,22,13,3,4,2,0,bairros_oficiais
+RS,4305371,Charrua,charrua,2768,Tapejara - Sananduva,Passo Fundo,-27.94503,-52.00043,1,6,0,1,4,0,0,bairros_nao_oficiais
+RS,4305405,Chiapetta,chiapetta,3913,Ijuí,Ijuí,-27.98649,-53.90984,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4305439,Chuí,chui,6262,Pelotas,Pelotas,-33.65253,-53.41275,1,19,8,0,9,0,0,bairros_oficiais
+RS,4305447,Chuvisca,chuvisca,4597,Camaquã,Porto Alegre,-30.78197,-52.00476,1,24,0,1,22,0,0,bairros_nao_oficiais
+RS,4305454,Cidreira,cidreira,17071,Tramandaí - Osório,Porto Alegre,-30.12101,-50.27218,2,8,0,3,3,0,0,bairros_nao_oficiais
+RS,4305504,Ciríaco,ciriaco,4149,Marau,Passo Fundo,-28.34621,-51.91764,3,4,0,1,0,0,0,bairros_nao_oficiais
+RS,4305587,Colinas,colinas,2423,Lajeado,Santa Cruz do Sul - Lajeado,-29.39178,-51.86556,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4305603,Colorado,colorado,3258,Carazinho,Passo Fundo,-28.47243,-52.99136,2,4,0,2,0,0,0,bairros_nao_oficiais
+RS,4305702,Condor,condor,6406,Ijuí,Ijuí,-28.1655,-53.49391,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4305801,Constantina,constantina,10385,Carazinho,Passo Fundo,-27.68926,-52.99029,4,30,0,14,2,20,0,bairros_nao_oficiais
+RS,4305835,Coqueiro Baixo,coqueiro-baixo,1290,Lajeado,Santa Cruz do Sul - Lajeado,-29.16813,-52.12644,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4305850,Coqueiros do Sul,coqueiros-do-sul,2211,Carazinho,Passo Fundo,-28.1308,-52.7592,5,6,0,1,0,0,0,bairros_nao_oficiais
+RS,4305871,Coronel Barros,coronel-barros,2822,Ijuí,Ijuí,-28.40388,-54.06033,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4305900,Coronel Bicaco,coronel-bicaco,6144,Ijuí,Ijuí,-27.79771,-53.64633,4,6,0,1,1,0,0,bairros_nao_oficiais
+RS,4305934,Coronel Pilar,coronel-pilar,1607,Bento Gonçalves,Caxias do Sul,-29.26263,-51.72041,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4305959,Cotiporã,cotipora,3846,Bento Gonçalves,Caxias do Sul,-28.99546,-51.68924,2,27,0,1,24,0,0,bairros_nao_oficiais
+RS,4305975,Coxilha,coxilha,2667,Passo Fundo,Passo Fundo,-28.12173,-52.3326,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4306007,Crissiumal,crissiumal,12886,Três Passos,Ijuí,-27.48746,-54.13665,5,10,0,5,0,0,0,bairros_nao_oficiais
+RS,4306056,Cristal,cristal,7299,Camaquã,Porto Alegre,-31.009,-52.03038,4,15,6,0,5,0,0,bairros_oficiais
+RS,4306072,Cristal do Sul,cristal-do-sul,2692,Frederico Westphalen,Passo Fundo,-27.43241,-53.24858,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4306106,Cruz Alta,cruz-alta,58913,Cruz Alta,Passo Fundo,-28.70297,-53.56259,2,85,67,14,2,0,0,bairros_oficiais
+RS,4306130,Cruzaltense,cruzaltense,1635,Erechim,Passo Fundo,-27.62734,-52.64402,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4306205,Cruzeiro do Sul,cruzeiro-do-sul,11600,Lajeado,Santa Cruz do Sul - Lajeado,-29.54058,-52.03362,1,40,11,0,27,2,0,bairros_oficiais
+RS,4306304,David Canabarro,david-canabarro,4321,Marau,Passo Fundo,-28.41642,-51.8123,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4306320,Derrubadas,derrubadas,2751,Três Passos,Ijuí,-27.24027,-53.89345,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4306353,Dezesseis de Novembro,dezesseis-de-novembro,2507,São Luiz Gonzaga,Ijuí,-28.2047,-55.07963,1,23,0,1,21,0,0,bairros_nao_oficiais
+RS,4306379,Dilermando de Aguiar,dilermando-de-aguiar,2806,Santa Maria,Santa Maria,-29.81346,-54.16323,1,10,0,1,8,0,0,bairros_nao_oficiais
+RS,4306403,Dois Irmãos,dois-irmaos,30709,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.5995,-51.09026,1,21,14,5,1,0,0,bairros_oficiais
+RS,4306429,Dois Irmãos das Missões,dois-irmaos-das-missoes,2090,Palmeira das Missões,Passo Fundo,-27.6762,-53.49596,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4306452,Dois Lajeados,dois-lajeados,3097,Nova Prata - Guaporé,Caxias do Sul,-28.97664,-51.84319,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4306502,Dom Feliciano,dom-feliciano,13051,Camaquã,Porto Alegre,-30.60438,-52.20148,1,67,0,3,63,0,0,bairros_nao_oficiais
+RS,4306601,Dom Pedrito,dom-pedrito,36981,Bagé,Pelotas,-31.05709,-54.6651,2,68,12,6,43,0,0,bairros_oficiais
+RS,4306551,Dom Pedro de Alcântara,dom-pedro-de-alcantara,2562,Torres,Porto Alegre,-29.36756,-49.85538,4,8,0,1,3,0,0,bairros_nao_oficiais
+RS,4306700,Dona Francisca,dona-francisca,3079,Santa Maria,Santa Maria,-29.56056,-53.3464,1,5,0,1,2,2,0,bairros_nao_oficiais
+RS,4306734,Doutor Maurício Cardoso,doutor-mauricio-cardoso,4470,Três de Maio,Ijuí,-27.48686,-54.36754,3,7,0,1,2,0,2,bairros_nao_oficiais
+RS,4306759,Doutor Ricardo,doutor-ricardo,1888,Encantado,Santa Cruz do Sul - Lajeado,-29.09197,-51.97668,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4306767,Eldorado do Sul,eldorado-do-sul,39559,Porto Alegre,Porto Alegre,-30.07813,-51.4992,3,35,21,2,5,8,0,bairros_oficiais
+RS,4306809,Encantado,encantado,22962,Encantado,Santa Cruz do Sul - Lajeado,-29.213,-51.92182,2,28,17,1,7,2,0,bairros_oficiais
+RS,4306908,Encruzilhada do Sul,encruzilhada-do-sul,23819,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-30.63002,-52.67217,7,177,1,43,117,18,0,bairros_oficiais
+RS,4306924,Engenho Velho,engenho-velho,1296,Carazinho,Passo Fundo,-27.68479,-52.90873,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4306932,Entre-Ijuís,entre-ijuis,9158,Santo Ângelo,Ijuí,-28.45957,-54.30187,1,9,0,1,7,0,0,bairros_nao_oficiais
+RS,4306957,Entre Rios do Sul,entre-rios-do-sul,2685,Erechim,Passo Fundo,-27.51903,-52.7269,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4306973,Erebango,erebango,3054,Erechim,Passo Fundo,-27.82925,-52.31849,1,3,1,1,0,0,0,bairros_oficiais
+RS,4307005,Erechim,erechim,105705,Erechim,Passo Fundo,-27.64325,-52.25746,3,68,51,12,1,2,0,bairros_oficiais
+RS,4307054,Ernestina,ernestina,3034,Passo Fundo,Passo Fundo,-28.42065,-52.5544,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4307203,Erval Grande,erval-grande,4930,Erechim,Passo Fundo,-27.35138,-52.58085,5,9,0,1,3,0,0,bairros_nao_oficiais
+RS,4307302,Erval Seco,erval-seco,6787,Frederico Westphalen,Passo Fundo,-27.51407,-53.51873,7,8,0,1,0,0,0,bairros_nao_oficiais
+RS,4307401,Esmeralda,esmeralda,3195,Vacaria,Caxias do Sul,-28.03762,-51.17004,2,17,0,2,13,0,0,bairros_nao_oficiais
+RS,4307450,Esperança do Sul,esperanca-do-sul,3226,Três Passos,Ijuí,-27.32822,-54.00914,5,10,0,1,4,0,0,bairros_nao_oficiais
+RS,4307500,Espumoso,espumoso,15173,Passo Fundo,Passo Fundo,-28.86412,-52.82715,5,22,12,0,5,0,0,bairros_oficiais
+RS,4307559,Estação,estacao,5582,Erechim,Passo Fundo,-27.92854,-52.29024,1,9,6,1,1,0,0,bairros_oficiais
+RS,4307609,Estância Velha,estancia-velha,47924,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.64762,-51.18821,1,58,17,3,2,70,0,bairros_oficiais
+RS,4307708,Esteio,esteio,76137,Porto Alegre,Porto Alegre,-29.85175,-51.17682,1,24,14,5,0,0,0,bairros_oficiais
+RS,4307807,Estrela,estrela,32183,Lajeado,Santa Cruz do Sul - Lajeado,-29.50882,-51.91988,5,19,13,0,1,0,0,bairros_oficiais
+RS,4307815,Estrela Velha,estrela-velha,3070,Sobradinho,Santa Cruz do Sul - Lajeado,-29.22404,-53.17829,4,5,0,1,0,0,0,bairros_nao_oficiais
+RS,4307831,Eugênio de Castro,eugenio-de-castro,2633,Santo Ângelo,Ijuí,-28.56555,-54.24501,1,26,0,9,16,0,0,bairros_nao_oficiais
+RS,4307864,Fagundes Varela,fagundes-varela,2566,Bento Gonçalves,Caxias do Sul,-28.88659,-51.71749,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4307906,Farroupilha,farroupilha,70286,Caxias do Sul,Caxias do Sul,-29.20988,-51.36594,4,52,28,3,16,2,0,bairros_oficiais
+RS,4308003,Faxinal do Soturno,faxinal-do-soturno,6702,Santa Maria,Santa Maria,-29.55793,-53.46288,1,12,0,3,8,0,0,bairros_nao_oficiais
+RS,4308052,Faxinalzinho,faxinalzinho,2520,Erechim,Passo Fundo,-27.3753,-52.6762,5,7,0,1,0,2,0,bairros_nao_oficiais
+RS,4308078,Fazenda Vilanova,fazenda-vilanova,4291,Lajeado,Santa Cruz do Sul - Lajeado,-29.58913,-51.83853,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4308102,Feliz,feliz,13764,Caxias do Sul,Caxias do Sul,-29.45515,-51.28484,1,12,0,2,9,0,0,bairros_nao_oficiais
+RS,4308201,Flores da Cunha,flores-da-cunha,30892,Caxias do Sul,Caxias do Sul,-29.03154,-51.22114,3,32,17,2,9,2,0,bairros_oficiais
+RS,4308250,Floriano Peixoto,floriano-peixoto,1668,Erechim,Passo Fundo,-27.85782,-52.04535,1,23,0,1,21,0,0,bairros_nao_oficiais
+RS,4308300,Fontoura Xavier,fontoura-xavier,9550,Soledade,Passo Fundo,-29.00854,-52.37797,5,37,0,3,29,0,0,bairros_nao_oficiais
+RS,4308409,Formigueiro,formigueiro,6413,Santa Maria,Santa Maria,-29.97546,-53.50623,1,10,0,1,8,0,0,bairros_nao_oficiais
+RS,4308433,Forquetinha,forquetinha,2393,Lajeado,Santa Cruz do Sul - Lajeado,-29.38851,-52.12579,1,24,0,1,21,2,0,bairros_nao_oficiais
+RS,4308458,Fortaleza dos Valos,fortaleza-dos-valos,4477,Cruz Alta,Passo Fundo,-28.89512,-53.2759,2,6,0,1,3,0,0,bairros_nao_oficiais
+RS,4308508,Frederico Westphalen,frederico-westphalen,32627,Frederico Westphalen,Passo Fundo,-27.34051,-53.35987,4,26,19,1,2,0,0,bairros_oficiais
+RS,4308607,Garibaldi,garibaldi,34335,Bento Gonçalves,Caxias do Sul,-29.24082,-51.58228,3,34,26,2,3,0,0,bairros_oficiais
+RS,4308656,Garruchos,garruchos,2688,São Luiz Gonzaga,Ijuí,-28.23386,-55.5387,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4308706,Gaurama,gaurama,5665,Erechim,Passo Fundo,-27.59869,-52.11552,2,4,0,2,0,0,0,bairros_nao_oficiais
+RS,4308805,General Câmara,general-camara,7612,Charqueadas - Triunfo - São Jerônimo,Porto Alegre,-29.86538,-51.9163,4,8,0,3,1,0,0,bairros_nao_oficiais
+RS,4308854,Gentil,gentil,1744,Marau,Passo Fundo,-28.3862,-52.03956,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4308904,Getúlio Vargas,getulio-vargas,16602,Erechim,Passo Fundo,-27.85211,-52.18054,3,15,10,2,0,0,0,bairros_oficiais
+RS,4309001,Giruá,girua,16013,Santo Ângelo,Ijuí,-28.03,-54.29912,8,74,17,2,47,0,0,bairros_oficiais
+RS,4309050,Glorinha,glorinha,7658,Porto Alegre,Porto Alegre,-29.88647,-50.77068,4,15,0,2,8,2,0,bairros_nao_oficiais
+RS,4309100,Gramado,gramado,40134,Caxias do Sul,Caxias do Sul,-29.38607,-50.89686,1,69,26,22,15,10,0,bairros_oficiais
+RS,4309126,Gramado dos Loureiros,gramado-dos-loureiros,2014,Nonoai,Passo Fundo,-27.44569,-52.91492,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4309159,Gramado Xavier,gramado-xavier,3304,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.28899,-52.60068,1,9,0,1,7,0,0,bairros_nao_oficiais
+RS,4309209,Gravataí,gravatai,265074,Porto Alegre,Porto Alegre,-29.88945,-50.94704,5,216,0,167,24,40,0,bairros_nao_oficiais
+RS,4309258,Guabiju,guabiju,1417,Nova Prata - Guaporé,Caxias do Sul,-28.5776,-51.65978,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4309308,Guaíba,guaiba,92924,Porto Alegre,Porto Alegre,-30.17733,-51.4342,1,64,17,29,15,2,2,bairros_oficiais
+RS,4309407,Guaporé,guapore,25268,Nova Prata - Guaporé,Caxias do Sul,-28.85501,-51.90436,3,23,12,2,5,2,0,bairros_oficiais
+RS,4309506,Guarani das Missões,guarani-das-missoes,7415,Santo Ângelo,Ijuí,-28.16794,-54.58645,3,13,5,0,5,0,0,bairros_oficiais
+RS,4309555,Harmonia,harmonia,5378,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.54568,-51.42631,1,3,0,2,0,0,0,bairros_nao_oficiais
+RS,4307104,Herval,herval,6191,Pelotas,Pelotas,-32.02089,-53.40148,7,35,5,0,23,0,0,bairros_oficiais
+RS,4309571,Herveiras,herveiras,2565,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.44151,-52.66934,1,11,0,1,9,0,0,bairros_nao_oficiais
+RS,4309605,Horizontina,horizontina,18851,Três de Maio,Ijuí,-27.59028,-54.2987,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4309654,Hulha Negra,hulha-negra,5976,Bagé,Pelotas,-31.44774,-53.88948,1,17,0,2,14,0,0,bairros_nao_oficiais
+RS,4309704,Humaitá,humaita,4681,Três Passos,Ijuí,-27.5742,-53.97987,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4309753,Ibarama,ibarama,3732,Sobradinho,Santa Cruz do Sul - Lajeado,-29.41827,-53.16615,1,7,0,1,4,2,0,bairros_nao_oficiais
+RS,4309803,Ibiaçá,ibiaca,4527,Tapejara - Sananduva,Passo Fundo,-28.10214,-51.7875,3,10,0,1,6,0,0,bairros_nao_oficiais
+RS,4309902,Ibiraiaras,ibiraiaras,6776,Lagoa Vermelha,Passo Fundo,-28.37952,-51.62722,4,9,4,1,0,0,0,bairros_oficiais
+RS,4309951,Ibirapuitã,ibirapuita,3723,Soledade,Passo Fundo,-28.62516,-52.44275,1,14,6,0,7,0,0,bairros_oficiais
+RS,4310009,Ibirubá,ibiruba,21583,Cruz Alta,Passo Fundo,-28.59497,-53.17234,3,19,14,2,0,0,0,bairros_oficiais
+RS,4310108,Igrejinha,igrejinha,32808,Taquara - Parobé - Igrejinha,Porto Alegre,-29.56074,-50.79477,1,29,15,1,6,10,2,bairros_oficiais
+RS,4310207,Ijuí,ijui,84780,Ijuí,Ijuí,-28.32045,-53.89489,11,50,36,3,0,0,0,bairros_oficiais
+RS,4310306,Ilópolis,ilopolis,4157,Encantado,Santa Cruz do Sul - Lajeado,-28.93237,-52.13241,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4310330,Imbé,imbe,26824,Tramandaí - Osório,Porto Alegre,-29.93062,-50.11772,1,25,20,4,0,0,0,bairros_oficiais
+RS,4310363,Imigrante,imigrante,3080,Lajeado,Santa Cruz do Sul - Lajeado,-29.34479,-51.77425,1,5,1,2,1,0,0,bairros_oficiais
+RS,4310405,Independência,independencia,6427,Três de Maio,Ijuí,-27.90118,-54.18045,4,5,0,1,0,0,0,bairros_nao_oficiais
+RS,4310413,Inhacorá,inhacora,2014,Ijuí,Ijuí,-27.90251,-54.03054,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4310439,Ipê,ipe,5399,Caxias do Sul,Caxias do Sul,-28.71733,-51.29925,3,16,1,2,10,0,0,bairros_oficiais
+RS,4310462,Ipiranga do Sul,ipiranga-do-sul,1720,Erechim,Passo Fundo,-27.93118,-52.41857,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4310504,Iraí,irai,7482,Frederico Westphalen,Passo Fundo,-27.24933,-53.24155,2,5,0,1,2,0,0,bairros_nao_oficiais
+RS,4310538,Itaara,itaara,5572,Santa Maria,Santa Maria,-29.57694,-53.76202,1,26,0,12,11,2,2,bairros_nao_oficiais
+RS,4310553,Itacurubi,itacurubi,2995,Santiago,Santa Maria,-28.81,-55.26733,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4310579,Itapuca,itapuca,1937,Soledade,Passo Fundo,-28.77573,-52.19556,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4310603,Itaqui,itaqui,35768,São Borja,Uruguaiana,-29.21373,-56.17566,5,45,17,2,21,0,0,bairros_oficiais
+RS,4310652,Itati,itati,2638,Tramandaí - Osório,Porto Alegre,-29.46221,-50.16424,1,8,0,2,5,0,0,bairros_nao_oficiais
+RS,4310702,Itatiba do Sul,itatiba-do-sul,3208,Erechim,Passo Fundo,-27.35617,-52.47745,4,5,0,1,0,0,0,bairros_nao_oficiais
+RS,4310751,Ivorá,ivora,1929,Santa Maria,Santa Maria,-29.51358,-53.58363,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4310801,Ivoti,ivoti,22983,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.58067,-51.15704,1,23,19,1,2,0,0,bairros_oficiais
+RS,4310850,Jaboticaba,jaboticaba,3779,Frederico Westphalen,Passo Fundo,-27.62954,-53.26412,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4310876,Jacuizinho,jacuizinho,2040,Cruz Alta,Passo Fundo,-29.0351,-53.01435,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4310900,Jacutinga,jacutinga,3338,Erechim,Passo Fundo,-27.78664,-52.54716,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4311007,Jaguarão,jaguarao,26603,Pelotas,Pelotas,-32.40995,-53.33595,1,29,0,7,21,0,0,bairros_nao_oficiais
+RS,4311106,Jaguari,jaguari,10579,Santa Maria,Santa Maria,-29.45846,-54.64782,4,45,7,6,27,2,0,bairros_oficiais
+RS,4311122,Jaquirana,jaquirana,3690,Vacaria,Caxias do Sul,-28.94817,-50.36114,2,37,0,1,34,0,0,bairros_nao_oficiais
+RS,4311130,Jari,jari,3349,Santa Maria,Santa Maria,-29.29148,-54.29804,1,28,0,1,26,0,0,bairros_nao_oficiais
+RS,4311155,Jóia,joia,7184,Ijuí,Ijuí,-28.76655,-54.15479,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4311205,Júlio de Castilhos,julio-de-castilhos,18226,Santa Maria,Santa Maria,-29.25843,-53.65244,3,15,0,1,11,0,0,bairros_nao_oficiais
+RS,4311239,Lagoa Bonita do Sul,lagoa-bonita-do-sul,2251,Sobradinho,Santa Cruz do Sul - Lajeado,-29.5025,-53.04176,1,6,0,1,4,0,0,bairros_nao_oficiais
+RS,4311270,Lagoa dos Três Cantos,lagoa-dos-tres-cantos,1738,Passo Fundo,Passo Fundo,-28.57095,-52.83416,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4311304,Lagoa Vermelha,lagoa-vermelha,27659,Lagoa Vermelha,Passo Fundo,-28.22643,-51.50171,8,68,26,1,33,0,0,bairros_oficiais
+RS,4311254,Lagoão,lagoao,5341,Sobradinho,Santa Cruz do Sul - Lajeado,-29.2381,-52.78747,1,6,0,1,4,0,0,bairros_nao_oficiais
+RS,4311403,Lajeado,lajeado,93646,Lajeado,Santa Cruz do Sul - Lajeado,-29.44354,-52.00728,1,40,27,3,0,18,0,bairros_oficiais
+RS,4311429,Lajeado do Bugre,lajeado-do-bugre,2601,Palmeira das Missões,Passo Fundo,-27.70328,-53.20604,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4311502,Lavras do Sul,lavras-do-sul,7157,São Gabriel - Caçapava do Sul,Santa Maria,-30.77208,-54.1536,2,32,0,3,27,0,0,bairros_nao_oficiais
+RS,4311601,Liberato Salzano,liberato-salzano,4781,Frederico Westphalen,Passo Fundo,-27.54952,-53.06388,2,8,4,1,1,0,0,bairros_oficiais
+RS,4311627,Lindolfo Collor,lindolfo-collor,6248,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.5826,-51.21961,1,7,3,1,2,0,0,bairros_oficiais
+RS,4311643,Linha Nova,linha-nova,1683,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.45966,-51.21546,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4311718,Maçambará,macambara,4425,São Borja,Uruguaiana,-29.06619,-55.77498,4,23,0,1,18,0,0,bairros_nao_oficiais
+RS,4311700,Machadinho,machadinho,5735,Lagoa Vermelha,Passo Fundo,-27.58701,-51.67394,2,42,5,0,35,0,0,bairros_oficiais
+RS,4311734,Mampituba,mampituba,3131,Torres,Porto Alegre,-29.26236,-50.00305,3,17,0,1,13,0,0,bairros_nao_oficiais
+RS,4311759,Manoel Viana,manoel-viana,6801,Uruguaiana,Uruguaiana,-29.42838,-55.55691,3,16,6,1,6,0,0,bairros_oficiais
+RS,4311775,Maquiné,maquine,7418,Tramandaí - Osório,Porto Alegre,-29.63559,-50.2084,3,22,0,2,17,0,0,bairros_nao_oficiais
+RS,4311791,Maratá,marata,2470,Montenegro,Porto Alegre,-29.54817,-51.55029,4,5,0,1,0,0,0,bairros_nao_oficiais
+RS,4311809,Marau,marau,45124,Marau,Passo Fundo,-28.4552,-52.26867,4,16,0,1,11,0,0,bairros_nao_oficiais
+RS,4311908,Marcelino Ramos,marcelino-ramos,4320,Erechim,Passo Fundo,-27.47852,-51.95066,3,11,0,1,7,0,0,bairros_nao_oficiais
+RS,4311981,Mariana Pimentel,mariana-pimentel,3916,Porto Alegre,Porto Alegre,-30.31397,-51.58431,1,15,0,1,13,0,0,bairros_nao_oficiais
+RS,4312005,Mariano Moro,mariano-moro,1858,Erechim,Passo Fundo,-27.34251,-52.16838,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4312054,Marques de Souza,marques-de-souza,3969,Lajeado,Santa Cruz do Sul - Lajeado,-29.28931,-52.1488,3,8,1,1,2,2,0,bairros_oficiais
+RS,4312104,Mata,mata,4698,Santa Maria,Santa Maria,-29.53754,-54.46791,2,6,0,1,3,0,0,bairros_nao_oficiais
+RS,4312138,Mato Castelhano,mato-castelhano,2553,Passo Fundo,Passo Fundo,-28.27763,-52.19886,2,4,0,2,0,0,0,bairros_nao_oficiais
+RS,4312153,Mato Leitão,mato-leitao,4859,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.52482,-52.13618,4,5,0,1,0,0,0,bairros_nao_oficiais
+RS,4312179,Mato Queimado,mato-queimado,1795,Cerro Largo,Ijuí,-28.24302,-54.65655,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4312203,Maximiliano de Almeida,maximiliano-de-almeida,4191,Tapejara - Sananduva,Passo Fundo,-27.60388,-51.81545,1,30,0,1,28,0,0,bairros_nao_oficiais
+RS,4312252,Minas do Leão,minas-do-leao,7505,Charqueadas - Triunfo - São Jerônimo,Porto Alegre,-30.07473,-52.07792,1,22,6,0,15,0,0,bairros_oficiais
+RS,4312302,Miraguaí,miraguai,4427,Três Passos,Ijuí,-27.49041,-53.74558,3,5,0,1,1,0,0,bairros_nao_oficiais
+RS,4312351,Montauri,montauri,1499,Nova Prata - Guaporé,Caxias do Sul,-28.66982,-52.05017,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4312377,Monte Alegre dos Campos,monte-alegre-dos-campos,3180,Vacaria,Caxias do Sul,-28.70024,-50.80508,11,20,0,1,8,0,0,bairros_nao_oficiais
+RS,4312385,Monte Belo do Sul,monte-belo-do-sul,2557,Bento Gonçalves,Caxias do Sul,-29.14037,-51.65167,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4312401,Montenegro,montenegro,64322,Montenegro,Porto Alegre,-29.7101,-51.50296,6,40,26,0,8,0,0,bairros_oficiais
+RS,4312427,Mormaço,mormaco,2756,Soledade,Passo Fundo,-28.69377,-52.66187,1,6,0,1,4,0,0,bairros_nao_oficiais
+RS,4312443,Morrinhos do Sul,morrinhos-do-sul,3071,Torres,Porto Alegre,-29.33759,-49.95419,4,9,0,1,4,0,0,bairros_nao_oficiais
+RS,4312450,Morro Redondo,morro-redondo,6046,Pelotas,Pelotas,-31.63717,-52.63776,1,10,0,1,8,0,0,bairros_nao_oficiais
+RS,4312476,Morro Reuter,morro-reuter,6029,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.52216,-51.05146,1,15,0,1,13,0,0,bairros_nao_oficiais
+RS,4312500,Mostardas,mostardas,12090,Porto Alegre,Porto Alegre,-30.85429,-50.72905,4,33,0,5,21,0,6,bairros_nao_oficiais
+RS,4312609,Muçum,mucum,4601,Encantado,Santa Cruz do Sul - Lajeado,-29.1404,-51.81558,1,15,5,1,8,0,0,bairros_oficiais
+RS,4312617,Muitos Capões,muitos-capoes,2879,Vacaria,Caxias do Sul,-28.38495,-51.22964,9,23,0,1,13,0,0,bairros_nao_oficiais
+RS,4312625,Muliterno,muliterno,1721,Marau,Passo Fundo,-28.32698,-51.77691,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4312658,Não-Me-Toque,nao-me-toque,17898,Carazinho,Passo Fundo,-28.4594,-52.82492,2,24,19,0,1,4,0,bairros_oficiais
+RS,4312674,Nicolau Vergueiro,nicolau-vergueiro,1932,Passo Fundo,Passo Fundo,-28.52077,-52.44838,1,6,0,1,4,0,0,bairros_nao_oficiais
+RS,4312708,Nonoai,nonoai,13719,Nonoai,Passo Fundo,-27.3695,-52.85725,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4312757,Nova Alvorada,nova-alvorada,3163,Marau,Passo Fundo,-28.70802,-52.17142,2,24,0,2,19,2,0,bairros_nao_oficiais
+RS,4312807,Nova Araçá,nova-araca,4954,Nova Prata - Guaporé,Caxias do Sul,-28.65123,-51.74633,1,14,0,12,1,0,0,bairros_nao_oficiais
+RS,4312906,Nova Bassano,nova-bassano,9649,Nova Prata - Guaporé,Caxias do Sul,-28.726,-51.75415,1,28,0,25,2,0,0,bairros_nao_oficiais
+RS,4312955,Nova Boa Vista,nova-boa-vista,2042,Carazinho,Passo Fundo,-27.99681,-52.97954,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4313003,Nova Bréscia,nova-brescia,3044,Encantado,Santa Cruz do Sul - Lajeado,-29.22206,-52.03527,1,8,6,0,1,0,0,bairros_oficiais
+RS,4313011,Nova Candelária,nova-candelaria,3061,Três de Maio,Ijuí,-27.59527,-54.12543,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4313037,Nova Esperança do Sul,nova-esperanca-do-sul,4865,Santiago,Santa Maria,-29.40333,-54.82154,1,8,0,2,5,0,0,bairros_nao_oficiais
+RS,4313060,Nova Hartz,nova-hartz,20088,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.58549,-50.89918,1,13,8,1,3,0,0,bairros_oficiais
+RS,4313086,Nova Pádua,nova-padua,2343,Caxias do Sul,Caxias do Sul,-29.00101,-51.31591,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4313102,Nova Palma,nova-palma,5586,Santa Maria,Santa Maria,-29.43334,-53.41625,3,25,0,2,20,0,0,bairros_nao_oficiais
+RS,4313201,Nova Petrópolis,nova-petropolis,23300,Caxias do Sul,Caxias do Sul,-29.37208,-51.0851,4,38,1,14,19,0,0,bairros_oficiais
+RS,4313300,Nova Prata,nova-prata,25692,Nova Prata - Guaporé,Caxias do Sul,-28.76073,-51.60824,1,21,13,2,4,2,0,bairros_oficiais
+RS,4313334,Nova Ramada,nova-ramada,2163,Ijuí,Ijuí,-28.07618,-53.70367,1,17,0,3,13,0,0,bairros_nao_oficiais
+RS,4313359,Nova Roma do Sul,nova-roma-do-sul,3466,Caxias do Sul,Caxias do Sul,-28.98891,-51.40863,1,11,0,1,9,0,0,bairros_nao_oficiais
+RS,4313375,Nova Santa Rita,nova-santa-rita,29024,Porto Alegre,Porto Alegre,-29.84435,-51.28856,1,15,0,9,2,6,0,bairros_nao_oficiais
+RS,4313490,Novo Barreiro,novo-barreiro,4272,Palmeira das Missões,Passo Fundo,-27.89952,-53.11601,1,10,0,1,8,0,0,bairros_nao_oficiais
+RS,4313391,Novo Cabrais,novo-cabrais,3568,Cachoeira do Sul,Santa Maria,-29.76013,-52.99552,1,10,0,2,7,0,0,bairros_nao_oficiais
+RS,4313409,Novo Hamburgo,novo-hamburgo,227646,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.73475,-51.04905,1,38,27,1,9,0,0,bairros_oficiais
+RS,4313425,Novo Machado,novo-machado,3198,Santa Rosa,Ijuí,-27.54491,-54.53729,2,7,0,1,4,0,0,bairros_nao_oficiais
+RS,4313441,Novo Tiradentes,novo-tiradentes,2146,Frederico Westphalen,Passo Fundo,-27.56182,-53.16712,1,14,0,1,12,0,0,bairros_nao_oficiais
+RS,4313466,Novo Xingu,novo-xingu,1646,Carazinho,Passo Fundo,-27.74424,-53.05846,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4313508,Osório,osorio,47396,Tramandaí - Osório,Porto Alegre,-29.91589,-50.26754,6,41,17,3,15,0,0,bairros_oficiais
+RS,4313607,Paim Filho,paim-filho,3629,Tapejara - Sananduva,Passo Fundo,-27.72206,-51.78036,1,34,0,1,32,0,0,bairros_nao_oficiais
+RS,4313656,Palmares do Sul,palmares-do-sul,12844,Porto Alegre,Porto Alegre,-30.36236,-50.44921,7,20,0,9,4,0,0,bairros_nao_oficiais
+RS,4313706,Palmeira das Missões,palmeira-das-missoes,33216,Palmeira das Missões,Passo Fundo,-27.94001,-53.3823,5,9,0,3,1,0,0,bairros_nao_oficiais
+RS,4313805,Palmitinho,palmitinho,7839,Frederico Westphalen,Passo Fundo,-27.32781,-53.58784,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4313904,Panambi,panambi,43515,Ijuí,Ijuí,-28.32954,-53.50744,1,30,27,1,1,0,0,bairros_oficiais
+RS,4313953,Pantano Grande,pantano-grande,10212,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-30.25776,-52.37096,4,35,0,11,20,0,0,bairros_nao_oficiais
+RS,4314001,Paraí,parai,7194,Nova Prata - Guaporé,Caxias do Sul,-28.60029,-51.78832,1,7,0,2,4,0,0,bairros_nao_oficiais
+RS,4314027,Paraíso do Sul,paraiso-do-sul,6519,Cachoeira do Sul,Santa Maria,-29.69626,-53.12131,1,14,0,2,11,0,0,bairros_nao_oficiais
+RS,4314035,Pareci Novo,pareci-novo,4319,Montenegro,Porto Alegre,-29.61016,-51.42314,1,8,0,1,4,4,0,bairros_nao_oficiais
+RS,4314050,Parobé,parobe,52058,Taquara - Parobé - Igrejinha,Porto Alegre,-29.65916,-50.85612,3,7,0,3,1,0,0,bairros_nao_oficiais
+RS,4314068,Passa Sete,passa-sete,3983,Sobradinho,Santa Cruz do Sul - Lajeado,-29.43888,-52.86959,4,12,0,1,7,0,0,bairros_nao_oficiais
+RS,4314076,Passo do Sobrado,passo-do-sobrado,6025,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.7593,-52.24514,1,9,0,2,6,0,0,bairros_nao_oficiais
+RS,4314100,Passo Fundo,passo-fundo,206215,Passo Fundo,Passo Fundo,-28.26889,-52.4525,7,66,27,7,1,4,0,bairros_oficiais
+RS,4314134,Paulo Bento,paulo-bento,2144,Erechim,Passo Fundo,-27.70961,-52.39469,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4314159,Paverama,paverama,7978,Lajeado,Santa Cruz do Sul - Lajeado,-29.56926,-51.72835,3,7,0,1,3,0,0,bairros_nao_oficiais
+RS,4314175,Pedras Altas,pedras-altas,2061,Bagé,Pelotas,-31.83898,-53.69129,4,17,0,1,12,0,0,bairros_nao_oficiais
+RS,4314209,Pedro Osório,pedro-osorio,7484,Pelotas,Pelotas,-31.95973,-52.8725,2,7,0,4,1,0,0,bairros_nao_oficiais
+RS,4314308,Pejuçara,pejucara,3745,Ijuí,Ijuí,-28.45383,-53.59374,1,9,6,0,2,0,0,bairros_oficiais
+RS,4314407,Pelotas,pelotas,325685,Pelotas,Pelotas,-31.57101,-52.34525,9,120,0,62,24,30,6,bairros_nao_oficiais
+RS,4314423,Picada Café,picada-cafe,5351,Caxias do Sul,Caxias do Sul,-29.46068,-51.10915,1,9,0,3,5,0,0,bairros_nao_oficiais
+RS,4314456,Pinhal,pinhal,2959,Frederico Westphalen,Passo Fundo,-27.52894,-53.23508,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4314464,Pinhal da Serra,pinhal-da-serra,2248,Vacaria,Caxias do Sul,-27.85358,-51.21941,1,13,0,1,11,0,0,bairros_nao_oficiais
+RS,4314472,Pinhal Grande,pinhal-grande,3805,Santa Maria,Santa Maria,-29.29147,-53.33564,2,17,3,2,10,0,0,bairros_oficiais
+RS,4314498,Pinheirinho do Vale,pinheirinho-do-vale,4540,Frederico Westphalen,Passo Fundo,-27.22171,-53.6343,1,3,0,2,0,0,0,bairros_nao_oficiais
+RS,4314506,Pinheiro Machado,pinheiro-machado,11214,Bagé,Pelotas,-31.40492,-53.41342,3,36,0,2,31,0,0,bairros_nao_oficiais
+RS,4314548,Pinto Bandeira,pinto-bandeira,2723,Bento Gonçalves,Caxias do Sul,-29.09295,-51.46171,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4314555,Pirapó,pirapo,2260,São Luiz Gonzaga,Ijuí,-28.06523,-55.24441,2,33,0,1,30,0,0,bairros_nao_oficiais
+RS,4314605,Piratini,piratini,17504,Pelotas,Pelotas,-31.43864,-53.10324,5,143,23,1,114,0,0,bairros_oficiais
+RS,4314704,Planalto,planalto,10406,Nonoai,Passo Fundo,-27.3357,-53.07796,4,16,10,2,0,0,0,bairros_oficiais
+RS,4314753,Poço das Antas,poco-das-antas,2171,Lajeado,Santa Cruz do Sul - Lajeado,-29.44609,-51.6408,1,13,0,1,11,0,0,bairros_nao_oficiais
+RS,4314779,Pontão,pontao,3296,Passo Fundo,Passo Fundo,-28.0363,-52.64124,2,6,0,1,3,0,0,bairros_nao_oficiais
+RS,4314787,Ponte Preta,ponte-preta,1575,Erechim,Passo Fundo,-27.6548,-52.50622,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4314803,Portão,portao,34071,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.70097,-51.24869,1,14,0,9,4,0,0,bairros_nao_oficiais
+RS,4314902,Porto Alegre,porto-alegre,1332845,Porto Alegre,Porto Alegre,-30.09526,-51.16443,1,307,95,177,15,38,0,bairros_oficiais
+RS,4315008,Porto Lucena,porto-lucena,4360,Santa Rosa,Ijuí,-27.8507,-54.95919,1,27,0,1,25,0,0,bairros_nao_oficiais
+RS,4315057,Porto Mauá,porto-maua,2142,Santa Rosa,Ijuí,-27.59196,-54.65716,1,13,0,1,11,0,0,bairros_nao_oficiais
+RS,4315073,Porto Vera Cruz,porto-vera-cruz,1560,Santa Rosa,Ijuí,-27.75455,-54.89111,1,17,0,1,14,0,2,bairros_nao_oficiais
+RS,4315107,Porto Xavier,porto-xavier,9938,Cerro Largo,Ijuí,-27.93203,-55.14317,2,32,0,1,29,0,0,bairros_nao_oficiais
+RS,4315131,Pouso Novo,pouso-novo,1739,Lajeado,Santa Cruz do Sul - Lajeado,-29.15799,-52.22868,1,9,0,1,7,0,0,bairros_nao_oficiais
+RS,4315149,Presidente Lucena,presidente-lucena,3077,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.52427,-51.17434,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4315156,Progresso,progresso,5340,Lajeado,Santa Cruz do Sul - Lajeado,-29.22425,-52.31894,5,14,1,1,7,0,0,bairros_oficiais
+RS,4315172,Protásio Alves,protasio-alves,2025,Nova Prata - Guaporé,Caxias do Sul,-28.73694,-51.48732,1,12,0,2,9,0,0,bairros_nao_oficiais
+RS,4315206,Putinga,putinga,3747,Encantado,Santa Cruz do Sul - Lajeado,-29.03369,-52.14288,2,8,0,1,5,0,0,bairros_nao_oficiais
+RS,4315305,Quaraí,quarai,23500,Santana do Livramento,Uruguaiana,-30.27947,-56.15304,1,60,0,30,13,32,0,bairros_nao_oficiais
+RS,4315313,Quatro Irmãos,quatro-irmaos,1552,Erechim,Passo Fundo,-27.84272,-52.47128,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4315321,Quevedos,quevedos,2507,Santa Maria,Santa Maria,-29.30964,-54.06549,1,20,0,2,17,0,0,bairros_nao_oficiais
+RS,4315354,Quinze de Novembro,quinze-de-novembro,3910,Cruz Alta,Passo Fundo,-28.75692,-53.11686,3,8,5,0,0,0,0,bairros_oficiais
+RS,4315404,Redentora,redentora,9738,Três Passos,Ijuí,-27.57013,-53.63169,3,4,0,1,0,0,0,bairros_nao_oficiais
+RS,4315453,Relvado,relvado,1796,Encantado,Santa Cruz do Sul - Lajeado,-29.1233,-52.06526,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4315503,Restinga Sêca,restinga-seca,14939,Santa Maria,Santa Maria,-29.81737,-53.34389,1,56,0,6,49,0,0,bairros_nao_oficiais
+RS,4315552,Rio dos Índios,rio-dos-indios,2835,Nonoai,Passo Fundo,-27.25285,-52.87972,3,5,0,1,1,0,0,bairros_nao_oficiais
+RS,4315602,Rio Grande,rio-grande,191900,Pelotas,Pelotas,-32.21752,-52.40352,5,119,11,37,17,12,2,bairros_oficiais
+RS,4315701,Rio Pardo,rio-pardo,34654,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-30.02277,-52.43694,8,80,11,10,46,6,4,bairros_oficiais
+RS,4315750,Riozinho,riozinho,4473,Taquara - Parobé - Igrejinha,Porto Alegre,-29.61583,-50.39986,1,19,0,2,16,0,0,bairros_nao_oficiais
+RS,4315800,Roca Sales,roca-sales,10418,Encantado,Santa Cruz do Sul - Lajeado,-29.25675,-51.8293,2,40,0,8,30,0,0,bairros_nao_oficiais
+RS,4315909,Rodeio Bonito,rodeio-bonito,6654,Frederico Westphalen,Passo Fundo,-27.4634,-53.17062,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4315958,Rolador,rolador,2291,São Luiz Gonzaga,Ijuí,-28.2549,-54.83439,5,26,3,0,18,0,0,bairros_oficiais
+RS,4316006,Rolante,rolante,21253,Taquara - Parobé - Igrejinha,Porto Alegre,-29.62905,-50.55,3,26,5,8,10,0,0,bairros_oficiais
+RS,4316105,Ronda Alta,ronda-alta,9777,Passo Fundo,Passo Fundo,-27.81104,-52.74961,2,19,8,0,9,0,0,bairros_oficiais
+RS,4316204,Rondinha,rondinha,4991,Carazinho,Passo Fundo,-27.83247,-52.8931,1,20,0,1,18,0,0,bairros_nao_oficiais
+RS,4316303,Roque Gonzales,roque-gonzales,6576,Cerro Largo,Ijuí,-28.05958,-55.08803,3,30,0,2,25,0,0,bairros_nao_oficiais
+RS,4316402,Rosário do Sul,rosario-do-sul,36630,Santana do Livramento,Uruguaiana,-30.32594,-55.11296,6,59,34,0,19,0,0,bairros_oficiais
+RS,4316428,Sagrada Família,sagrada-familia,2480,Palmeira das Missões,Passo Fundo,-27.70793,-53.132,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4316436,Saldanha Marinho,saldanha-marinho,2575,Carazinho,Passo Fundo,-28.38678,-53.09442,2,4,0,2,0,0,0,bairros_nao_oficiais
+RS,4316451,Salto do Jacuí,salto-do-jacui,10203,Cruz Alta,Passo Fundo,-29.06824,-53.25423,6,20,7,4,3,0,0,bairros_oficiais
+RS,4316477,Salvador das Missões,salvador-das-missoes,2877,Cerro Largo,Ijuí,-28.09978,-54.83167,2,11,0,1,8,0,0,bairros_nao_oficiais
+RS,4316501,Salvador do Sul,salvador-do-sul,6879,Montenegro,Porto Alegre,-29.45773,-51.53546,4,14,7,2,1,0,0,bairros_oficiais
+RS,4316600,Sananduva,sananduva,16399,Tapejara - Sananduva,Passo Fundo,-27.95723,-51.80036,2,52,0,1,49,0,0,bairros_nao_oficiais
+RS,4317103,Sant'Ana do Livramento,santana-do-livramento,84421,Santana do Livramento,Uruguaiana,-30.73838,-55.5623,7,114,32,4,71,0,0,bairros_oficiais
+RS,4316709,Santa Bárbara do Sul,santa-barbara-do-sul,8122,Cruz Alta,Passo Fundo,-28.37386,-53.28456,3,16,8,1,4,0,0,bairros_oficiais
+RS,4316733,Santa Cecília do Sul,santa-cecilia-do-sul,1674,Tapejara - Sananduva,Passo Fundo,-28.18132,-51.8985,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4316758,Santa Clara do Sul,santa-clara-do-sul,6887,Lajeado,Santa Cruz do Sul - Lajeado,-29.45328,-52.13232,1,19,0,12,4,4,0,bairros_nao_oficiais
+RS,4316808,Santa Cruz do Sul,santa-cruz-do-sul,133230,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.64627,-52.40718,8,105,36,19,18,48,0,bairros_oficiais
+RS,4316972,Santa Margarida do Sul,santa-margarida-do-sul,2596,São Gabriel - Caçapava do Sul,Santa Maria,-30.37106,-54.09773,5,22,0,4,13,0,0,bairros_nao_oficiais
+RS,4316907,Santa Maria,santa-maria,271735,Santa Maria,Santa Maria,-29.78492,-53.82502,10,387,41,221,54,104,2,bairros_oficiais
+RS,4316956,Santa Maria do Herval,santa-maria-do-herval,6340,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.47586,-50.96908,1,9,0,3,5,0,0,bairros_nao_oficiais
+RS,4317202,Santa Rosa,santa-rosa,76963,Santa Rosa,Ijuí,-27.86442,-54.49699,2,35,11,3,18,2,0,bairros_oficiais
+RS,4317251,Santa Tereza,santa-tereza,1505,Bento Gonçalves,Caxias do Sul,-29.16371,-51.71096,1,10,0,1,8,0,0,bairros_nao_oficiais
+RS,4317301,Santa Vitória do Palmar,santa-vitoria-do-palmar,30983,Pelotas,Pelotas,-33.16314,-53.00662,6,61,16,1,38,0,0,bairros_oficiais
+RS,4317004,Santana da Boa Vista,santana-da-boa-vista,7024,São Gabriel - Caçapava do Sul,Santa Maria,-30.81704,-53.17687,1,40,0,1,38,0,0,bairros_nao_oficiais
+RS,4317400,Santiago,santiago,48938,Santiago,Santa Maria,-29.1272,-54.79626,4,55,28,10,13,0,0,bairros_oficiais
+RS,4317509,Santo Ângelo,santo-angelo,76917,Santo Ângelo,Ijuí,-28.25049,-54.29775,15,93,0,54,4,4,0,bairros_nao_oficiais
+RS,4317608,Santo Antônio da Patrulha,santo-antonio-da-patrulha,42947,Porto Alegre,Porto Alegre,-29.87275,-50.55919,6,59,11,13,29,0,0,bairros_oficiais
+RS,4317707,Santo Antônio das Missões,santo-antonio-das-missoes,10300,São Luiz Gonzaga,Ijuí,-28.49395,-55.42603,2,7,0,1,4,0,0,bairros_nao_oficiais
+RS,4317558,Santo Antônio do Palma,santo-antonio-do-palma,2091,Marau,Passo Fundo,-28.4956,-52.00864,4,6,0,1,1,0,0,bairros_nao_oficiais
+RS,4317756,Santo Antônio do Planalto,santo-antonio-do-planalto,2089,Carazinho,Passo Fundo,-28.36509,-52.68149,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4317806,Santo Augusto,santo-augusto,13902,Ijuí,Ijuí,-27.90307,-53.75581,5,24,15,0,4,0,0,bairros_oficiais
+RS,4317905,Santo Cristo,santo-cristo,15320,Santa Rosa,Ijuí,-27.79836,-54.711,4,42,0,1,37,0,0,bairros_nao_oficiais
+RS,4317954,Santo Expedito do Sul,santo-expedito-do-sul,2349,Tapejara - Sananduva,Passo Fundo,-27.92305,-51.66122,1,17,0,1,15,0,0,bairros_nao_oficiais
+RS,4318002,São Borja,sao-borja,59676,São Borja,Uruguaiana,-28.74669,-55.79657,4,27,10,1,12,0,0,bairros_oficiais
+RS,4318051,São Domingos do Sul,sao-domingos-do-sul,2754,Marau,Passo Fundo,-28.53833,-51.86783,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4318101,São Francisco de Assis,sao-francisco-de-assis,17618,Santa Maria,Santa Maria,-29.44779,-55.13129,4,103,9,2,87,2,0,bairros_oficiais
+RS,4318200,São Francisco de Paula,sao-francisco-de-paula,21893,Caxias do Sul,Caxias do Sul,-29.20229,-50.5565,7,134,0,26,87,28,0,bairros_nao_oficiais
+RS,4318309,São Gabriel,sao-gabriel,58487,São Gabriel - Caçapava do Sul,Santa Maria,-30.30527,-54.36542,8,126,37,16,62,6,0,bairros_oficiais
+RS,4318408,São Jerônimo,sao-jeronimo,21028,Charqueadas - Triunfo - São Jerônimo,Porto Alegre,-30.2906,-51.91191,4,38,12,4,18,0,0,bairros_oficiais
+RS,4318424,São João da Urtiga,sao-joao-da-urtiga,4461,Tapejara - Sananduva,Passo Fundo,-27.79766,-51.83474,1,37,0,1,35,0,0,bairros_nao_oficiais
+RS,4318432,São João do Polêsine,sao-joao-do-polesine,2649,Santa Maria,Santa Maria,-29.64211,-53.47048,3,11,0,2,6,0,0,bairros_nao_oficiais
+RS,4318440,São Jorge,sao-jorge,2912,Nova Prata - Guaporé,Caxias do Sul,-28.49832,-51.71565,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4318457,São José das Missões,sao-jose-das-missoes,2362,Palmeira das Missões,Passo Fundo,-27.79482,-53.1317,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4318465,São José do Herval,sao-jose-do-herval,1902,Soledade,Passo Fundo,-29.065,-52.27466,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4318481,São José do Hortêncio,sao-jose-do-hortencio,4447,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.53551,-51.25758,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4318499,São José do Inhacorá,sao-jose-do-inhacora,2406,Três de Maio,Ijuí,-27.7384,-54.12415,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4318507,São José do Norte,sao-jose-do-norte,25443,Pelotas,Pelotas,-31.76363,-51.66531,3,31,0,8,12,0,0,bairros_nao_oficiais
+RS,4318606,São José do Ouro,sao-jose-do-ouro,6834,Lagoa Vermelha,Passo Fundo,-27.77237,-51.5603,9,33,7,2,15,0,0,bairros_oficiais
+RS,4318614,São José do Sul,sao-jose-do-sul,2380,Montenegro,Porto Alegre,-29.54797,-51.48605,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4318622,São José dos Ausentes,sao-jose-dos-ausentes,4172,Vacaria,Caxias do Sul,-28.64859,-49.9617,5,13,0,1,7,0,0,bairros_nao_oficiais
+RS,4318705,São Leopoldo,sao-leopoldo,217409,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.75535,-51.14484,1,32,24,5,0,4,0,bairros_oficiais
+RS,4318804,São Lourenço do Sul,sao-lourenco-do-sul,41989,Pelotas,Pelotas,-31.23448,-52.12256,8,49,0,12,28,0,2,bairros_nao_oficiais
+RS,4318903,São Luiz Gonzaga,sao-luiz-gonzaga,34752,São Luiz Gonzaga,Ijuí,-28.41846,-54.89092,7,65,23,5,29,2,0,bairros_oficiais
+RS,4319000,São Marcos,sao-marcos,21084,Caxias do Sul,Caxias do Sul,-28.96302,-51.0651,2,16,9,3,2,0,0,bairros_oficiais
+RS,4319109,São Martinho,sao-martinho,5481,Três Passos,Ijuí,-27.72905,-53.95323,1,17,0,7,9,0,0,bairros_nao_oficiais
+RS,4319125,São Martinho da Serra,sao-martinho-da-serra,2860,Santa Maria,Santa Maria,-29.4748,-53.88628,1,24,0,1,22,0,0,bairros_nao_oficiais
+RS,4319158,São Miguel das Missões,sao-miguel-das-missoes,7056,Santo Ângelo,Ijuí,-28.67281,-54.52163,7,9,0,1,1,0,0,bairros_nao_oficiais
+RS,4319208,São Nicolau,sao-nicolau,5118,São Luiz Gonzaga,Ijuí,-28.20302,-55.2482,2,38,0,10,26,0,0,bairros_nao_oficiais
+RS,4319307,São Paulo das Missões,sao-paulo-das-missoes,5846,Cerro Largo,Ijuí,-27.98881,-54.9753,2,34,0,2,29,2,0,bairros_nao_oficiais
+RS,4319356,São Pedro da Serra,sao-pedro-da-serra,3548,Montenegro,Porto Alegre,-29.41916,-51.50618,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4319364,São Pedro das Missões,sao-pedro-das-missoes,1757,Palmeira das Missões,Passo Fundo,-27.77972,-53.23769,1,6,0,3,2,0,0,bairros_nao_oficiais
+RS,4319372,São Pedro do Butiá,sao-pedro-do-butia,3070,Cerro Largo,Ijuí,-28.12347,-54.89491,2,13,0,1,10,0,0,bairros_nao_oficiais
+RS,4319406,São Pedro do Sul,sao-pedro-do-sul,15577,Santa Maria,Santa Maria,-29.61138,-54.23801,4,48,12,2,28,2,2,bairros_oficiais
+RS,4319505,São Sebastião do Caí,sao-sebastiao-do-cai,24428,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.58944,-51.33718,1,10,0,3,5,2,0,bairros_nao_oficiais
+RS,4319604,São Sepé,sao-sepe,21219,Santa Maria,Santa Maria,-30.17573,-53.61981,5,69,17,11,36,0,0,bairros_oficiais
+RS,4319703,São Valentim,sao-valentim,3264,Erechim,Passo Fundo,-27.55378,-52.5595,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4319711,São Valentim do Sul,sao-valentim-do-sul,2207,Bento Gonçalves,Caxias do Sul,-29.05681,-51.76097,3,9,1,1,4,0,0,bairros_oficiais
+RS,4319737,São Valério do Sul,sao-valerio-do-sul,2543,Ijuí,Ijuí,-27.82105,-53.90868,1,3,0,2,0,0,0,bairros_nao_oficiais
+RS,4319752,São Vendelino,sao-vendelino,2251,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.38239,-51.37247,1,3,0,2,0,0,0,bairros_nao_oficiais
+RS,4319802,São Vicente do Sul,sao-vicente-do-sul,8097,Santa Maria,Santa Maria,-29.70958,-54.75423,3,8,0,1,4,0,0,bairros_nao_oficiais
+RS,4319901,Sapiranga,sapiranga,75648,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.61413,-50.99573,1,23,17,1,4,0,0,bairros_oficiais
+RS,4320008,Sapucaia do Sul,sapucaia-do-sul,132107,Porto Alegre,Porto Alegre,-29.82336,-51.13373,1,43,0,38,2,4,0,bairros_nao_oficiais
+RS,4320107,Sarandi,sarandi,22851,Carazinho,Passo Fundo,-27.94132,-52.89629,4,40,0,15,2,38,0,bairros_nao_oficiais
+RS,4320206,Seberi,seberi,11950,Frederico Westphalen,Passo Fundo,-27.50107,-53.36266,3,8,0,5,0,0,0,bairros_nao_oficiais
+RS,4320230,Sede Nova,sede-nova,2704,Três Passos,Ijuí,-27.64112,-53.95316,2,7,0,1,4,0,0,bairros_nao_oficiais
+RS,4320263,Segredo,segredo,6009,Sobradinho,Santa Cruz do Sul - Lajeado,-29.31217,-52.92962,4,8,2,1,1,0,0,bairros_oficiais
+RS,4320305,Selbach,selbach,5107,Cruz Alta,Passo Fundo,-28.66859,-52.97864,3,5,0,1,1,0,0,bairros_nao_oficiais
+RS,4320321,Senador Salgado Filho,senador-salgado-filho,2673,Santa Rosa,Ijuí,-28.02884,-54.53678,4,11,0,1,6,0,0,bairros_nao_oficiais
+RS,4320354,Sentinela do Sul,sentinela-do-sul,5306,Camaquã,Porto Alegre,-30.6253,-51.6077,1,11,0,1,9,0,0,bairros_nao_oficiais
+RS,4320404,Serafina Corrêa,serafina-correa,16961,Nova Prata - Guaporé,Caxias do Sul,-28.70157,-51.93368,2,34,5,24,3,0,0,bairros_oficiais
+RS,4320453,Sério,serio,1941,Lajeado,Santa Cruz do Sul - Lajeado,-29.39509,-52.24342,1,19,0,7,11,0,0,bairros_nao_oficiais
+RS,4320503,Sertão,sertao,5541,Passo Fundo,Passo Fundo,-28.00987,-52.31405,2,5,0,1,2,0,0,bairros_nao_oficiais
+RS,4320552,Sertão Santana,sertao-santana,5863,Porto Alegre,Porto Alegre,-30.46685,-51.63,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4320578,Sete de Setembro,sete-de-setembro,1830,Santo Ângelo,Ijuí,-28.14517,-54.46011,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4320602,Severiano de Almeida,severiano-de-almeida,3406,Erechim,Passo Fundo,-27.41546,-52.11139,2,4,0,1,1,0,0,bairros_nao_oficiais
+RS,4320651,Silveira Martins,silveira-martins,2028,Santa Maria,Santa Maria,-29.63339,-53.57021,1,18,0,2,15,0,0,bairros_nao_oficiais
+RS,4320677,Sinimbu,sinimbu,8578,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.44491,-52.56898,1,35,0,3,31,0,0,bairros_nao_oficiais
+RS,4320701,Sobradinho,sobradinho,14226,Sobradinho,Santa Cruz do Sul - Lajeado,-29.40555,-53.026,1,16,13,1,1,0,0,bairros_oficiais
+RS,4320800,Soledade,soledade,29991,Soledade,Passo Fundo,-28.83916,-52.53713,4,39,7,1,27,0,0,bairros_oficiais
+RS,4320859,Tabaí,tabai,4461,Lajeado,Santa Cruz do Sul - Lajeado,-29.66708,-51.73097,1,5,0,1,3,0,0,bairros_nao_oficiais
+RS,4320909,Tapejara,tapejara,24557,Tapejara - Sananduva,Passo Fundo,-28.05853,-52.01078,2,48,5,12,25,8,0,bairros_oficiais
+RS,4321006,Tapera,tapera,10592,Passo Fundo,Passo Fundo,-28.66139,-52.86158,3,17,12,0,2,0,0,bairros_oficiais
+RS,4321105,Tapes,tapes,14695,Camaquã,Porto Alegre,-30.66382,-51.44131,1,24,0,6,16,0,2,bairros_nao_oficiais
+RS,4321204,Taquara,taquara,53242,Taquara - Parobé - Igrejinha,Porto Alegre,-29.67016,-50.76201,7,59,22,2,24,8,0,bairros_oficiais
+RS,4321303,Taquari,taquari,25198,Lajeado,Santa Cruz do Sul - Lajeado,-29.74479,-51.83153,2,14,12,0,0,0,0,bairros_oficiais
+RS,4321329,Taquaruçu do Sul,taquarucu-do-sul,3119,Frederico Westphalen,Passo Fundo,-27.40843,-53.48585,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4321352,Tavares,tavares,5212,Porto Alegre,Porto Alegre,-31.28857,-51.07477,4,12,0,1,6,0,2,bairros_nao_oficiais
+RS,4321402,Tenente Portela,tenente-portela,14497,Três Passos,Ijuí,-27.37258,-53.7641,4,18,2,5,7,0,0,bairros_oficiais
+RS,4321436,Terra de Areia,terra-de-areia,10334,Tramandaí - Osório,Porto Alegre,-29.60196,-50.06643,2,11,3,0,6,0,0,bairros_oficiais
+RS,4321451,Teutônia,teutonia,32797,Lajeado,Santa Cruz do Sul - Lajeado,-29.47186,-51.77794,2,20,6,1,11,0,0,bairros_oficiais
+RS,4321469,Tio Hugo,tio-hugo,3267,Passo Fundo,Passo Fundo,-28.58201,-52.59828,1,10,0,8,1,0,0,bairros_nao_oficiais
+RS,4321477,Tiradentes do Sul,tiradentes-do-sul,5129,Três Passos,Ijuí,-27.36826,-54.12095,5,10,0,1,4,0,0,bairros_nao_oficiais
+RS,4321493,Toropi,toropi,2554,Santa Maria,Santa Maria,-29.47042,-54.29878,2,26,0,1,22,0,2,bairros_nao_oficiais
+RS,4321501,Torres,torres,41751,Torres,Porto Alegre,-29.32834,-49.80971,2,53,0,29,9,0,26,bairros_nao_oficiais
+RS,4321600,Tramandaí,tramandai,54387,Tramandaí - Osório,Porto Alegre,-30.02819,-50.22196,3,40,31,1,5,0,0,bairros_oficiais
+RS,4321626,Travesseiro,travesseiro,2152,Lajeado,Santa Cruz do Sul - Lajeado,-29.28265,-52.08759,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4321634,Três Arroios,tres-arroios,2591,Erechim,Passo Fundo,-27.49258,-52.18017,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4321667,Três Cachoeiras,tres-cachoeiras,10962,Torres,Porto Alegre,-29.47443,-49.9632,4,16,7,2,3,0,0,bairros_oficiais
+RS,4321709,Três Coroas,tres-coroas,24425,Taquara - Parobé - Igrejinha,Porto Alegre,-29.48242,-50.77889,1,22,9,1,7,8,0,bairros_oficiais
+RS,4321808,Três de Maio,tres-de-maio,24916,Três de Maio,Ijuí,-27.73159,-54.26539,6,32,0,23,3,0,0,bairros_nao_oficiais
+RS,4321832,Três Forquilhas,tres-forquilhas,2760,Torres,Porto Alegre,-29.42849,-50.08538,1,8,0,2,5,0,0,bairros_nao_oficiais
+RS,4321857,Três Palmeiras,tres-palmeiras,4716,Passo Fundo,Passo Fundo,-27.61713,-52.83738,2,10,4,0,4,0,0,bairros_oficiais
+RS,4321907,Três Passos,tres-passos,25436,Três Passos,Ijuí,-27.44102,-53.92928,6,35,10,5,14,0,0,bairros_oficiais
+RS,4321956,Trindade do Sul,trindade-do-sul,7556,Nonoai,Passo Fundo,-27.52774,-52.89901,1,4,0,1,1,2,0,bairros_nao_oficiais
+RS,4322004,Triunfo,triunfo,27498,Charqueadas - Triunfo - São Jerônimo,Porto Alegre,-29.84473,-51.57112,4,22,0,8,10,0,0,bairros_nao_oficiais
+RS,4322103,Tucunduva,tucunduva,5542,Santa Rosa,Ijuí,-27.63936,-54.43098,1,5,0,3,1,0,0,bairros_nao_oficiais
+RS,4322152,Tunas,tunas,3681,Sobradinho,Santa Cruz do Sul - Lajeado,-29.1141,-52.89279,6,7,0,1,0,0,0,bairros_nao_oficiais
+RS,4322186,Tupanci do Sul,tupanci-do-sul,1374,Lagoa Vermelha,Passo Fundo,-27.93016,-51.5376,1,16,1,1,13,0,0,bairros_oficiais
+RS,4322202,Tupanciretã,tupancireta,20005,Cruz Alta,Passo Fundo,-29.02052,-54.00348,2,51,18,2,28,2,0,bairros_oficiais
+RS,4322251,Tupandi,tupandi,5029,Novo Hamburgo - São Leopoldo,Porto Alegre,-29.47404,-51.42687,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4322301,Tuparendi,tuparendi,8363,Santa Rosa,Ijuí,-27.70652,-54.55459,3,33,0,6,24,0,0,bairros_nao_oficiais
+RS,4322327,Turuçu,turucu,3419,Pelotas,Pelotas,-31.47511,-52.15606,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4322343,Ubiretama,ubiretama,1994,Cerro Largo,Ijuí,-28.03816,-54.64653,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4322350,União da Serra,uniao-da-serra,1170,Nova Prata - Guaporé,Caxias do Sul,-28.77249,-52.02152,3,4,0,1,0,0,0,bairros_nao_oficiais
+RS,4322376,Unistalda,unistalda,1995,Santiago,Santa Maria,-29.06851,-55.15879,1,7,3,1,2,0,0,bairros_oficiais
+RS,4322400,Uruguaiana,uruguaiana,117210,Uruguaiana,Uruguaiana,-29.84059,-56.7294,6,47,26,0,15,0,0,bairros_oficiais
+RS,4322509,Vacaria,vacaria,64197,Vacaria,Caxias do Sul,-28.37038,-50.92375,6,92,55,2,28,2,0,bairros_oficiais
+RS,4322533,Vale do Sol,vale-do-sol,9897,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.58366,-52.68955,1,8,0,1,5,2,0,bairros_nao_oficiais
+RS,4322541,Vale Real,vale-real,6058,Caxias do Sul,Caxias do Sul,-29.36278,-51.2484,5,13,7,0,1,0,0,bairros_oficiais
+RS,4322525,Vale Verde,vale-verde,3150,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.83079,-52.11244,1,9,0,1,6,2,0,bairros_nao_oficiais
+RS,4322558,Vanini,vanini,2004,Marau,Passo Fundo,-28.4903,-51.83511,1,2,0,1,0,0,0,bairros_nao_oficiais
+RS,4322608,Venâncio Aires,venancio-aires,68763,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.5786,-52.19494,9,53,22,4,18,0,0,bairros_oficiais
+RS,4322707,Vera Cruz,vera-cruz,26710,Santa Cruz do Sul,Santa Cruz do Sul - Lajeado,-29.71315,-52.53865,1,37,13,3,18,4,0,bairros_oficiais
+RS,4322806,Veranópolis,veranopolis,24021,Bento Gonçalves,Caxias do Sul,-28.96338,-51.55156,1,31,17,2,11,0,0,bairros_oficiais
+RS,4322855,Vespasiano Corrêa,vespasiano-correa,1818,Encantado,Santa Cruz do Sul - Lajeado,-29.06677,-51.86046,1,12,0,1,10,0,0,bairros_nao_oficiais
+RS,4322905,Viadutos,viadutos,4769,Erechim,Passo Fundo,-27.57226,-51.99371,1,4,0,1,2,0,0,bairros_nao_oficiais
+RS,4323002,Viamão,viamao,224112,Porto Alegre,Porto Alegre,-30.16701,-50.86937,8,273,19,172,56,34,2,bairros_oficiais
+RS,4323101,Vicente Dutra,vicente-dutra,4665,Frederico Westphalen,Passo Fundo,-27.17108,-53.38794,2,9,6,0,1,0,0,bairros_oficiais
+RS,4323200,Victor Graeff,victor-graeff,2780,Passo Fundo,Passo Fundo,-28.55013,-52.68526,3,6,0,2,1,0,0,bairros_nao_oficiais
+RS,4323309,Vila Flores,vila-flores,3646,Bento Gonçalves,Caxias do Sul,-28.85885,-51.55292,1,7,0,2,4,0,0,bairros_nao_oficiais
+RS,4323358,Vila Lângaro,vila-langaro,2079,Tapejara - Sananduva,Passo Fundo,-28.12812,-52.14239,1,7,0,1,5,0,0,bairros_nao_oficiais
+RS,4323408,Vila Maria,vila-maria,4413,Marau,Passo Fundo,-28.55781,-52.15178,1,6,0,2,3,0,0,bairros_nao_oficiais
+RS,4323457,Vila Nova do Sul,vila-nova-do-sul,3863,São Gabriel - Caçapava do Sul,Santa Maria,-30.34598,-53.87892,1,15,0,1,13,0,0,bairros_nao_oficiais
+RS,4323507,Vista Alegre,vista-alegre,2660,Frederico Westphalen,Passo Fundo,-27.32486,-53.51028,1,5,1,1,2,0,0,bairros_oficiais
+RS,4323606,Vista Alegre do Prata,vista-alegre-do-prata,1590,Nova Prata - Guaporé,Caxias do Sul,-28.82075,-51.78218,1,3,0,1,1,0,0,bairros_nao_oficiais
+RS,4323705,Vista Gaúcha,vista-gaucha,2783,Três Passos,Ijuí,-27.26576,-53.70077,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4323754,Vitória das Missões,vitoria-das-missoes,3260,Santo Ângelo,Ijuí,-28.38172,-54.46366,2,3,0,1,0,0,0,bairros_nao_oficiais
+RS,4323770,Westfália,westfalia,3098,Lajeado,Santa Cruz do Sul - Lajeado,-29.40639,-51.74294,1,8,0,1,6,0,0,bairros_nao_oficiais
+RS,4323804,Xangri-lá,xangri-la,16463,Tramandaí - Osório,Porto Alegre,-29.80791,-50.06972,3,6,0,1,2,0,0,bairros_nao_oficiais
+SC,4200051,Abdon Batista,abdon-batista,2598,Joaçaba - Herval d'Oeste,Chapecó,-27.58382,-51.05625,1,9,0,1,7,0,0,bairros_nao_oficiais
+SC,4200101,Abelardo Luz,abelardo-luz,17392,Xanxerê,Chapecó,-26.56244,-52.2557,1,63,0,1,61,0,0,bairros_nao_oficiais
+SC,4200200,Agrolândia,agrolandia,10990,Rio do Sul,Blumenau,-27.45511,-49.82479,1,15,5,0,9,0,0,bairros_oficiais
+SC,4200309,Agronômica,agronomica,6055,Rio do Sul,Blumenau,-27.32756,-49.72074,1,33,7,0,24,2,0,bairros_oficiais
+SC,4200408,Água Doce,agua-doce,6508,Joaçaba - Herval d'Oeste,Chapecó,-26.76448,-51.61241,2,29,1,2,24,0,0,bairros_oficiais
+SC,4200507,Águas de Chapecó,aguas-de-chapeco,6036,Chapecó,Chapecó,-27.0544,-52.95672,1,21,5,0,15,0,0,bairros_oficiais
+SC,4200556,Águas Frias,aguas-frias,2839,Chapecó,Chapecó,-26.85162,-52.85233,1,8,2,0,5,0,0,bairros_oficiais
+SC,4200606,Águas Mornas,aguas-mornas,6743,Florianópolis,Florianópolis,-27.73349,-48.93605,1,17,0,4,12,0,0,bairros_nao_oficiais
+SC,4200705,Alfredo Wagner,alfredo-wagner,10481,Florianópolis,Florianópolis,-27.70596,-49.33076,4,27,0,1,22,0,0,bairros_nao_oficiais
+SC,4200754,Alto Bela Vista,alto-bela-vista,1856,Concórdia,Chapecó,-27.42156,-51.92593,1,13,0,1,11,0,0,bairros_nao_oficiais
+SC,4200804,Anchieta,anchieta,5943,São Miguel do Oeste,Chapecó,-26.53295,-53.3331,1,28,0,1,26,0,0,bairros_nao_oficiais
+SC,4200903,Angelina,angelina,5358,Florianópolis,Florianópolis,-27.54301,-49.06723,3,14,0,2,9,0,0,bairros_nao_oficiais
+SC,4201000,Anita Garibaldi,anita-garibaldi,8285,Lages,Lages,-27.73032,-51.07957,2,26,0,1,23,0,0,bairros_nao_oficiais
+SC,4201109,Anitápolis,anitapolis,3593,Florianópolis,Florianópolis,-27.87977,-49.13876,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4201208,Antônio Carlos,antonio-carlos,11224,Florianópolis,Florianópolis,-27.49748,-48.83099,1,22,0,18,3,0,0,bairros_nao_oficiais
+SC,4201257,Apiúna,apiuna,9811,Blumenau,Blumenau,-27.1245,-49.36426,1,15,0,3,11,0,0,bairros_nao_oficiais
+SC,4201273,Arabutã,arabuta,4378,Concórdia,Chapecó,-27.14088,-52.18154,2,11,0,1,8,0,0,bairros_nao_oficiais
+SC,4201307,Araquari,araquari,45283,Joinville,Joinville,-26.46173,-48.75777,2,32,10,6,8,12,0,bairros_oficiais
+SC,4201406,Araranguá,ararangua,71922,Araranguá,Criciúma,-28.94229,-49.47117,4,73,33,5,27,6,2,bairros_oficiais
+SC,4201505,Armazém,armazem,8834,Tubarão,Criciúma,-28.23789,-49.01467,1,26,0,1,24,0,0,bairros_nao_oficiais
+SC,4201604,Arroio Trinta,arroio-trinta,3556,Videira,Caçador,-26.92149,-51.33667,1,2,0,1,0,0,0,bairros_nao_oficiais
+SC,4201653,Arvoredo,arvoredo,2510,Chapecó,Chapecó,-27.07087,-52.44199,1,12,0,1,10,0,0,bairros_nao_oficiais
+SC,4201703,Ascurra,ascurra,8319,Blumenau,Blumenau,-26.97365,-49.39593,1,15,11,0,3,0,0,bairros_oficiais
+SC,4201802,Atalanta,atalanta,3227,Rio do Sul,Blumenau,-27.43731,-49.74255,1,15,0,14,0,0,0,bairros_nao_oficiais
+SC,4201901,Aurora,aurora,6780,Rio do Sul,Blumenau,-27.32962,-49.59034,1,20,0,15,4,0,0,bairros_nao_oficiais
+SC,4201950,Balneário Arroio do Silva,balneario-arroio-do-silva,15820,Araranguá,Criciúma,-29.01946,-49.47506,1,16,0,8,0,0,14,bairros_nao_oficiais
+SC,4202057,Balneário Barra do Sul,balneario-barra-do-sul,14912,Joinville,Joinville,-26.44635,-48.65287,1,9,5,0,2,2,0,bairros_oficiais
+SC,4202008,Balneário Camboriú,balneario-camboriu,139155,Itajaí,Blumenau,-27.00472,-48.62176,1,28,14,7,3,2,4,bairros_oficiais
+SC,4202073,Balneário Gaivota,balneario-gaivota,15669,Araranguá,Criciúma,-29.15353,-49.61537,1,38,0,3,13,2,40,bairros_nao_oficiais
+SC,4212809,Balneário Piçarras,balneario-picarras,27127,Itajaí,Blumenau,-26.75948,-48.73329,1,15,6,7,0,2,0,bairros_oficiais
+SC,4220000,Balneário Rincão,balneario-rincao,15981,Criciúma,Criciúma,-28.82674,-49.25424,1,49,0,38,2,16,0,bairros_nao_oficiais
+SC,4202081,Bandeirante,bandeirante,3144,São Miguel do Oeste,Chapecó,-26.76859,-53.64818,1,13,0,1,11,0,0,bairros_nao_oficiais
+SC,4202099,Barra Bonita,barra-bonita,1668,São Miguel do Oeste,Chapecó,-26.66834,-53.42506,1,17,0,1,15,0,0,bairros_nao_oficiais
+SC,4202107,Barra Velha,barra-velha,45369,Itajaí,Blumenau,-26.66245,-48.72742,1,22,0,20,0,2,0,bairros_nao_oficiais
+SC,4202131,Bela Vista do Toldo,bela-vista-do-toldo,5872,Mafra,Joinville,-26.41807,-50.48685,1,17,0,1,15,0,0,bairros_nao_oficiais
+SC,4202156,Belmonte,belmonte,2658,São Miguel do Oeste,Chapecó,-26.85708,-53.61807,1,8,0,1,6,0,0,bairros_nao_oficiais
+SC,4202206,Benedito Novo,benedito-novo,10520,Blumenau,Blumenau,-26.80094,-49.43539,3,37,0,4,30,0,0,bairros_nao_oficiais
+SC,4202305,Biguaçu,biguacu,76773,Florianópolis,Florianópolis,-27.43353,-48.69395,3,78,0,53,20,2,2,bairros_nao_oficiais
+SC,4202404,Blumenau,blumenau,361261,Blumenau,Blumenau,-26.88579,-49.0973,3,75,35,2,30,10,0,bairros_oficiais
+SC,4202438,Bocaina do Sul,bocaina-do-sul,3515,Lages,Lages,-27.76312,-49.90918,1,6,0,1,4,0,0,bairros_nao_oficiais
+SC,4202503,Bom Jardim da Serra,bom-jardim-da-serra,4026,Lages,Lages,-28.361,-49.65246,1,13,0,1,10,2,0,bairros_nao_oficiais
+SC,4202537,Bom Jesus,bom-jesus,2777,Xanxerê,Chapecó,-26.73903,-52.38997,1,10,4,0,5,0,0,bairros_oficiais
+SC,4202578,Bom Jesus do Oeste,bom-jesus-do-oeste,2187,Maravilha,Chapecó,-26.68404,-53.09528,1,15,0,1,13,0,0,bairros_nao_oficiais
+SC,4202602,Bom Retiro,bom-retiro,8418,Lages,Lages,-27.78536,-49.56301,2,17,0,1,14,0,0,bairros_nao_oficiais
+SC,4202453,Bombinhas,bombinhas,25058,Itajaí,Blumenau,-27.17268,-48.52013,1,11,9,1,0,0,0,bairros_oficiais
+SC,4202701,Botuverá,botuvera,5363,Brusque,Blumenau,-27.21858,-49.12352,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4202800,Braço do Norte,braco-do-norte,33773,Tubarão,Criciúma,-28.24096,-49.14237,1,55,18,12,18,12,0,bairros_oficiais
+SC,4202859,Braço do Trombudo,braco-do-trombudo,4026,Rio do Sul,Blumenau,-27.36864,-49.90365,1,11,0,10,0,0,0,bairros_nao_oficiais
+SC,4202875,Brunópolis,brunopolis,2489,Curitibanos,Lages,-27.34696,-50.84497,2,4,0,1,1,0,0,bairros_nao_oficiais
+SC,4202909,Brusque,brusque,141385,Brusque,Blumenau,-27.12498,-48.90974,1,57,27,19,6,8,0,bairros_oficiais
+SC,4203006,Caçador,cacador,73720,Caçador,Caçador,-26.76302,-51.08467,2,61,22,20,17,0,0,bairros_oficiais
+SC,4203105,Caibi,caibi,6304,Chapecó,Chapecó,-27.02518,-53.26305,1,18,0,1,16,0,0,bairros_nao_oficiais
+SC,4203154,Calmon,calmon,3443,Caçador,Caçador,-26.62216,-51.00686,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4203204,Camboriú,camboriu,103074,Itajaí,Blumenau,-27.07092,-48.70898,2,46,11,5,27,2,0,bairros_oficiais
+SC,4203303,Campo Alegre,campo-alegre,12501,São Bento do Sul - Rio Negrinho,Joinville,-26.12053,-49.21756,3,30,5,3,17,4,0,bairros_oficiais
+SC,4203402,Campo Belo do Sul,campo-belo-do-sul,7257,Lages,Lages,-27.84702,-50.77114,1,24,0,8,15,0,0,bairros_nao_oficiais
+SC,4203501,Campo Erê,campo-ere,9623,São Lourenço do Oeste,Chapecó,-26.4504,-53.13028,1,42,7,1,33,0,0,bairros_oficiais
+SC,4203600,Campos Novos,campos-novos,36932,Joaçaba - Herval d'Oeste,Chapecó,-27.413,-51.24462,8,47,10,0,29,0,0,bairros_oficiais
+SC,4203709,Canelinha,canelinha,12821,Brusque,Blumenau,-27.23459,-48.80232,1,13,0,7,5,0,0,bairros_nao_oficiais
+SC,4203808,Canoinhas,canoinhas,55016,Mafra,Joinville,-26.24998,-50.53337,6,50,12,2,30,0,0,bairros_oficiais
+SC,4203253,Capão Alto,capao-alto,2625,Lages,Lages,-28.06219,-50.60692,1,5,0,1,3,0,0,bairros_nao_oficiais
+SC,4203907,Capinzal,capinzal,23314,Joaçaba - Herval d'Oeste,Chapecó,-27.41194,-51.63083,2,21,0,2,17,0,0,bairros_nao_oficiais
+SC,4203956,Capivari de Baixo,capivari-de-baixo,23975,Tubarão,Criciúma,-28.45558,-48.94337,1,14,7,3,0,6,0,bairros_oficiais
+SC,4204004,Catanduvas,catanduvas,10566,Joaçaba - Herval d'Oeste,Chapecó,-27.04497,-51.69641,1,9,0,1,7,0,0,bairros_nao_oficiais
+SC,4204103,Caxambu do Sul,caxambu-do-sul,4614,Chapecó,Chapecó,-27.14672,-52.92022,1,20,0,2,17,0,0,bairros_nao_oficiais
+SC,4204152,Celso Ramos,celso-ramos,2805,Joaçaba - Herval d'Oeste,Chapecó,-27.65197,-51.30826,1,12,0,1,10,0,0,bairros_nao_oficiais
+SC,4204178,Cerro Negro,cerro-negro,3317,Lages,Lages,-27.77639,-50.93195,1,18,0,1,16,0,0,bairros_nao_oficiais
+SC,4204194,Chapadão do Lageado,chapadao-do-lageado,2950,Ituporanga,Blumenau,-27.58271,-49.55635,1,11,0,1,9,0,0,bairros_nao_oficiais
+SC,4204202,Chapecó,chapeco,254785,Chapecó,Chapecó,-27.12514,-52.65033,5,164,50,30,58,40,2,bairros_oficiais
+SC,4204251,Cocal do Sul,cocal-do-sul,17240,Criciúma,Criciúma,-28.59869,-49.33391,1,31,24,2,2,4,0,bairros_oficiais
+SC,4204301,Concórdia,concordia,81646,Concórdia,Chapecó,-27.23913,-52.00738,6,118,41,13,55,6,0,bairros_oficiais
+SC,4204350,Cordilheira Alta,cordilheira-alta,4781,Chapecó,Chapecó,-26.9757,-52.64165,2,15,2,0,10,2,0,bairros_oficiais
+SC,4204400,Coronel Freitas,coronel-freitas,10388,Chapecó,Chapecó,-26.88316,-52.72504,1,40,0,4,26,18,0,bairros_nao_oficiais
+SC,4204459,Coronel Martins,coronel-martins,2065,Xanxerê,Chapecó,-26.53464,-52.67186,1,6,0,1,4,0,0,bairros_nao_oficiais
+SC,4204558,Correia Pinto,correia-pinto,15727,Lages,Lages,-27.59684,-50.37812,1,16,0,2,13,0,0,bairros_nao_oficiais
+SC,4204509,Corupá,corupa,15267,Joinville,Joinville,-26.43994,-49.32669,1,22,11,5,5,0,0,bairros_oficiais
+SC,4204608,Criciúma,criciuma,214493,Criciúma,Criciúma,-28.71568,-49.37972,2,129,98,10,10,18,0,bairros_oficiais
+SC,4204707,Cunha Porã,cunha-pora,10953,Maravilha,Chapecó,-26.87922,-53.19068,1,39,11,0,27,0,0,bairros_oficiais
+SC,4204756,Cunhataí,cunhatai,1968,Chapecó,Chapecó,-26.97509,-53.10091,1,10,0,1,8,0,0,bairros_nao_oficiais
+SC,4204806,Curitibanos,curitibanos,40045,Curitibanos,Lages,-27.29294,-50.61754,3,23,12,1,7,0,0,bairros_oficiais
+SC,4204905,Descanso,descanso,8530,São Miguel do Oeste,Chapecó,-26.85841,-53.47929,2,26,0,1,23,0,0,bairros_nao_oficiais
+SC,4205001,Dionísio Cerqueira,dionisio-cerqueira,15008,São Miguel do Oeste,Chapecó,-26.32985,-53.53318,4,56,0,1,51,0,0,bairros_nao_oficiais
+SC,4205100,Dona Emma,dona-emma,4221,Ibirama - Presidente Getúlio,Blumenau,-26.98873,-49.77809,1,13,2,0,10,0,0,bairros_oficiais
+SC,4205159,Doutor Pedrinho,doutor-pedrinho,3637,Blumenau,Blumenau,-26.70556,-49.55385,1,11,2,0,8,0,0,bairros_oficiais
+SC,4205175,Entre Rios,entre-rios,3402,Xanxerê,Chapecó,-26.7397,-52.57837,1,11,0,1,9,0,0,bairros_nao_oficiais
+SC,4205191,Ermo,ermo,2269,Araranguá,Criciúma,-28.99034,-49.65293,1,5,0,1,3,0,0,bairros_nao_oficiais
+SC,4205209,Erval Velho,erval-velho,4885,Joaçaba - Herval d'Oeste,Chapecó,-27.28434,-51.42186,2,11,0,1,8,0,0,bairros_nao_oficiais
+SC,4205308,Faxinal dos Guedes,faxinal-dos-guedes,11192,Xanxerê,Chapecó,-26.84668,-52.2443,2,53,10,2,37,4,0,bairros_oficiais
+SC,4205357,Flor do Sertão,flor-do-sertao,1783,São Miguel do Oeste,Chapecó,-26.76376,-53.3373,1,8,0,1,6,0,0,bairros_nao_oficiais
+SC,4205407,Florianópolis,florianopolis,537211,Florianópolis,Florianópolis,-27.57885,-48.50911,18,269,87,145,8,10,12,bairros_oficiais
+SC,4205431,Formosa do Sul,formosa-do-sul,2682,Chapecó,Chapecó,-26.63418,-52.79378,1,9,0,1,7,0,0,bairros_nao_oficiais
+SC,4205456,Forquilhinha,forquilhinha,31431,Criciúma,Criciúma,-28.78168,-49.4933,1,44,15,14,5,18,0,bairros_oficiais
+SC,4205506,Fraiburgo,fraiburgo,33481,Videira,Caçador,-27.03783,-50.87242,1,29,26,0,2,0,0,bairros_oficiais
+SC,4205555,Frei Rogério,frei-rogerio,2411,Curitibanos,Lages,-27.19171,-50.76564,2,6,0,2,2,0,0,bairros_nao_oficiais
+SC,4205605,Galvão,galvao,3210,São Lourenço do Oeste,Chapecó,-26.44942,-52.65903,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4205704,Garopaba,garopaba,29959,Florianópolis,Florianópolis,-28.04675,-48.65893,1,26,0,22,1,0,4,bairros_nao_oficiais
+SC,4205803,Garuva,garuva,18545,Joinville,Joinville,-26.05711,-48.86734,1,25,9,11,4,0,0,bairros_oficiais
+SC,4205902,Gaspar,gaspar,72570,Blumenau,Blumenau,-26.93135,-48.96604,1,34,20,3,7,6,0,bairros_oficiais
+SC,4206009,Governador Celso Ramos,governador-celso-ramos,16915,Florianópolis,Florianópolis,-27.37668,-48.57729,1,23,0,19,0,2,4,bairros_nao_oficiais
+SC,4206108,Grão-Pará,grao-para,6277,Tubarão,Criciúma,-28.15503,-49.31403,3,21,0,1,17,0,0,bairros_nao_oficiais
+SC,4206207,Gravatal,gravatal,12435,Tubarão,Criciúma,-28.35405,-49.0195,1,27,0,4,22,0,0,bairros_nao_oficiais
+SC,4206306,Guabiruba,guabiruba,24543,Brusque,Blumenau,-27.10334,-49.02077,1,15,9,5,0,0,0,bairros_oficiais
+SC,4206405,Guaraciaba,guaraciaba,10796,São Miguel do Oeste,Chapecó,-26.5801,-53.57105,2,41,0,1,38,0,0,bairros_nao_oficiais
+SC,4206504,Guaramirim,guaramirim,46711,Joinville,Joinville,-26.47655,-48.94489,1,33,15,7,7,6,0,bairros_oficiais
+SC,4206603,Guarujá do Sul,guaruja-do-sul,4829,São Miguel do Oeste,Chapecó,-26.39833,-53.48397,1,17,0,2,14,0,0,bairros_nao_oficiais
+SC,4206652,Guatambú,guatambu,8425,Chapecó,Chapecó,-27.11649,-52.78339,2,23,0,4,15,4,0,bairros_nao_oficiais
+SC,4206702,Herval d'Oeste,herval-doeste,21724,Joaçaba - Herval d'Oeste,Chapecó,-27.19539,-51.41066,1,22,10,1,10,0,0,bairros_oficiais
+SC,4206751,Ibiam,ibiam,2008,Videira,Caçador,-27.20837,-51.21545,1,15,0,1,13,0,0,bairros_nao_oficiais
+SC,4206801,Ibicaré,ibicare,3269,Joaçaba - Herval d'Oeste,Chapecó,-27.09248,-51.37003,1,7,0,1,5,0,0,bairros_nao_oficiais
+SC,4206900,Ibirama,ibirama,19862,Ibirama - Presidente Getúlio,Blumenau,-27.01813,-49.52856,2,21,12,0,7,0,0,bairros_oficiais
+SC,4207007,Içara,icara,59035,Criciúma,Criciúma,-28.75162,-49.27735,1,58,42,4,3,16,0,bairros_oficiais
+SC,4207106,Ilhota,ilhota,17046,Blumenau,Blumenau,-26.85903,-48.85735,1,22,0,15,4,4,0,bairros_nao_oficiais
+SC,4207205,Imaruí,imarui,11881,Tubarão,Criciúma,-28.23147,-48.83442,2,49,0,1,42,0,8,bairros_nao_oficiais
+SC,4207304,Imbituba,imbituba,52579,Florianópolis,Florianópolis,-28.19419,-48.70277,3,40,30,3,1,2,4,bairros_oficiais
+SC,4207403,Imbuia,imbuia,5982,Ituporanga,Blumenau,-27.50294,-49.40653,1,10,0,1,8,0,0,bairros_nao_oficiais
+SC,4207502,Indaial,indaial,71549,Blumenau,Blumenau,-26.99495,-49.22419,1,45,17,4,11,24,0,bairros_oficiais
+SC,4207577,Iomerê,iomere,2877,Videira,Caçador,-26.98773,-51.27551,1,9,0,1,7,0,0,bairros_nao_oficiais
+SC,4207601,Ipira,ipira,4578,Concórdia,Chapecó,-27.37081,-51.79869,1,14,0,1,12,0,0,bairros_nao_oficiais
+SC,4207650,Iporã do Oeste,ipora-do-oeste,9335,São Miguel do Oeste,Chapecó,-27.00043,-53.4894,1,30,2,5,21,2,0,bairros_oficiais
+SC,4207684,Ipuaçu,ipuacu,7730,Xanxerê,Chapecó,-26.67875,-52.47602,1,14,0,1,12,0,0,bairros_nao_oficiais
+SC,4207700,Ipumirim,ipumirim,7816,Concórdia,Chapecó,-27.0403,-52.15287,1,30,0,1,26,4,0,bairros_nao_oficiais
+SC,4207759,Iraceminha,iraceminha,3986,Maravilha,Chapecó,-26.8453,-53.32443,2,23,0,1,20,0,0,bairros_nao_oficiais
+SC,4207809,Irani,irani,10195,Concórdia,Chapecó,-27.02522,-51.91797,1,25,0,1,23,0,0,bairros_nao_oficiais
+SC,4207858,Irati,irati,2069,Chapecó,Chapecó,-26.62759,-52.8901,1,13,0,1,11,0,0,bairros_nao_oficiais
+SC,4207908,Irineópolis,irineopolis,10285,Mafra,Joinville,-26.35707,-50.76069,2,20,7,0,11,0,0,bairros_oficiais
+SC,4208005,Itá,ita,7067,Concórdia,Chapecó,-27.24401,-52.33218,1,29,0,8,18,4,0,bairros_nao_oficiais
+SC,4208104,Itaiópolis,itaiopolis,22051,Mafra,Joinville,-26.47214,-49.89125,4,39,7,2,26,0,0,bairros_oficiais
+SC,4208203,Itajaí,itajai,264054,Itajaí,Blumenau,-26.969,-48.75341,1,120,17,87,4,16,6,bairros_oficiais
+SC,4208302,Itapema,itapema,75940,Itajaí,Blumenau,-27.10858,-48.63443,1,16,12,1,1,0,2,bairros_oficiais
+SC,4208401,Itapiranga,itapiranga,16638,São Miguel do Oeste,Chapecó,-27.11223,-53.71167,1,40,0,16,21,4,0,bairros_nao_oficiais
+SC,4208450,Itapoá,itapoa,30750,Joinville,Joinville,-26.08249,-48.65238,1,36,6,20,0,18,0,bairros_oficiais
+SC,4208500,Ituporanga,ituporanga,26525,Ituporanga,Blumenau,-27.45345,-49.53884,2,36,13,6,14,2,0,bairros_oficiais
+SC,4208609,Jaborá,jabora,4310,Joaçaba - Herval d'Oeste,Chapecó,-27.14149,-51.77268,1,15,0,1,13,0,0,bairros_nao_oficiais
+SC,4208708,Jacinto Machado,jacinto-machado,10624,Araranguá,Criciúma,-28.99482,-49.84818,1,34,6,0,27,0,0,bairros_oficiais
+SC,4208807,Jaguaruna,jaguaruna,20375,Tubarão,Criciúma,-28.65788,-49.04473,1,38,0,11,18,0,16,bairros_nao_oficiais
+SC,4208906,Jaraguá do Sul,jaragua-do-sul,182660,Joinville,Joinville,-26.48186,-49.15998,1,526,37,49,50,778,0,bairros_oficiais
+SC,4208955,Jardinópolis,jardinopolis,1776,Chapecó,Chapecó,-26.71719,-52.87131,1,8,0,1,6,0,0,bairros_nao_oficiais
+SC,4209003,Joaçaba,joacaba,30146,Joaçaba - Herval d'Oeste,Chapecó,-27.15179,-51.59295,3,41,17,10,10,2,0,bairros_oficiais
+SC,4209102,Joinville,joinville,616317,Joinville,Joinville,-26.24428,-48.95137,2,98,43,24,28,2,0,bairros_oficiais
+SC,4209151,José Boiteux,jose-boiteux,5985,Ibirama - Presidente Getúlio,Blumenau,-26.85949,-49.6463,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4209177,Jupiá,jupia,2555,São Lourenço do Oeste,Chapecó,-26.39411,-52.72091,1,11,0,1,9,0,0,bairros_nao_oficiais
+SC,4209201,Lacerdópolis,lacerdopolis,2248,Joaçaba - Herval d'Oeste,Chapecó,-27.25089,-51.59031,2,6,0,1,3,0,0,bairros_nao_oficiais
+SC,4209300,Lages,lages,164981,Lages,Lages,-28.02045,-50.34059,3,91,69,3,15,2,0,bairros_oficiais
+SC,4209409,Laguna,laguna,42785,Tubarão,Criciúma,-28.48643,-48.82596,2,45,20,5,16,4,0,bairros_oficiais
+SC,4209458,Lajeado Grande,lajeado-grande,1702,Chapecó,Chapecó,-26.85494,-52.5521,1,3,0,1,1,0,0,bairros_nao_oficiais
+SC,4209508,Laurentino,laurentino,7932,Rio do Sul,Blumenau,-27.208,-49.73361,1,14,10,0,3,0,0,bairros_oficiais
+SC,4209607,Lauro Müller,lauro-muller,14381,Criciúma,Criciúma,-28.38459,-49.45192,3,30,13,3,11,0,0,bairros_oficiais
+SC,4209706,Lebon Régis,lebon-regis,11472,Caçador,Caçador,-26.85844,-50.70258,2,23,0,8,13,0,0,bairros_nao_oficiais
+SC,4209805,Leoberto Leal,leoberto-leal,3330,Ituporanga,Blumenau,-27.47217,-49.25723,1,17,0,4,12,0,0,bairros_nao_oficiais
+SC,4209854,Lindóia do Sul,lindoia-do-sul,4549,Concórdia,Chapecó,-27.03152,-52.05247,1,24,0,1,22,0,0,bairros_nao_oficiais
+SC,4209904,Lontras,lontras,12873,Rio do Sul,Blumenau,-27.18939,-49.50732,1,26,13,12,0,0,0,bairros_oficiais
+SC,4210001,Luiz Alves,luiz-alves,11684,Itajaí,Blumenau,-26.72734,-48.8911,1,24,14,1,8,0,0,bairros_oficiais
+SC,4210035,Luzerna,luzerna,5794,Joaçaba - Herval d'Oeste,Chapecó,-27.0904,-51.50561,1,17,9,0,7,0,0,bairros_oficiais
+SC,4210050,Macieira,macieira,1778,Caçador,Caçador,-26.80351,-51.35314,1,11,0,1,9,0,0,bairros_nao_oficiais
+SC,4210100,Mafra,mafra,55286,Mafra,Joinville,-26.2008,-49.88955,3,72,17,8,41,6,0,bairros_oficiais
+SC,4210209,Major Gercino,major-gercino,3214,Brusque,Blumenau,-27.42793,-49.05262,3,15,0,1,11,0,0,bairros_nao_oficiais
+SC,4210308,Major Vieira,major-vieira,7425,Mafra,Joinville,-26.48119,-50.36159,1,15,0,1,13,0,0,bairros_nao_oficiais
+SC,4210407,Maracajá,maracaja,7815,Araranguá,Criciúma,-28.86398,-49.45554,1,11,0,10,0,0,0,bairros_nao_oficiais
+SC,4210506,Maravilha,maravilha,28251,Maravilha,Chapecó,-26.75997,-53.19811,1,43,17,0,25,0,0,bairros_oficiais
+SC,4210555,Marema,marema,2184,Chapecó,Chapecó,-26.81239,-52.63007,1,15,0,1,13,0,0,bairros_nao_oficiais
+SC,4210605,Massaranduba,massaranduba,17162,Joinville,Joinville,-26.62692,-48.98821,1,41,5,31,3,2,0,bairros_oficiais
+SC,4210704,Matos Costa,matos-costa,2761,Caçador,Caçador,-26.48128,-51.14186,1,19,0,1,17,0,0,bairros_nao_oficiais
+SC,4210803,Meleiro,meleiro,7006,Araranguá,Criciúma,-28.84176,-49.60181,2,38,6,0,30,0,0,bairros_oficiais
+SC,4210852,Mirim Doce,mirim-doce,2511,Rio do Sul,Blumenau,-27.1856,-50.17511,1,8,5,0,2,0,0,bairros_oficiais
+SC,4210902,Modelo,modelo,4080,Chapecó,Chapecó,-26.77477,-53.05108,1,24,9,2,12,0,0,bairros_oficiais
+SC,4211009,Mondaí,mondai,10066,Chapecó,Chapecó,-27.09929,-53.4465,1,24,9,0,14,0,0,bairros_oficiais
+SC,4211058,Monte Carlo,monte-carlo,9117,Videira,Caçador,-27.19373,-50.92756,1,10,5,2,2,0,0,bairros_oficiais
+SC,4211108,Monte Castelo,monte-castelo,7736,Mafra,Joinville,-26.66067,-50.29154,2,16,0,1,13,0,0,bairros_nao_oficiais
+SC,4211207,Morro da Fumaça,morro-da-fumaca,18537,Criciúma,Criciúma,-28.63771,-49.24286,2,43,17,0,16,16,0,bairros_oficiais
+SC,4211256,Morro Grande,morro-grande,3010,Criciúma,Criciúma,-28.72204,-49.74048,1,7,0,1,5,0,0,bairros_nao_oficiais
+SC,4211306,Navegantes,navegantes,86401,Itajaí,Blumenau,-26.8287,-48.72749,1,30,10,3,7,16,2,bairros_oficiais
+SC,4211405,Nova Erechim,nova-erechim,5155,Chapecó,Chapecó,-26.90819,-52.90669,1,6,0,1,4,0,0,bairros_nao_oficiais
+SC,4211454,Nova Itaberaba,nova-itaberaba,4536,Chapecó,Chapecó,-26.96116,-52.83313,1,23,0,1,17,8,0,bairros_nao_oficiais
+SC,4211504,Nova Trento,nova-trento,13727,Brusque,Blumenau,-27.31328,-49.04136,3,43,0,24,16,0,0,bairros_nao_oficiais
+SC,4211603,Nova Veneza,nova-veneza,13664,Criciúma,Criciúma,-28.68472,-49.58495,3,39,4,2,30,0,0,bairros_oficiais
+SC,4211652,Novo Horizonte,novo-horizonte,2643,São Lourenço do Oeste,Chapecó,-26.49498,-52.79635,1,18,0,1,16,0,0,bairros_nao_oficiais
+SC,4211702,Orleans,orleans,23661,Criciúma,Criciúma,-28.27994,-49.37185,6,61,19,3,33,0,0,bairros_oficiais
+SC,4211751,Otacílio Costa,otacilio-costa,17312,Lages,Lages,-27.51725,-49.97163,1,25,15,2,7,0,0,bairros_oficiais
+SC,4211801,Ouro,ouro,7032,Joaçaba - Herval d'Oeste,Chapecó,-27.28343,-51.6819,2,21,0,1,17,2,0,bairros_nao_oficiais
+SC,4211850,Ouro Verde,ouro-verde,2181,Xanxerê,Chapecó,-26.71154,-52.27875,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4211876,Paial,paial,1927,Chapecó,Chapecó,-27.213,-52.48786,1,6,0,1,4,0,0,bairros_nao_oficiais
+SC,4211892,Painel,painel,2215,Lages,Lages,-27.96364,-50.07215,1,5,0,1,3,0,0,bairros_nao_oficiais
+SC,4211900,Palhoça,palhoca,222598,Florianópolis,Florianópolis,-27.77181,-48.66171,2,58,20,19,8,4,14,bairros_oficiais
+SC,4212007,Palma Sola,palma-sola,7605,São Miguel do Oeste,Chapecó,-26.37354,-53.31454,3,38,0,1,34,0,0,bairros_nao_oficiais
+SC,4212056,Palmeira,palmeira,2561,Lages,Lages,-27.5626,-50.16163,1,8,0,1,6,0,0,bairros_nao_oficiais
+SC,4212106,Palmitos,palmitos,15626,Chapecó,Chapecó,-27.09261,-53.17983,4,73,14,13,41,0,2,bairros_oficiais
+SC,4212205,Papanduva,papanduva,19150,Mafra,Joinville,-26.50242,-50.17236,2,25,0,3,17,6,0,bairros_nao_oficiais
+SC,4212239,Paraíso,paraiso,4267,São Miguel do Oeste,Chapecó,-26.66281,-53.6783,2,19,0,1,16,0,0,bairros_nao_oficiais
+SC,4212254,Passo de Torres,passo-de-torres,12897,Araranguá,Criciúma,-29.26722,-49.72193,2,43,0,24,12,4,6,bairros_nao_oficiais
+SC,4212270,Passos Maia,passos-maia,4034,Xanxerê,Chapecó,-26.70609,-51.96105,1,14,0,1,12,0,0,bairros_nao_oficiais
+SC,4212304,Paulo Lopes,paulo-lopes,9063,Florianópolis,Florianópolis,-27.96487,-48.76033,1,31,0,25,5,0,0,bairros_nao_oficiais
+SC,4212403,Pedras Grandes,pedras-grandes,4245,Tubarão,Criciúma,-28.47944,-49.20449,2,21,0,1,17,0,2,bairros_nao_oficiais
+SC,4212502,Penha,penha,33663,Itajaí,Blumenau,-26.8079,-48.65078,1,8,5,2,0,0,0,bairros_oficiais
+SC,4212601,Peritiba,peritiba,2992,Concórdia,Chapecó,-27.35134,-51.87506,1,11,5,0,5,0,0,bairros_oficiais
+SC,4212650,Pescaria Brava,pescaria-brava,10190,Tubarão,Criciúma,-28.40176,-48.88363,1,18,0,14,1,4,0,bairros_nao_oficiais
+SC,4212700,Petrolândia,petrolandia,6716,Ituporanga,Blumenau,-27.54573,-49.68271,2,13,0,1,10,0,0,bairros_nao_oficiais
+SC,4212908,Pinhalzinho,pinhalzinho,21972,Chapecó,Chapecó,-26.82939,-52.97661,2,30,10,0,18,0,0,bairros_oficiais
+SC,4213005,Pinheiro Preto,pinheiro-preto,3473,Videira,Caçador,-27.04943,-51.23606,1,9,6,0,2,0,0,bairros_oficiais
+SC,4213104,Piratuba,piratuba,5769,Concórdia,Chapecó,-27.46122,-51.77283,2,17,0,1,14,0,0,bairros_nao_oficiais
+SC,4213153,Planalto Alegre,planalto-alegre,2946,Chapecó,Chapecó,-27.05197,-52.86897,1,5,0,1,3,0,0,bairros_nao_oficiais
+SC,4213203,Pomerode,pomerode,34289,Blumenau,Blumenau,-26.72818,-49.17331,1,26,15,4,5,2,0,bairros_oficiais
+SC,4213302,Ponte Alta,ponte-alta,4437,Lages,Lages,-27.41017,-50.29873,1,9,0,1,7,0,0,bairros_nao_oficiais
+SC,4213351,Ponte Alta do Norte,ponte-alta-do-norte,3210,Curitibanos,Lages,-27.18029,-50.41856,1,2,0,1,0,0,0,bairros_nao_oficiais
+SC,4213401,Ponte Serrada,ponte-serrada,10649,Xanxerê,Chapecó,-26.86177,-51.92821,2,22,0,1,19,0,0,bairros_nao_oficiais
+SC,4213500,Porto Belo,porto-belo,27688,Itajaí,Blumenau,-27.17495,-48.61676,1,18,10,1,2,8,0,bairros_oficiais
+SC,4213609,Porto União,porto-uniao,32970,Mafra,Joinville,-26.38364,-51.00776,3,55,8,4,40,0,0,bairros_oficiais
+SC,4213708,Pouso Redondo,pouso-redondo,17123,Rio do Sul,Blumenau,-27.28618,-49.97728,2,41,10,22,7,0,0,bairros_oficiais
+SC,4213807,Praia Grande,praia-grande,8270,Araranguá,Criciúma,-29.1819,-49.98944,2,31,0,9,20,0,0,bairros_nao_oficiais
+SC,4213906,Presidente Castello Branco,presidente-castello-branco,1689,Concórdia,Chapecó,-27.23333,-51.78097,1,7,0,1,4,0,2,bairros_nao_oficiais
+SC,4214003,Presidente Getúlio,presidente-getulio,20010,Ibirama - Presidente Getúlio,Blumenau,-27.06258,-49.71443,2,28,8,0,17,2,0,bairros_oficiais
+SC,4214102,Presidente Nereu,presidente-nereu,2301,Rio do Sul,Blumenau,-27.26826,-49.35498,1,14,0,13,0,0,0,bairros_nao_oficiais
+SC,4214151,Princesa,princesa,2964,São Miguel do Oeste,Chapecó,-26.43293,-53.61179,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4214201,Quilombo,quilombo,11022,Chapecó,Chapecó,-26.72923,-52.71799,1,25,0,1,23,0,0,bairros_nao_oficiais
+SC,4214300,Rancho Queimado,rancho-queimado,3279,Florianópolis,Florianópolis,-27.67394,-49.08988,2,12,0,1,9,0,0,bairros_nao_oficiais
+SC,4214409,Rio das Antas,rio-das-antas,6253,Videira,Caçador,-26.90909,-51.06342,2,5,0,1,2,0,0,bairros_nao_oficiais
+SC,4214508,Rio do Campo,rio-do-campo,6452,Rio do Sul,Blumenau,-26.89232,-50.13138,1,28,6,18,3,0,0,bairros_oficiais
+SC,4214607,Rio do Oeste,rio-do-oeste,7747,Rio do Sul,Blumenau,-27.159,-49.84169,1,39,8,11,19,0,0,bairros_oficiais
+SC,4214805,Rio do Sul,rio-do-sul,72587,Rio do Sul,Blumenau,-27.19605,-49.62994,1,35,25,2,6,2,0,bairros_oficiais
+SC,4214706,Rio dos Cedros,rio-dos-cedros,10865,Blumenau,Blumenau,-26.61793,-49.36839,2,43,3,8,29,2,0,bairros_oficiais
+SC,4214904,Rio Fortuna,rio-fortuna,4847,Tubarão,Criciúma,-28.09347,-49.19052,1,26,4,0,21,0,0,bairros_oficiais
+SC,4215000,Rio Negrinho,rio-negrinho,39261,São Bento do Sul - Rio Negrinho,Joinville,-26.44271,-49.59615,2,41,16,2,21,0,0,bairros_oficiais
+SC,4215059,Rio Rufino,rio-rufino,2397,Lages,Lages,-27.91422,-49.75337,1,4,0,1,2,0,0,bairros_nao_oficiais
+SC,4215075,Riqueza,riqueza,4768,Chapecó,Chapecó,-26.97846,-53.34434,1,13,0,1,11,0,0,bairros_nao_oficiais
+SC,4215109,Rodeio,rodeio,12757,Blumenau,Blumenau,-26.8951,-49.35105,1,21,12,2,5,2,0,bairros_oficiais
+SC,4215208,Romelândia,romelandia,4823,São Miguel do Oeste,Chapecó,-26.6484,-53.31715,1,26,0,1,24,0,0,bairros_nao_oficiais
+SC,4215307,Salete,salete,7489,Rio do Sul,Blumenau,-26.96961,-50.01066,1,35,11,0,22,2,0,bairros_oficiais
+SC,4215356,Saltinho,saltinho,3632,Maravilha,Chapecó,-26.59052,-53.02228,1,33,3,0,29,0,0,bairros_oficiais
+SC,4215406,Salto Veloso,salto-veloso,4390,Videira,Caçador,-26.89594,-51.42805,1,11,5,0,5,0,0,bairros_oficiais
+SC,4215455,Sangão,sangao,12882,Tubarão,Criciúma,-28.65131,-49.12584,2,17,0,10,4,2,0,bairros_nao_oficiais
+SC,4215505,Santa Cecília,santa-cecilia,15546,Curitibanos,Lages,-26.92603,-50.44624,1,23,14,0,8,0,0,bairros_oficiais
+SC,4215554,Santa Helena,santa-helena,2425,São Miguel do Oeste,Chapecó,-26.92196,-53.61966,1,11,0,1,9,0,0,bairros_nao_oficiais
+SC,4215604,Santa Rosa de Lima,santa-rosa-de-lima,2088,Tubarão,Criciúma,-28.01192,-49.18187,1,20,2,1,15,2,0,bairros_oficiais
+SC,4215653,Santa Rosa do Sul,santa-rosa-do-sul,9792,Araranguá,Criciúma,-29.12147,-49.74376,1,15,0,5,9,0,0,bairros_nao_oficiais
+SC,4215679,Santa Terezinha,santa-terezinha,8066,Rio do Sul,Blumenau,-26.66762,-50.00529,3,32,0,1,28,0,0,bairros_nao_oficiais
+SC,4215687,Santa Terezinha do Progresso,santa-terezinha-do-progresso,2576,Maravilha,Chapecó,-26.59274,-53.16993,1,22,0,1,20,0,0,bairros_nao_oficiais
+SC,4215695,Santiago do Sul,santiago-do-sul,1651,Chapecó,Chapecó,-26.63088,-52.69733,1,9,0,1,7,0,0,bairros_nao_oficiais
+SC,4215703,Santo Amaro da Imperatriz,santo-amaro-da-imperatriz,27272,Florianópolis,Florianópolis,-27.74175,-48.79655,1,37,0,33,3,0,0,bairros_nao_oficiais
+SC,4215802,São Bento do Sul,sao-bento-do-sul,83277,São Bento do Sul - Rio Negrinho,Joinville,-26.29489,-49.34999,1,31,20,1,7,4,0,bairros_oficiais
+SC,4215752,São Bernardino,sao-bernardino,2684,São Lourenço do Oeste,Chapecó,-26.48771,-52.98762,1,16,0,1,14,0,0,bairros_nao_oficiais
+SC,4215901,São Bonifácio,sao-bonifacio,2946,Florianópolis,Florianópolis,-27.95656,-48.9391,1,8,0,1,6,0,0,bairros_nao_oficiais
+SC,4216008,São Carlos,sao-carlos,10282,Chapecó,Chapecó,-27.0301,-53.03143,1,25,8,0,16,0,0,bairros_oficiais
+SC,4216057,São Cristóvão do Sul,sao-cristovao-do-sul,6084,Curitibanos,Lages,-27.29521,-50.34948,1,5,0,1,3,0,0,bairros_nao_oficiais
+SC,4216107,São Domingos,sao-domingos,9226,Xanxerê,Chapecó,-26.53937,-52.55461,3,29,0,1,25,0,0,bairros_nao_oficiais
+SC,4216206,São Francisco do Sul,sao-francisco-do-sul,52674,Joinville,Joinville,-26.26162,-48.64049,2,42,15,1,12,14,10,bairros_oficiais
+SC,4216305,São João Batista,sao-joao-batista,32687,Brusque,Blumenau,-27.32894,-48.85901,2,23,0,19,2,0,0,bairros_nao_oficiais
+SC,4216354,São João do Itaperiú,sao-joao-do-itaperiu,4463,Joinville,Joinville,-26.59104,-48.79773,1,16,4,11,0,0,0,bairros_oficiais
+SC,4216255,São João do Oeste,sao-joao-do-oeste,6295,São Miguel do Oeste,Chapecó,-27.0916,-53.59164,1,23,0,3,18,2,0,bairros_nao_oficiais
+SC,4216404,São João do Sul,sao-joao-do-sul,8668,Araranguá,Criciúma,-29.20556,-49.81344,3,25,0,1,21,0,0,bairros_nao_oficiais
+SC,4216503,São Joaquim,sao-joaquim,25939,Lages,Lages,-28.29835,-50.014,4,40,0,5,30,2,0,bairros_nao_oficiais
+SC,4216602,São José,sao-jose,270299,Florianópolis,Florianópolis,-27.57848,-48.65625,3,49,27,7,1,22,0,bairros_oficiais
+SC,4216701,São José do Cedro,sao-jose-do-cedro,14167,São Miguel do Oeste,Chapecó,-26.48084,-53.53371,3,50,0,1,46,0,0,bairros_nao_oficiais
+SC,4216800,São José do Cerrito,sao-jose-do-cerrito,8708,Lages,Lages,-27.59827,-50.65029,2,24,0,1,21,0,0,bairros_nao_oficiais
+SC,4216909,São Lourenço do Oeste,sao-lourenco-do-oeste,24791,São Lourenço do Oeste,Chapecó,-26.46549,-52.85977,4,76,8,2,40,44,0,bairros_oficiais
+SC,4217006,São Ludgero,sao-ludgero,13509,Tubarão,Criciúma,-28.35313,-49.16815,1,36,13,4,9,18,0,bairros_oficiais
+SC,4217105,São Martinho,sao-martinho,3405,Tubarão,Criciúma,-28.12454,-48.9719,2,7,0,1,4,0,0,bairros_nao_oficiais
+SC,4217154,São Miguel da Boa Vista,sao-miguel-da-boa-vista,1781,Maravilha,Chapecó,-26.68965,-53.23996,1,14,0,1,12,0,0,bairros_nao_oficiais
+SC,4217204,São Miguel do Oeste,sao-miguel-do-oeste,44330,São Miguel do Oeste,Chapecó,-26.72725,-53.51213,1,65,14,1,49,0,0,bairros_oficiais
+SC,4217253,São Pedro de Alcântara,sao-pedro-de-alcantara,5776,Florianópolis,Florianópolis,-27.59157,-48.83714,1,18,0,4,13,0,0,bairros_nao_oficiais
+SC,4217303,Saudades,saudades,10265,Chapecó,Chapecó,-26.89722,-53.04001,2,49,8,0,38,2,0,bairros_oficiais
+SC,4217402,Schroeder,schroeder,20061,Joinville,Joinville,-26.36796,-49.06046,1,19,0,12,1,10,0,bairros_nao_oficiais
+SC,4217501,Seara,seara,18620,Concórdia,Chapecó,-27.14781,-52.34068,3,36,2,2,28,2,0,bairros_oficiais
+SC,4217550,Serra Alta,serra-alta,3303,Chapecó,Chapecó,-26.69263,-53.02523,1,14,0,1,12,0,0,bairros_nao_oficiais
+SC,4217600,Siderópolis,sideropolis,13714,Criciúma,Criciúma,-28.58325,-49.5267,1,49,2,36,7,6,0,bairros_oficiais
+SC,4217709,Sombrio,sombrio,29991,Araranguá,Criciúma,-29.07019,-49.65595,3,27,11,3,10,0,0,bairros_oficiais
+SC,4217758,Sul Brasil,sul-brasil,2832,Chapecó,Chapecó,-26.69535,-52.94681,1,22,0,1,20,0,0,bairros_nao_oficiais
+SC,4217808,Taió,taio,18310,Rio do Sul,Blumenau,-27.07845,-50.09242,2,55,6,42,5,0,0,bairros_oficiais
+SC,4217907,Tangará,tangara,8143,Videira,Caçador,-27.14703,-51.14707,3,52,8,2,39,0,0,bairros_oficiais
+SC,4217956,Tigrinhos,tigrinhos,2329,Maravilha,Chapecó,-26.67606,-53.15655,1,11,0,1,9,0,0,bairros_nao_oficiais
+SC,4218004,Tijucas,tijucas,51592,Itajaí,Blumenau,-27.24757,-48.70089,1,24,9,2,11,2,0,bairros_oficiais
+SC,4218103,Timbé do Sul,timbe-do-sul,5386,Araranguá,Criciúma,-28.80736,-49.86846,1,35,8,1,25,0,0,bairros_oficiais
+SC,4218202,Timbó,timbo,46099,Blumenau,Blumenau,-26.80817,-49.26885,1,27,14,2,6,8,0,bairros_oficiais
+SC,4218251,Timbó Grande,timbo-grande,7342,Caçador,Caçador,-26.62428,-50.66564,1,17,6,0,10,0,0,bairros_oficiais
+SC,4218301,Três Barras,tres-barras,19746,Mafra,Joinville,-26.1699,-50.25523,2,5,0,1,2,0,0,bairros_nao_oficiais
+SC,4218350,Treviso,treviso,3782,Criciúma,Criciúma,-28.49914,-49.48984,1,18,6,5,6,0,0,bairros_oficiais
+SC,4218400,Treze de Maio,treze-de-maio,7362,Tubarão,Criciúma,-28.56622,-49.1542,2,30,5,1,21,2,0,bairros_oficiais
+SC,4218509,Treze Tílias,treze-tilias,8787,Joaçaba - Herval d'Oeste,Chapecó,-26.96481,-51.44933,1,21,12,1,7,0,0,bairros_oficiais
+SC,4218608,Trombudo Central,trombudo-central,7274,Rio do Sul,Blumenau,-27.31209,-49.81141,1,22,10,1,10,0,0,bairros_oficiais
+SC,4218707,Tubarão,tubarao,110088,Tubarão,Criciúma,-28.48159,-49.03723,1,69,31,10,13,28,0,bairros_oficiais
+SC,4218756,Tunápolis,tunapolis,4916,São Miguel do Oeste,Chapecó,-26.98811,-53.64993,1,11,0,1,9,0,0,bairros_nao_oficiais
+SC,4218806,Turvo,turvo,13043,Araranguá,Criciúma,-28.90307,-49.7034,2,29,9,1,16,2,0,bairros_oficiais
+SC,4218855,União do Oeste,uniao-do-oeste,2774,Chapecó,Chapecó,-26.78666,-52.85599,1,15,0,1,13,0,0,bairros_nao_oficiais
+SC,4218905,Urubici,urubici,10834,Lages,Lages,-28.03888,-49.57745,3,33,0,9,21,0,0,bairros_nao_oficiais
+SC,4218954,Urupema,urupema,2656,Lages,Lages,-28.02365,-49.90089,1,13,0,1,11,0,0,bairros_nao_oficiais
+SC,4219002,Urussanga,urussanga,20919,Criciúma,Criciúma,-28.49272,-49.32829,1,60,40,17,1,2,0,bairros_oficiais
+SC,4219101,Vargeão,vargeao,3634,Xanxerê,Chapecó,-26.7787,-52.12416,1,29,4,1,19,8,0,bairros_oficiais
+SC,4219150,Vargem,vargem,2627,Joaçaba - Herval d'Oeste,Chapecó,-27.46688,-50.95047,1,7,0,1,5,0,0,bairros_nao_oficiais
+SC,4219176,Vargem Bonita,vargem-bonita,4576,Joaçaba - Herval d'Oeste,Chapecó,-26.94501,-51.75665,1,10,0,2,7,0,0,bairros_nao_oficiais
+SC,4219200,Vidal Ramos,vidal-ramos,6189,Ituporanga,Blumenau,-27.38789,-49.34773,1,15,0,3,11,0,0,bairros_nao_oficiais
+SC,4219309,Videira,videira,55466,Videira,Caçador,-27.00658,-51.12679,3,50,31,3,13,0,0,bairros_oficiais
+SC,4219358,Vitor Meireles,vitor-meireles,5370,Ibirama - Presidente Getúlio,Blumenau,-26.82644,-49.84519,2,26,6,0,18,0,0,bairros_oficiais
+SC,4219408,Witmarsum,witmarsum,4255,Ibirama - Presidente Getúlio,Blumenau,-26.93733,-49.84173,1,13,0,1,11,0,0,bairros_nao_oficiais
+SC,4219507,Xanxerê,xanxere,51607,Xanxerê,Chapecó,-26.87227,-52.40973,2,101,29,8,43,38,0,bairros_oficiais
+SC,4219606,Xavantina,xavantina,3653,Xanxerê,Chapecó,-27.02122,-52.3219,2,22,0,1,19,0,0,bairros_nao_oficiais
+SC,4219705,Xaxim,xaxim,31918,Chapecó,Chapecó,-26.97031,-52.52909,3,33,11,2,17,0,0,bairros_oficiais
+SC,4219853,Zortéa,zortea,3930,Joaçaba - Herval d'Oeste,Chapecó,-27.477,-51.53562,1,13,7,0,5,0,0,bairros_oficiais
