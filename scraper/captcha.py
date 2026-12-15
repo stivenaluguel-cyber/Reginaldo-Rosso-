@@ -79,18 +79,24 @@ async def _solve_2captcha(site_key: str, page_url: str) -> str:
         raise CaptchaError("2Captcha: timeout esperando solução")
 
 # ── Interface pública ─────────────────────────────────────────────
+async def solve_captcha(site_key: str, page_url: str) -> str:
+    """
+    Resolve CAPTCHA usando o provedor configurado em CAPTCHA_PROVIDER.
+    Desligado por padrao ('nenhum'): recusa na hora, sem chamar servico nem repetir.
+    """
+    if CAPTCHA_PROVIDER.strip().lower() in ("", "nenhum", "desligado"):
+        raise CaptchaError("resolvedor de CAPTCHA desligado: o robo nao resolve CAPTCHA da Caixa")
+    return await _solve_com_retry(site_key, page_url)
+
+
 @retry(
     stop=stop_after_attempt(MAX_RETRIES),
     wait=wait_exponential(multiplier=2, min=5, max=30),
     retry=retry_if_exception_type(CaptchaError),
     reraise=True
 )
-async def solve_captcha(site_key: str, page_url: str) -> str:
-    """
-    Resolve CAPTCHA usando o provedor configurado em CAPTCHA_PROVIDER.
-    Suporta: 'capsolver' ou '2captcha'.
-    Inclui retry automático em caso de falha.
-    """
+async def _solve_com_retry(site_key: str, page_url: str) -> str:
+    """Provedor configurado ('capsolver' ou '2captcha'), com retry automático."""
     logger.info(f"Resolvendo CAPTCHA via {CAPTCHA_PROVIDER} para {page_url}")
     if CAPTCHA_PROVIDER.lower() == "capsolver":
         return await _solve_capsolver(site_key, page_url)

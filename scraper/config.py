@@ -17,7 +17,9 @@ S3_BUCKET_NAME        = os.getenv("S3_BUCKET_NAME", "reginaldo-rosso-docs")
 CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID", "")
 
 # -- CAPTCHA ---
-CAPTCHA_PROVIDER   = os.getenv("CAPTCHA_PROVIDER", "capsolver")
+# Desligado por padrao (15/12/2026): o robo nao resolve CAPTCHA da Caixa.
+# A lista oficial chega pela VPS (listas-manuais/). Religar so de proposito.
+CAPTCHA_PROVIDER   = os.getenv("CAPTCHA_PROVIDER", "nenhum")
 CAPSOLVER_API_KEY  = os.getenv("CAPSOLVER_API_KEY", "")
 TWOCAPTCHA_API_KEY = os.getenv("TWOCAPTCHA_API_KEY", "")
 

@@ -767,33 +767,41 @@ async def _executar() -> dict:
     restantes = [e for e in ESTADOS if e not in ESTADOS_PRIORIDADE]
     ordenados = ESTADOS_PRIORIDADE + restantes
 
-    # Fase 0: httpx HTTP/2 com sessao compartilhada
-    logger.info("etapa1: Fase 0 - httpx HTTP/2...")
-    proxies = PROXY_URL if PROXY_URL else None
-    async with httpx.AsyncClient(
-        http2=True,
-        follow_redirects=True,
-        timeout=30.0,
-        verify=True,
-        proxies=proxies,
-    ) as session:
-        for estado in [e for e in ordenados if e not in estados_ok]:
-            try:
-                data = await _download_via_httpx(estado, session)
-                if data:
-                    imoveis = _parse_csv(data, estado)
-                    if imoveis:
-                        todos_imoveis.extend(imoveis)
-                        estados_ok.append(estado)
-                        continue
-            except Exception as e:
-                logger.debug(f"etapa1: httpx {estado}: {e}")
-            await asyncio.sleep(0.5)
+    # Com a lista oficial trazida pela VPS (CSV_LOCAL_DIR), nenhuma fase de rede
+    # roda: a Caixa bloqueia os servidores do GitHub desde 28/11/2026.
+    modo_local = bool(os.getenv("CSV_LOCAL_DIR"))
+    if modo_local:
+        logger.info("etapa1: lista oficial de CSV_LOCAL_DIR - sem acesso ao site da Caixa")
+    pendentes0 = [] if modo_local else [e for e in ordenados if e not in estados_ok]
+
+    if pendentes0:
+        # Fase 0: httpx HTTP/2 com sessao compartilhada
+        logger.info("etapa1: Fase 0 - httpx HTTP/2...")
+        proxies = PROXY_URL if PROXY_URL else None
+        async with httpx.AsyncClient(
+            http2=True,
+            follow_redirects=True,
+            timeout=30.0,
+            verify=True,
+            proxies=proxies,
+        ) as session:
+            for estado in pendentes0:
+                try:
+                    data = await _download_via_httpx(estado, session)
+                    if data:
+                        imoveis = _parse_csv(data, estado)
+                        if imoveis:
+                            todos_imoveis.extend(imoveis)
+                            estados_ok.append(estado)
+                            continue
+                except Exception as e:
+                    logger.debug(f"etapa1: httpx {estado}: {e}")
+                await asyncio.sleep(0.5)
 
     pendentes = [e for e in ordenados if e not in estados_ok]
     logger.info(f"etapa1: httpx ok={len(estados_ok)}, pendentes={len(pendentes)}")
 
-    if pendentes:
+    if pendentes and not modo_local:
         # Fase 3: curl (apenas 1 estado de teste para economizar tempo)
         logger.info("etapa1: Fase 3 - curl subprocess (amostra SP)...")
         ainda_pendentes = []
