@@ -44,14 +44,14 @@
    "municipios_com_bairros_oficiais": 163,
    "municipios_so_com_bairros_nao_oficiais": 334,
    "municipios_sem_bairros": 0,
-   "municipios_A": 95,
-   "municipios_B": 5,
-   "municipios_C": 397,
-   "municipios_com_pagina": 100,
-   "localidades_A": 349,
-   "localidades_B": 11,
-   "localidades_com_imovel_associado": 569,
-   "imoveis_ativos": 1186
+   "municipios_A": 106,
+   "municipios_B": 2,
+   "municipios_C": 389,
+   "municipios_com_pagina": 108,
+   "localidades_A": 363,
+   "localidades_B": 13,
+   "localidades_com_imovel_associado": 585,
+   "imoveis_ativos": 1251
   },
   "SC": {
    "municipios_na_base": 295,
@@ -72,42 +72,42 @@
    "municipios_com_bairros_oficiais": 131,
    "municipios_so_com_bairros_nao_oficiais": 164,
    "municipios_sem_bairros": 0,
-   "municipios_A": 58,
-   "municipios_B": 3,
+   "municipios_A": 59,
+   "municipios_B": 2,
    "municipios_C": 234,
    "municipios_com_pagina": 61,
-   "localidades_A": 126,
-   "localidades_B": 10,
-   "localidades_com_imovel_associado": 259,
-   "imoveis_ativos": 187
+   "localidades_A": 121,
+   "localidades_B": 12,
+   "localidades_com_imovel_associado": 267,
+   "imoveis_ativos": 177
   }
  },
  "associacao": {
-  "imoveis_lidos": 2873,
-  "imoveis_ativos": 1373,
-  "ativos_com_municipio": 1373,
-  "ativos_com_localidade": 1316,
+  "imoveis_lidos": 3096,
+  "imoveis_ativos": 1428,
+  "ativos_com_municipio": 1428,
+  "ativos_com_localidade": 1363,
   "pct_ativos_com_municipio": 100,
-  "pct_ativos_com_localidade": 95.8,
+  "pct_ativos_com_localidade": 95.4,
   "metodos": {
    "ambiguo_exata": 5,
-   "exata": 2684,
+   "exata": 2896,
    "expandida": 3,
    "nucleo": 2,
-   "parenteses_exata": 10,
+   "parenteses_exata": 11,
    "parenteses_sem_prefixo": 1,
-   "sem_correspondencia": 145,
-   "sem_prefixo": 23
+   "sem_correspondencia": 153,
+   "sem_prefixo": 25
   },
   "cidades_da_caixa_sem_municipio": [],
-  "bairros_da_caixa_sem_localidade": 137
+  "bairros_da_caixa_sem_localidade": 144
  },
  "paginas": {
   "estado": 2,
   "municipio_hub": 26,
-  "municipio_novas": 135,
-  "localidade": 496,
-  "indexaveis": 659,
-  "noindex_mantidas": 0
+  "municipio_novas": 159,
+  "localidade": 591,
+  "indexaveis": 680,
+  "noindex_mantidas": 98
  }
 }
