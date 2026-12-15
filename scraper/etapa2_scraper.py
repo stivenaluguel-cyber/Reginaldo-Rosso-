@@ -13,8 +13,12 @@ Estrategia:
 Novos campos v2: fgts (alias aceita_fgts), area (m2), quartos, data_fim.
 Sanitizacao: trunca descricao no primeiro marcador de lixo de navegacao.
 Incremental: so raspa imoveis com campos detalhados vazios (ver db.py).
-Rate limit: delay aleatorio 1-2s entre requests + User-Agent Chrome real.
-Aborte-e-salve: em 403/429, para imediatamente e preserva progresso.
+Rate limit: delay aleatorio 1-2s entre requests.
+Sem disfarce (regra do dono, 15/12/2026): o robo se identifica como robo
+(config.USER_AGENT_ROBO) e abre a pagina com o Chromium comum, sem plugin
+de camuflagem.
+Aborte-e-salve: em 403/429 ou pagina de CAPTCHA, para o lote na hora, nao
+tenta resolver o CAPTCHA, nao repete e preserva o progresso.
 """
 import asyncio
 import logging
@@ -27,18 +31,11 @@ from zoneinfo import ZoneInfo
 import httpx
 from playwright.async_api import async_playwright, TimeoutError as PWTimeout
 
-try:
-    from playwright_stealth import stealth_async
-except Exception:
-    async def stealth_async(page):
-        return None
-
 from config import (
-    URL_BASE_DETALHE, USER_AGENT, LOCALE, TIMEZONE,
+    URL_BASE_DETALHE, USER_AGENT_ROBO, LOCALE, TIMEZONE,
     HEADLESS, TIMEOUT_MS, MAX_RETRIES, CAIXA_BASE_URL,
     EXCLUIR_FOTOS_LGPD,
 )
-from captcha import solve_captcha, inject_captcha_token
 from s3_uploader import upload_bytes
 from db import upsert_imovel, set_matricula_url  # noqa: F401
 from financiamento_heuristica import eh_financiavel
@@ -49,6 +46,13 @@ logger = logging.getLogger(__name__)
 
 _PDF_EDITAIS = "https://venda-imoveis.caixa.gov.br/editais"
 _TZ_BRT = ZoneInfo("America/Sao_Paulo")
+
+# Cabecalhos dos GETs de PDF: robo identificado, sem Referer inventado.
+_HEADERS_PDF = {
+    "User-Agent": USER_AGENT_ROBO,
+    "Accept": "application/pdf,*/*",
+    "Accept-Language": "pt-BR,pt;q=0.9",
+}
 
 # ---------------------------------------------------------------------------
 # Marcadores de lixo de navegacao para sanitizacao de descricao
@@ -231,50 +235,87 @@ _parse_data_fim = parse_data_fim
 # 1. URL DETERMINISTICA - baixa PDF direto sem Playwright
 # ---------------------------------------------------------------------------
 def _baixar_pdf_determinisitco(numero_imovel, uf):
-    """Tenta baixar matricula via URL deterministica /editais/matricula/UF/ID.pdf."""
+    """Tenta baixar matricula via URL deterministica /editais/matricula/UF/ID.pdf.
+    Em 403/429 ou pagina de CAPTCHA, marca o bloqueio e para (nem tenta o edital)."""
     if not uf:
         return None
     uf_upper = uf.strip().upper()
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Referer": "https://venda-imoveis.caixa.gov.br/sistema/busca-imovel.asp",
-        "Accept": "application/pdf,*/*",
-        "Accept-Language": "pt-BR,pt;q=0.9",
-    }
     try:
         with httpx.Client(timeout=30, follow_redirects=True) as cli:
             for kind in ("matricula", "edital"):
                 url = f"{_PDF_EDITAIS}/{kind}/{uf_upper}/{numero_imovel}.pdf"
-                r = cli.get(url, headers=headers)
+                r = cli.get(url, headers=_HEADERS_PDF)
                 ctype = r.headers.get("content-type", "")
                 if r.status_code == 200 and "pdf" in ctype.lower() and r.content:
                     logger.info(f"[det-pdf {numero_imovel}] {kind} OK ({len(r.content)}B)")
                     return r.content
-                if r.status_code in (403, 429):
-                    logger.warning(f"[det-pdf {numero_imovel}] HTTP {r.status_code} - rate limit")
+                motivo = _motivo_bloqueio_http(r, ctype)
+                if motivo:
+                    _marcar_bloqueio(numero_imovel, f"{motivo} no PDF")
                     return None
     except Exception as e:
         logger.warning(f"[det-pdf {numero_imovel}] erro httpx: {e}")
     return None
 
 # ---------------------------------------------------------------------------
-# 2. CAPTCHA
+# 2. BLOQUEIO (403/429/CAPTCHA): o robo para, nao resolve e nao repete
 # ---------------------------------------------------------------------------
-async def _handle_captcha(page):
+# Regra do dono (15/12/2026): nada de burlar anti-robo. Se a Caixa responder
+# 403/429 ou mostrar CAPTCHA, o lote para na hora. Nenhum resolvedor de
+# CAPTCHA e chamado daqui.
+#
+# Marcas da pagina de CAPTCHA do Radware Bot Manager (vista nos logs do
+# GitHub em 15/12) e do widget de CAPTCHA. A pagina de detalhe normal nao
+# tem nenhuma: ate 28/11 os runs liam 40 imoveis por vez sem nenhum
+# elemento [data-sitekey] na pagina.
+_MARCAS_CAPTCHA = (
+    "radware bot manager",
+    "__uzdbm",
+    "perfdrive",
+    "data-sitekey",
+)
+
+
+def _sinal_captcha(html):
+    """Devolve a marca de CAPTCHA/anti-robo achada no HTML, ou None."""
+    if not isinstance(html, str) or not html:
+        return None
+    h = html.lower()
+    for marca in _MARCAS_CAPTCHA:
+        if marca in h:
+            return marca
+    return None
+
+
+def _motivo_bloqueio_http(resp, ctype):
+    """Motivo do bloqueio numa resposta HTTP (403/429 ou HTML de CAPTCHA), ou None."""
+    if resp.status_code in (403, 429):
+        return f"HTTP {resp.status_code}"
+    if "html" in (ctype or "").lower():
+        marca = _sinal_captcha(resp.text)
+        if marca:
+            return f"CAPTCHA ({marca})"
+    return None
+
+
+def _marcar_bloqueio(numero_imovel, motivo):
+    """Liga RATE_LIMIT_ATIVO. Quem chama para o lote, sem nova tentativa."""
+    global RATE_LIMIT_ATIVO
+    if not RATE_LIMIT_ATIVO:
+        logger.warning(
+            f"[bloqueio {numero_imovel}] Caixa bloqueou o robo: {motivo}. "
+            "Parando o lote, sem nova tentativa e sem resolver CAPTCHA."
+        )
+    RATE_LIMIT_ATIVO = True
+
+
+async def _captcha_na_pagina(page):
+    """Le o HTML ja carregado e devolve a marca de CAPTCHA achada, ou None."""
     try:
-        site_key_el = await page.query_selector("[data-sitekey]")
-        if not site_key_el:
-            return False
-        site_key = await site_key_el.get_attribute("data-sitekey")
-        if not site_key:
-            return False
-        token = await solve_captcha(site_key, page.url)
-        await inject_captcha_token(page, token)
-        await page.wait_for_timeout(2000)
-        return True
-    except Exception as e:
-        logger.warning(f"CAPTCHA falhou: {e}")
-        return False
+        html = await page.content()
+    except Exception:
+        return None
+    return _sinal_captcha(html)
 
 # ---------------------------------------------------------------------------
 # 3. Captura de PDF via Playwright (interceptacao de rede)
@@ -513,20 +554,17 @@ async def _baixar_uma_matricula(client, semaphore, numero_imovel, uf):
     if not uf:
         return (numero_imovel, None)
     uf_upper = uf.strip().upper()
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Referer": "https://venda-imoveis.caixa.gov.br/sistema/busca-imovel.asp",
-        "Accept": "application/pdf,*/*",
-        "Accept-Language": "pt-BR,pt;q=0.9",
-    }
     urls = [
         f"{_PDF_EDITAIS}/matricula/{uf_upper}/{numero_imovel}.pdf",
         f"{_PDF_EDITAIS}/edital/{uf_upper}/{numero_imovel}.pdf",
     ]
     async with semaphore:
         for url in urls:
+            if RATE_LIMIT_ATIVO:
+                # Outro download do lote ja foi bloqueado: nao chama a Caixa.
+                return (numero_imovel, None)
             try:
-                r = await client.get(url, headers=headers)
+                r = await client.get(url, headers=_HEADERS_PDF)
                 ctype = r.headers.get("content-type", "").lower()
                 if r.status_code == 200 and "pdf" in ctype and r.content:
                     try:
@@ -535,8 +573,9 @@ async def _baixar_uma_matricula(client, semaphore, numero_imovel, uf):
                     except Exception as e:
                         logger.warning(f"[massa {numero_imovel}] upload B2 falhou: {e}")
                         return (numero_imovel, None)
-                if r.status_code in (403, 429):
-                    logger.warning(f"[massa {numero_imovel}] rate limit HTTP {r.status_code}")
+                motivo = _motivo_bloqueio_http(r, ctype)
+                if motivo:
+                    _marcar_bloqueio(numero_imovel, f"{motivo} no PDF (massa)")
                     return (numero_imovel, None)
             except Exception as e:
                 logger.debug(f"[massa {numero_imovel}] erro {url}: {e}")
@@ -553,13 +592,18 @@ async def baixar_matriculas_em_massa(pares, concurrency=16):
     ok = 0
     falhas = 0
     limits = httpx.Limits(max_connections=concurrency * 2, max_keepalive_connections=concurrency)
+    pares = list(pares)
     async with httpx.AsyncClient(timeout=30, follow_redirects=True, limits=limits) as client:
-        tasks = [
-            _baixar_uma_matricula(client, semaphore, str(nid), uf)
-            for nid, uf in pares
-        ]
-        for i in range(0, len(tasks), 200):
-            chunk = tasks[i:i + 200]
+        for i in range(0, len(pares), 200):
+            if RATE_LIMIT_ATIVO:
+                logger.warning(
+                    f"Fase matriculas: Caixa bloqueou o robo - parando em {i}/{len(pares)}, sem insistir."
+                )
+                break
+            chunk = [
+                _baixar_uma_matricula(client, semaphore, str(nid), uf)
+                for nid, uf in pares[i:i + 200]
+            ]
             resultados = await asyncio.gather(*chunk, return_exceptions=True)
             for res in resultados:
                 if isinstance(res, Exception):
@@ -576,7 +620,7 @@ async def baixar_matriculas_em_massa(pares, concurrency=16):
                 else:
                     falhas += 1
             logger.info(
-                f"Fase matriculas: {min(i+200,len(tasks))}/{len(tasks)} | ok={ok} falhas={falhas}"
+                f"Fase matriculas: {min(i+200,len(pares))}/{len(pares)} | ok={ok} falhas={falhas}"
             )
     logger.info(f"Fase matriculas concluida: {ok} baixadas | {falhas} sem matricula/erro")
     return (ok, falhas)
@@ -591,17 +635,24 @@ async def scrape_imovel(numero_imovel, uf=None, browser=None):
     """
     Raspa um imovel. Retorna dict com dados enriquecidos ou None.
 
-    Rate limit: se receber 403/429 da pagina de detalhe, seta RATE_LIMIT_ATIVO=True
-    para que o pipeline pare o lote e salve o progresso.
+    Bloqueio: se receber 403/429 ou CAPTCHA (no PDF ou na pagina de detalhe),
+    seta RATE_LIMIT_ATIVO=True e devolve None, para o chamador parar o lote e
+    salvar o progresso. Nao resolve CAPTCHA e nao repete contra a pagina bloqueada.
     Delay: aguarda 1-2s antes de cada request (definido no chamador via pipeline.py).
     """
     global RATE_LIMIT_ATIVO
+    if RATE_LIMIT_ATIVO:
+        logger.warning(f"[det {numero_imovel}] bloqueio ja detectado neste lote - nao chama a Caixa")
+        return None
     dados = {"numero_imovel": str(numero_imovel), "status": "Disponivel"}
     if uf:
         dados["uf"] = uf.strip().upper()
 
     # --- Etapa 2a: baixar matricula via URL deterministica ---
     pdf_content = _baixar_pdf_determinisitco(numero_imovel, uf)
+    if RATE_LIMIT_ATIVO:
+        # O PDF ja veio bloqueado: nao abre o navegador contra a mesma Caixa.
+        return None
     if pdf_content:
         try:
             s3_url = upload_bytes(pdf_content, str(numero_imovel))
@@ -628,50 +679,48 @@ async def scrape_imovel(numero_imovel, uf=None, browser=None):
         try:
             if browser is None:
                 pw_instance = await async_playwright().start()
+                # Chromium comum: sem flag que esconde a automacao.
                 browser = await pw_instance.chromium.launch(
                     headless=HEADLESS,
-                    args=["--no-sandbox", "--disable-setuid-sandbox",
-                          "--disable-blink-features=AutomationControlled"],
+                    args=["--no-sandbox", "--disable-setuid-sandbox"],
                 )
                 should_close = True
 
             context = await browser.new_context(
-                user_agent=USER_AGENT,
+                user_agent=USER_AGENT_ROBO,
                 locale=LOCALE,
                 timezone_id=TIMEZONE,
                 viewport={"width": 1280, "height": 900},
                 accept_downloads=True,
             )
             page = await context.new_page()
-            await stealth_async(page)
 
-            # Intercepta status HTTP para detectar rate limit
-            rate_limited = False
+            # Intercepta status HTTP para detectar bloqueio (403/429)
+            status_bloqueio = None
 
             async def on_response(resp):
-                nonlocal rate_limited
+                nonlocal status_bloqueio
                 if "detalhe-imovel" in resp.url and resp.status in (403, 429):
-                    rate_limited = True
-                    logger.warning(f"[det {numero_imovel}] HTTP {resp.status} - rate limit detectado!")
+                    status_bloqueio = resp.status
 
             page.on("response", on_response)
 
             await page.goto(url, timeout=TIMEOUT_MS, wait_until="domcontentloaded")
 
-            if rate_limited:
-                RATE_LIMIT_ATIVO = True
-                logger.warning(f"[det {numero_imovel}] Abortando lote por rate limit (403/429)")
+            motivo = None
+            if status_bloqueio:
+                motivo = f"HTTP {status_bloqueio} na pagina de detalhe"
+            else:
+                marca = await _captcha_na_pagina(page)
+                if marca:
+                    motivo = f"CAPTCHA na pagina de detalhe ({marca})"
+            if motivo:
+                _marcar_bloqueio(numero_imovel, motivo)
                 try:
                     await context.close()
                 except Exception:
                     pass
                 return None
-
-            if await _handle_captcha(page):
-                try:
-                    await page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
-                except Exception:
-                    pass
 
             dados_pw = await _extrair_dados_playwright(page, numero_imovel)
             if dados_pw is None:
