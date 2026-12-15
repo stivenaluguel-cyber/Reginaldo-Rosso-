@@ -42,8 +42,8 @@
    "ativos": 1,
    "total": 2,
    "ids": [
-    "8787712330392",
-    "8787718546028"
+    "8787718546028",
+    "8787712330392"
    ]
   },
   {
@@ -59,8 +59,8 @@
    "ativos": 1,
    "total": 2,
    "ids": [
-    "8444429469650",
-    "1444418997198"
+    "1444418997198",
+    "8444429469650"
    ]
   },
   {
@@ -674,8 +674,8 @@
    "ativos": 0,
    "total": 2,
    "ids": [
-    "8555534094832",
-    "8787716450724"
+    "8787716450724",
+    "8555534094832"
    ]
   },
   {
@@ -702,15 +702,15 @@
    "ativos": 0,
    "total": 2,
    "ids": [
-    "1444419994974",
-    "1444421130965"
+    "1444421130965",
+    "1444419994974"
    ]
   },
   {
    "uf": "RS",
    "municipio": "Porto Alegre",
    "codigo_ibge": "4314902",
-   "bairro_caixa": "ALTO PETRÓPOLIS",
+   "bairro_caixa": "Alto Petrópolis",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -802,7 +802,7 @@
    "uf": "RS",
    "municipio": "Bagé",
    "codigo_ibge": "4301602",
-   "bairro_caixa": "SÃO BERNARDO",
+   "bairro_caixa": "São Bernardo",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -867,7 +867,7 @@
    "uf": "RS",
    "municipio": "Capão do Leão",
    "codigo_ibge": "4304663",
-   "bairro_caixa": "LOTEAMENTO ZONA SUL",
+   "bairro_caixa": "Loteamento Zona Sul",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -906,7 +906,7 @@
    "uf": "RS",
    "municipio": "Caxias do Sul",
    "codigo_ibge": "4305108",
-   "bairro_caixa": "LOT. COLINA DO SOL",
+   "bairro_caixa": "Lot. Colina do Sol",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1062,7 +1062,7 @@
    "uf": "RS",
    "municipio": "Nonoai",
    "codigo_ibge": "4312708",
-   "bairro_caixa": "LOT NASCER DO SOL",
+   "bairro_caixa": "lot nascer do sol",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1153,7 +1153,7 @@
    "uf": "RS",
    "municipio": "Parobé",
    "codigo_ibge": "4314050",
-   "bairro_caixa": "EMANCIPAÇÃO",
+   "bairro_caixa": "Emancipação",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1166,7 +1166,7 @@
    "uf": "RS",
    "municipio": "Parobé",
    "codigo_ibge": "4314050",
-   "bairro_caixa": "GUARUJÁ",
+   "bairro_caixa": "Guarujá",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1179,7 +1179,7 @@
    "uf": "RS",
    "municipio": "Parobé",
    "codigo_ibge": "4314050",
-   "bairro_caixa": "PARAÍSO",
+   "bairro_caixa": "Paraíso",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1205,7 +1205,7 @@
    "uf": "RS",
    "municipio": "Passo Fundo",
    "codigo_ibge": "4314100",
-   "bairro_caixa": "JABOTICABAL",
+   "bairro_caixa": "Jaboticabal",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1257,7 +1257,7 @@
    "uf": "RS",
    "municipio": "Pelotas",
    "codigo_ibge": "4314407",
-   "bairro_caixa": "ZONA NORTE",
+   "bairro_caixa": "Zona Norte",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1439,7 +1439,7 @@
    "uf": "RS",
    "municipio": "São Sepé",
    "codigo_ibge": "4319604",
-   "bairro_caixa": "VILA KURTZ",
+   "bairro_caixa": "Vila Kurtz",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1478,7 +1478,7 @@
    "uf": "RS",
    "municipio": "Serafina Corrêa",
    "codigo_ibge": "4320404",
-   "bairro_caixa": "BAIRRO SÃO CRISTOVÃO",
+   "bairro_caixa": "Bairro São Cristovão",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1569,7 +1569,7 @@
    "uf": "RS",
    "municipio": "Três Passos",
    "codigo_ibge": "4321907",
-   "bairro_caixa": "LOTEAM. LEINDECKER",
+   "bairro_caixa": "Loteam. Leindecker",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1621,7 +1621,7 @@
    "uf": "SC",
    "municipio": "Campos Novos",
    "codigo_ibge": "4203600",
-   "bairro_caixa": "N SRA LOURDES",
+   "bairro_caixa": "N Sra Lourdes",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1634,7 +1634,7 @@
    "uf": "SC",
    "municipio": "Capinzal",
    "codigo_ibge": "4203907",
-   "bairro_caixa": "SAO CRISTOVAO",
+   "bairro_caixa": "Sao Cristovao",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1647,7 +1647,7 @@
    "uf": "SC",
    "municipio": "Catanduvas",
    "codigo_ibge": "4204004",
-   "bairro_caixa": "SAYONARA",
+   "bairro_caixa": "Sayonara",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
@@ -1783,7 +1783,7 @@
    "uf": "SC",
    "municipio": "Santo Amaro da Imperatriz",
    "codigo_ibge": "4215703",
-   "bairro_caixa": "SÃO FRANCISCO",
+   "bairro_caixa": "São Francisco",
    "metodo": "sem_correspondencia",
    "candidatos": null,
    "ativos": 0,
