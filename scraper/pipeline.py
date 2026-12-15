@@ -2,7 +2,7 @@
 Pipeline Principal - Caixa Economica Federal Scraper (v3)
 ==========================================================
 Orquestra as etapas:
-1. Etapa 1: Download CSV + crosscheck (Playwright stealth, RS/SC)
+1. Etapa 1: lista oficial (VPS ou 1 pedido honesto por UF) + crosscheck, RS/SC
 2. Etapa 2: Enriquecimento incremental dos imoveis pendentes
 
 MODO VIGIA (--vigia):

@@ -99,12 +99,27 @@ function parseCSV(texto) {
   return out;
 }
 
+// Robô identificado (regra do dono, 15/12/2026): mesmo nome do
+// USER_AGENT_ROBO de scraper/config.py. Nada imitando navegador.
+const USER_AGENT_ROBO =
+  "ReginaldoRossoBot/1.0 (+https://reginaldorosso.com.br; robo de consulta de imoveis da Caixa)";
+
+function erroDeBloqueio(msg) {
+  const e = new Error(msg);
+  e.bloqueio = true;
+  return e;
+}
+
 async function baixar(uf) {
-  const res = await fetch(URL(uf), { headers: { "User-Agent": "Mozilla/5.0 (portal-imoveis)" } });
+  const res = await fetch(URL(uf), { headers: { "User-Agent": USER_AGENT_ROBO } });
+  if (res.status === 403 || res.status === 429)
+    throw erroDeBloqueio(`Caixa bloqueou o robô em ${uf} (HTTP ${res.status})`);
   if (!res.ok) throw new Error(`HTTP ${res.status} ao baixar ${uf}`);
   const buf = Buffer.from(await res.arrayBuffer());
   // a lista da Caixa vem em ISO-8859-1 (latin1)
   const texto = buf.toString("latin1");
+  if (/radware bot manager|__uzdbm|data-sitekey|<html/i.test(texto.slice(0, 20000)))
+    throw erroDeBloqueio(`Caixa devolveu página (CAPTCHA?) no lugar da lista de ${uf}`);
   return parseCSV(texto);
 }
 
@@ -153,6 +168,11 @@ function gerarCSV(lista, uf) {
       // mantém o arquivo anterior se o download falhar (não zera o portal)
       if (!fs.existsSync(`imoveis-${uf.toLowerCase()}.json`))
         fs.writeFileSync(`imoveis-${uf.toLowerCase()}.json`, "[]");
+      if (e.bloqueio) {
+        // não insiste: nem pede os outros estados, nem resolve CAPTCHA
+        console.error("Parando sem nova tentativa.");
+        break;
+      }
     }
   }
   fs.writeFileSync("meta.json", JSON.stringify(meta, null, 2));

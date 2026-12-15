@@ -13,6 +13,7 @@ import io
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -184,15 +185,35 @@ def linhas_ficha(im, hoje=None):
 # Foto da vistoria: tarjas pretas e carimbo de data/GPS/endereco
 # ---------------------------------------------------------------------------
 
+# Robo identificado (regra do dono, 15/12/2026): mesmo nome do
+# USER_AGENT_ROBO de scraper/config.py. Sem Referer inventado.
+USER_AGENT_ROBO = (
+    "ReginaldoRossoBot/1.0 "
+    "(+https://reginaldorosso.com.br; robo de consulta de imoveis da Caixa)"
+)
+
+# Liga no 1o 403/429 da Caixa: o resto do run nao pede mais nenhuma foto
+# (os cards saem sem foto, sem insistir contra o bloqueio).
+_CAIXA_BLOQUEOU = False
+
+
 def baixar_foto(url):
+    global _CAIXA_BLOQUEOU
+    da_caixa = "caixa.gov.br" in url
+    if da_caixa and _CAIXA_BLOQUEOU:
+        raise RuntimeError("Caixa ja bloqueou o robo neste run - sem novo pedido")
     req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "User-Agent": USER_AGENT_ROBO,
         "Accept": "image/avif,image/webp,image/*,*/*;q=0.8",
-        "Referer": "https://venda-imoveis.caixa.gov.br/",
     })
-    with urllib.request.urlopen(req, timeout=20) as r:
-        img = Image.open(io.BytesIO(r.read()))
-        img.load()
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            img = Image.open(io.BytesIO(r.read()))
+            img.load()
+    except urllib.error.HTTPError as e:
+        if da_caixa and e.code in (403, 429):
+            _CAIXA_BLOQUEOU = True
+        raise
     if img.width < 300 or img.height < 200:
         raise ValueError("foto pequena demais")
     return img.convert("RGB")

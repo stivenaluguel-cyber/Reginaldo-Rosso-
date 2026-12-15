@@ -1,11 +1,15 @@
 """
-etapa1_csv.py - Download ultra-robusto dos CSVs de imoveis da Caixa Economica Federal
-Estrategia multi-camada com 4 abordagens:
-  0. httpx HTTP/2 com headers completos (mais rapido, fingerprint diferente de Playwright)
-  1. Playwright stealth - interceptacao de response/download
-  2. Fetch JS dentro do browser com cookies da sessao
-  3. curl subprocess (TLS fingerprint nativo do OS)
-  + Suporte a proxy opcional (PROXY_URL env var)
+etapa1_csv.py - Lista oficial de imoveis da Caixa (CSV por UF)
+
+Fonte principal: a lista que o robo da VPS traz (CSV_LOCAL_DIR). Com ela,
+esta etapa nao abre nenhuma conexao com a Caixa.
+
+Sem CSV_LOCAL_DIR, faz 1 pedido honesto por UF (regra do dono, 15/12/2026):
+  - o robo se identifica (config.USER_AGENT_ROBO), sem cabecalhos de
+    navegador, sem Referer inventado, sem cookie de sessao "aquecida",
+    sem proxy e sem navegador camuflado;
+  - 403/429, pagina de CAPTCHA ou qualquer coisa que nao seja a lista:
+    para na hora, nao tenta outra UF, nao repete e nao troca de estrategia.
   + Validacao rigorosa: rejeita HTML/bloqueio, aceita apenas CSV real
   + Parse completo: todos os campos do CSV da Caixa mapeados para o banco
   + Crosscheck: marca indisponivel, faz upsert de novos imoveis
@@ -16,16 +20,12 @@ import io
 import json
 import logging
 import os
-import random
-import subprocess
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
 import httpx
 import pandas as pd
-from playwright.async_api import async_playwright, BrowserContext
 
 import db
 try:
@@ -33,7 +33,8 @@ try:
 except ImportError:
     parse_descricao_csv = lambda t: {}
     parse_financiamento_csv = lambda v: None
-from config import USER_AGENT, LOCALE, TIMEZONE
+from bloqueio_caixa import motivo_bloqueio
+from config import USER_AGENT_ROBO
 
 logger = logging.getLogger(__name__)
 
@@ -57,33 +58,17 @@ def _uf_csv_confiavel(ids_csv_uf: set, ids_banco_uf: set) -> bool:
 
 
 CAIXA_CSV_URL = "https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_{estado}.csv"
-CAIXA_HOME_URL = "https://venda-imoveis.caixa.gov.br/sistema/busca-imovel.aspx?sltTipoBusca=imoveis"
-PROXY_URL = os.getenv("PROXY_URL", "")
 
-CHROME_HEADERS = {
-    "User-Agent": USER_AGENT,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
-    "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
-    "Accept-Encoding": "gzip, deflate, br",
-    "Connection": "keep-alive",
-    "Upgrade-Insecure-Requests": "1",
-    "sec-ch-ua": '"Google Chrome";v="124", "Not-A.Brand";v="8", "Chromium";v="124"',
-    "sec-ch-ua-mobile": "?0",
-    "sec-ch-ua-platform": '"macOS"',
-    "Sec-Fetch-Dest": "document",
-    "Sec-Fetch-Mode": "navigate",
-    "Sec-Fetch-Site": "none",
-    "Sec-Fetch-User": "?1",
-    "Cache-Control": "max-age=0",
-}
-
+# Cabecalhos do pedido da lista: robo identificado, nada imitando navegador.
+# Os scripts diagnostico_*.py importam este mesmo dicionario.
 CSV_HEADERS = {
-    **CHROME_HEADERS,
-    "Accept": "text/csv,text/plain,application/octet-stream,*/*;q=0.8",
-    "Sec-Fetch-Dest": "document",
-    "Sec-Fetch-Site": "same-origin",
-    "Referer": "https://venda-imoveis.caixa.gov.br/sistema/busca-imovel.aspx",
+    "User-Agent": USER_AGENT_ROBO,
+    "Accept": "text/csv,text/plain,*/*",
+    "Accept-Language": "pt-BR,pt;q=0.9",
 }
+
+# Intervalo entre os pedidos de cada UF (o robo da VPS usa o mesmo).
+PAUSA_ENTRE_UFS_S = 10
 
 
 def _is_csv_valido(conteudo: bytes) -> bool:
@@ -422,208 +407,31 @@ def _ler_listas_locais(hoje=None) -> dict:
     return listas
 
 
-async def _download_via_httpx(estado: str, session: httpx.AsyncClient) -> Optional[bytes]:
-    """Estrategia 0: httpx com HTTP/2, reutilizando sessao para cookies."""
+async def _baixar_lista_uf(estado: str, session: httpx.AsyncClient):
+    """1 pedido honesto da lista de uma UF.
+
+    Devolve (conteudo, motivo_bloqueio). Com bloqueio, conteudo e None e o
+    chamador para tudo: nao tenta outra UF, nao repete, nao troca de
+    estrategia. Erro de rede (timeout, DNS) nao conta como bloqueio.
+    """
     url = CAIXA_CSV_URL.format(estado=estado)
     try:
         resp = await session.get(url, headers=CSV_HEADERS)
-        if resp.status_code == 200:
-            data = resp.content
-            if _is_csv_valido(data):
-                logger.info(f"etapa1: {estado} OK via httpx ({len(data)} bytes)")
-                return data
-            else:
-                _log_conteudo_invalido(data, estado, "httpx")
-        else:
-            logger.debug(f"etapa1: httpx {estado} status={resp.status_code}")
     except Exception as e:
-        logger.debug(f"etapa1: httpx {estado}: {e}")
-    return None
-
-
-async def _download_via_curl(estado: str) -> Optional[bytes]:
-    url = CAIXA_CSV_URL.format(estado=estado)
-    with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as tf:
-        tmp_path = tf.name
-    cmd = [
-        "curl", "-sL", "--max-time", "30", "--compressed",
-        "-o", tmp_path, "-w", "%{http_code}",
-        "-H", f"User-Agent: {USER_AGENT}",
-        "-H", "Accept: text/csv,text/plain,*/*",
-        "-H", "Accept-Language: pt-BR,pt;q=0.9",
-        "-H", f"Referer: https://venda-imoveis.caixa.gov.br/sistema/busca-imovel.aspx",
-        "--cookie-jar", "/tmp/caixa_cookies.txt",
-        "--cookie", "/tmp/caixa_cookies.txt",
-        "--http2",
-    ]
-    if PROXY_URL:
-        cmd += ["--proxy", PROXY_URL]
-    cmd.append(url)
-    try:
-        loop = asyncio.get_event_loop()
-        result = await loop.run_in_executor(
-            None, lambda: subprocess.run(cmd, capture_output=True, timeout=40)
-        )
-        code = result.stdout.decode().strip()
-        if code == "200" and os.path.exists(tmp_path):
-            with open(tmp_path, "rb") as f:
-                data = f.read()
-            if _is_csv_valido(data):
-                logger.info(f"etapa1: {estado} OK via curl ({len(data)} bytes)")
-                return data
-            else:
-                _log_conteudo_invalido(data, estado, "curl")
-        else:
-            logger.debug(f"etapa1: curl {estado} status={code}")
-    except Exception as e:
-        logger.debug(f"etapa1: curl {estado}: {e}")
-    finally:
-        try:
-            os.unlink(tmp_path)
-        except Exception:
-            pass
-    return None
-
-
-async def _criar_contexto_stealth(playwright):
-    proxy_config = {"server": PROXY_URL} if PROXY_URL else None
-    browser = await playwright.chromium.launch(
-        headless=True,
-        args=[
-            "--no-sandbox", "--disable-blink-features=AutomationControlled",
-            "--disable-web-security", "--disable-features=IsolateOrigins,site-per-process",
-            "--disable-setuid-sandbox", "--disable-dev-shm-usage",
-            "--no-first-run", "--no-default-browser-check", "--window-size=1366,768",
-        ],
-        proxy=proxy_config,
-    )
-    context = await browser.new_context(
-        user_agent=USER_AGENT,
-        locale=LOCALE,
-        timezone_id=TIMEZONE,
-        viewport={"width": 1366, "height": 768},
-        java_script_enabled=True,
-        accept_downloads=True,
-        extra_http_headers={
-            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-            "sec-ch-ua": '"Google Chrome";v="124", "Not-A.Brand";v="8"',
-            "sec-ch-ua-mobile": "?0",
-            "sec-ch-ua-platform": '"macOS"',
-        },
-    )
-    await context.add_init_script("""
-        Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
-        Object.defineProperty(navigator, 'plugins', {get: () => [1,2,3,4,5]});
-        Object.defineProperty(navigator, 'languages', {get: () => ['pt-BR','pt','en']});
-        window.chrome = {runtime:{}, loadTimes:function(){}, csi:function(){}, app:{}};
-        const origQuery = window.navigator.permissions.query;
-        window.navigator.permissions.query = (p) => (
-            p.name === 'notifications' ?
-            Promise.resolve({state: Notification.permission}) :
-            origQuery(p)
-        );
-    """)
-    return browser, context
-
-
-async def _download_via_interceptacao(context, estado: str) -> Optional[bytes]:
-    url = CAIXA_CSV_URL.format(estado=estado)
-    page = await context.new_page()
-    csv_bytes = None
-    try:
-        async def on_response(response):
-            nonlocal csv_bytes
-            if "Lista_imoveis" in response.url and csv_bytes is None:
-                ct = response.headers.get("content-type", "")
-                if any(t in ct for t in ("text/csv", "application/csv", "octet-stream", "text/plain")):
-                    try:
-                        body = await response.body()
-                        if _is_csv_valido(body):
-                            csv_bytes = body
-                    except Exception:
-                        pass
-        page.on("response", on_response)
-        try:
-            await page.goto(CAIXA_HOME_URL, wait_until="domcontentloaded", timeout=25000)
-            await asyncio.sleep(random.uniform(1.0, 2.5))
-        except Exception:
-            pass
-        try:
-            async with page.expect_download(timeout=15000) as dl_info:
-                await page.goto(url, wait_until="commit", timeout=15000)
-            dl = await dl_info.value
-            path = await dl.path()
-            if path:
-                with open(path, "rb") as f:
-                    data = f.read()
-                if _is_csv_valido(data):
-                    csv_bytes = data
-                else:
-                    _log_conteudo_invalido(data, estado, "playwright-download")
-        except Exception:
-            if not csv_bytes:
-                try:
-                    resp = await page.goto(url, wait_until="networkidle", timeout=20000)
-                    if resp:
-                        body = await resp.body()
-                        if _is_csv_valido(body):
-                            csv_bytes = body
-                        else:
-                            _log_conteudo_invalido(body, estado, "playwright-goto")
-                except Exception:
-                    pass
-    except Exception as e:
-        logger.debug(f"etapa1: interceptacao {estado}: {e}")
-    finally:
-        await page.close()
-    return csv_bytes
-
-
-async def _download_via_fetch_browser(context, estado: str) -> Optional[bytes]:
-    url = CAIXA_CSV_URL.format(estado=estado)
-    page = await context.new_page()
-    csv_bytes = None
-    try:
-        try:
-            await page.goto(CAIXA_HOME_URL, wait_until="domcontentloaded", timeout=25000)
-            await asyncio.sleep(random.uniform(1.0, 2.0))
-        except Exception:
-            pass
-        result = await page.evaluate(f"""
-            async () => {{
-                try {{
-                    const r = await fetch('{url}', {{
-                        credentials: 'include',
-                        headers: {{'Accept': 'text/csv,*/*', 'Referer': 'https://venda-imoveis.caixa.gov.br/'}}
-                    }});
-                    const buf = await r.arrayBuffer();
-                    const arr = new Uint8Array(buf);
-                    return {{ok: true, bytes: Array.from(arr), status: r.status, size: arr.length}};
-                }} catch(e) {{
-                    return {{ok: false, err: e.toString()}};
-                }}
-            }}
-        """)
-        if result and result.get("ok") and result.get("bytes"):
-            data = bytes(result["bytes"])
-            if _is_csv_valido(data):
-                csv_bytes = data
-                logger.info(f"etapa1: {estado} OK via fetch-browser ({len(data)} bytes)")
-            else:
-                _log_conteudo_invalido(data, estado, "fetch-browser")
-    except Exception as e:
-        logger.debug(f"etapa1: fetch-browser {estado}: {e}")
-    finally:
-        await page.close()
-    return csv_bytes
-
-
-async def _baixar_csv_estado(context, estado: str) -> Optional[bytes]:
-    data = await _download_via_interceptacao(context, estado)
-    if data:
-        return data
-    await asyncio.sleep(random.uniform(0.3, 0.8))
-    return await _download_via_fetch_browser(context, estado)
+        logger.warning(f"etapa1: {estado}: erro de rede ao pedir a lista: {e}")
+        return None, None
+    data = resp.content
+    ctype = resp.headers.get("content-type", "")
+    motivo = motivo_bloqueio(resp.status_code, data, ctype)
+    if motivo:
+        return None, motivo
+    if resp.status_code == 200 and _is_csv_valido(data):
+        logger.info(f"etapa1: {estado} OK ({len(data)} bytes)")
+        return data, None
+    _log_conteudo_invalido(data, estado, f"HTTP {resp.status_code}")
+    # Resposta que nao e a lista (pagina web no lugar do CSV): trata como
+    # bloqueio tambem, para nao insistir contra uma Caixa que mudou de cara.
+    return None, f"resposta nao e a lista (HTTP {resp.status_code})"
 
 
 PARIDADE_PATH = Path(__file__).parent.parent / "paridade-csv.json"
@@ -775,89 +583,28 @@ async def _executar() -> dict:
     pendentes0 = [] if modo_local else [e for e in ordenados if e not in estados_ok]
 
     if pendentes0:
-        # Fase 0: httpx HTTP/2 com sessao compartilhada
-        logger.info("etapa1: Fase 0 - httpx HTTP/2...")
-        proxies = PROXY_URL if PROXY_URL else None
-        async with httpx.AsyncClient(
-            http2=True,
-            follow_redirects=True,
-            timeout=30.0,
-            verify=True,
-            proxies=proxies,
-        ) as session:
-            for estado in pendentes0:
-                try:
-                    data = await _download_via_httpx(estado, session)
-                    if data:
-                        imoveis = _parse_csv(data, estado)
-                        if imoveis:
-                            todos_imoveis.extend(imoveis)
-                            estados_ok.append(estado)
-                            continue
-                except Exception as e:
-                    logger.debug(f"etapa1: httpx {estado}: {e}")
-                await asyncio.sleep(0.5)
+        # 1 pedido honesto por UF. No primeiro bloqueio, para tudo: as UFs
+        # que faltam ficam em estados_falha e nada e removido delas.
+        logger.info(f"etapa1: pedindo a lista de {len(pendentes0)} UF(s) como robo identificado")
+        async with httpx.AsyncClient(follow_redirects=True, timeout=60.0) as session:
+            for i, estado in enumerate(pendentes0):
+                if i:
+                    await asyncio.sleep(PAUSA_ENTRE_UFS_S)
+                data, bloqueio = await _baixar_lista_uf(estado, session)
+                if bloqueio:
+                    logger.warning(
+                        f"etapa1: Caixa bloqueou o robo em {estado}: {bloqueio}. "
+                        "Parando sem nova tentativa, sem resolver CAPTCHA e sem trocar de estrategia."
+                    )
+                    break
+                if data:
+                    imoveis = _parse_csv(data, estado)
+                    if imoveis:
+                        todos_imoveis.extend(imoveis)
+                        estados_ok.append(estado)
 
     pendentes = [e for e in ordenados if e not in estados_ok]
-    logger.info(f"etapa1: httpx ok={len(estados_ok)}, pendentes={len(pendentes)}")
-
-    if pendentes and not modo_local:
-        # Fase 3: curl (apenas 1 estado de teste para economizar tempo)
-        logger.info("etapa1: Fase 3 - curl subprocess (amostra SP)...")
-        ainda_pendentes = []
-        # Testar com SP primeiro para ver o conteudo
-        teste_estados = [e for e in ["SP", "MG"] if e in pendentes]
-        for estado in teste_estados:
-            try:
-                data = await _download_via_curl(estado)
-                if data:
-                    imoveis = _parse_csv(data, estado)
-                    if imoveis:
-                        todos_imoveis.extend(imoveis)
-                        estados_ok.append(estado)
-                        continue
-            except Exception as e:
-                logger.debug(f"etapa1: curl {estado}: {e}")
-        # Restantes via curl
-        for estado in pendentes:
-            if estado in estados_ok:
-                continue
-            try:
-                data = await _download_via_curl(estado)
-                if data:
-                    imoveis = _parse_csv(data, estado)
-                    if imoveis:
-                        todos_imoveis.extend(imoveis)
-                        estados_ok.append(estado)
-                        continue
-            except Exception as e:
-                logger.debug(f"etapa1: curl {estado}: {e}")
-            ainda_pendentes.append(estado)
-
-        logger.info(f"etapa1: curl ok={len(estados_ok)}, pendentes={len(ainda_pendentes)}")
-
-        if ainda_pendentes:
-            # Fase 1+2: Playwright stealth
-            logger.info(f"etapa1: Fase 1+2 - Playwright stealth para {len(ainda_pendentes)} estados...")
-            async with async_playwright() as pw:
-                browser, context = await _criar_contexto_stealth(pw)
-                try:
-                    for estado in ainda_pendentes:
-                        try:
-                            csv_bytes = await _baixar_csv_estado(context, estado)
-                            if csv_bytes:
-                                imoveis = _parse_csv(csv_bytes, estado)
-                                if imoveis:
-                                    todos_imoveis.extend(imoveis)
-                                    estados_ok.append(estado)
-                                    continue
-                        except Exception as e:
-                            logger.error(f"etapa1: Playwright {estado}: {e}")
-                        estados_falha.append(estado)
-                        await asyncio.sleep(random.uniform(0.3, 1.0))
-                finally:
-                    await context.close()
-                    await browser.close()
+    logger.info(f"etapa1: ok={len(estados_ok)}, sem lista={len(pendentes)}")
 
     for e in ordenados:
         if e not in estados_ok and e not in estados_falha:
