@@ -45,10 +45,16 @@ CASOS = [
     # --- rotulos de leilao em grafias diferentes (parser_caixa usava
     # "1o/2o leilao"; etapa2_scraper usava "primeiro/segundo leilao";
     # unificados - as duas grafias devem funcionar nos dois modulos) ---
-    ("1o leilao: 10/10/2026 - Venda direta", "10/10/2026 18:00"),
-    ("Primeiro leilao: 10/10/2026 - Venda direta", "10/10/2026 18:00"),
-    ("2o leilao: 25/11/2026 09:00 - lance minimo reduzido", "25/11/2026 09:00"),
-    ("Segundo leilao: 25/11/2026 09:00 - lance minimo reduzido", "25/11/2026 09:00"),
+    # Formato real da pagina da Caixa: "Data do 1º Leilão - 13/07/2026"
+    # (hifen ANTES da data). Ate 15/12/2026 estes casos usavam
+    # "1o leilao: 10/10/2026", que o rotulo nao reconhece: passavam so pela
+    # regra "primeira data futura" e quebraram quando a data ficou no
+    # passado. Com o hifen, o caminho do rotulo independe do dia de hoje.
+    ("Data do 1º Leilão - 13/07/2026", "13/07/2026 18:00"),
+    ("1o leilao - 10/10/2026 - Venda direta", "10/10/2026 18:00"),
+    ("Primeiro leilao - 10/10/2026 - Venda direta", "10/10/2026 18:00"),
+    ("2o leilao - 25/11/2026 09:00 - lance minimo reduzido", "25/11/2026 09:00"),
+    ("Segundo leilao - 25/11/2026 09:00 - lance minimo reduzido", "25/11/2026 09:00"),
 ]
 
 
