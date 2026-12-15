@@ -65,3 +65,67 @@ def test_lista_velha_ou_pagina_aborta(pasta, conteudo, motivo):
     (pasta / "Lista_imoveis_SC.csv").write_bytes(conteudo)
     with pytest.raises(RuntimeError, match=motivo):
         e1._ler_listas_locais(HOJE)
+
+
+# ---------- Upload simples pelo site do GitHub (15/12/2026) ----------
+# O navegador salva "Lista_imoveis_RS (2).csv" e o dono sobe o arquivo como
+# veio: a UF sai do conteudo, e vale a lista mais nova de cada UF.
+
+@pytest.fixture
+def vazia(tmp_path, monkeypatch):
+    monkeypatch.setenv("CSV_LOCAL_DIR", str(tmp_path))
+    monkeypatch.delenv("LIBERAR_QUEDA", raising=False)
+    anterior = {uf: {str(8000000000000 + i) for i in range(100)} for uf in ("RS", "SC")}
+    monkeypatch.setattr(e1, "_ler_snapshot_anterior", lambda: anterior)
+    monkeypatch.setattr(e1, "ESTADOS", ["RS", "SC"])
+    return tmp_path
+
+
+def test_nome_do_arquivo_nao_importa(vazia):
+    (vazia / "Lista_imoveis_RS (2).csv").write_bytes(_lista("RS", 90))
+    (vazia / "baixado.CSV").write_bytes(_lista("SC", 85))
+    listas = e1._ler_listas_locais(HOJE)
+    assert {uf: len(v) for uf, v in listas.items()} == {"RS": 90, "SC": 85}
+
+
+def test_vale_a_lista_mais_nova_de_cada_uf(vazia):
+    (vazia / "Lista_imoveis_RS.csv").write_bytes(_lista("RS", 95, "20/11/2026"))
+    (vazia / "Lista_imoveis_RS (2).csv").write_bytes(_lista("RS", 90, "02/12/2026"))
+    (vazia / "Lista_imoveis_SC.csv").write_bytes(_lista("SC", 85))
+    escolhidas, faltando, _ = e1._escolher_listas_locais(vazia, HOJE)
+    assert faltando == {}
+    assert escolhidas["RS"][0].name == "Lista_imoveis_RS (2).csv"
+    assert len(escolhidas["RS"][1]) == 90
+
+
+def test_pagina_de_captcha_nao_atrapalha_se_ha_lista_boa(vazia):
+    (vazia / "Lista_imoveis_RS.csv").write_bytes(_lista("RS", 90))
+    (vazia / "Lista_imoveis_SC.csv").write_bytes(_lista("SC", 85))
+    (vazia / "Lista_imoveis_SC (3).csv").write_bytes(b"<html><body>captcha</body></html>" * 5)
+    escolhidas, faltando, ignorados = e1._escolher_listas_locais(vazia, HOJE)
+    assert set(escolhidas) == {"RS", "SC"} and faltando == {}
+    assert any("CAPTCHA" in m and "(3)" in m for m in ignorados)
+
+
+def test_aponta_a_uf_que_falta_sem_abortar(vazia):
+    (vazia / "Lista_imoveis_RS.csv").write_bytes(_lista("RS", 90))
+    (vazia / "Lista_imoveis_SC.csv").write_bytes(_lista("SC", 85, "20/11/2026"))
+    escolhidas, faltando, _ = e1._escolher_listas_locais(vazia, HOJE)
+    assert set(escolhidas) == {"RS"}
+    assert "20/11/2026" in faltando["SC"] and "dias" in faltando["SC"]
+
+
+def test_uf_fora_do_foco_e_ignorada(vazia):
+    (vazia / "Lista_imoveis_RS.csv").write_bytes(_lista("RS", 90))
+    (vazia / "Lista_imoveis_SC.csv").write_bytes(_lista("SC", 85))
+    (vazia / "Lista_imoveis_SP.csv").write_bytes(_lista("SP", 50))
+    escolhidas, faltando, ignorados = e1._escolher_listas_locais(vazia, HOJE)
+    assert set(escolhidas) == {"RS", "SC"} and faltando == {}
+    assert any("SP" in m for m in ignorados)
+
+
+def test_lista_do_futuro_nao_vale(vazia):
+    (vazia / "Lista_imoveis_RS.csv").write_bytes(_lista("RS", 90, "09/12/2026"))
+    (vazia / "Lista_imoveis_SC.csv").write_bytes(_lista("SC", 85))
+    _, faltando, _ = e1._escolher_listas_locais(vazia, HOJE)
+    assert set(faltando) == {"RS"}
