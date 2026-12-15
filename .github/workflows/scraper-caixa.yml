@@ -1,11 +1,17 @@
 name: Scraper Caixa Economica Federal
-# COLETA CONTINUA EDUCADA (base completa)
-# Roda a cada 45 min, 24h. Lote pequeno + delay longo entre requests.
-# Backlog escoa em 2-3 dias sem disparar o anti-bot; novos do dia saem de manha.
+# COLETA DE DETALHES (base completa)
+# Lote pequeno + delay longo entre requests.
+#
+# HORARIO DESLIGADO (15/12/2026): desde 28/11 a Caixa bloqueia os servidores do
+# GitHub (HTTP 403 / CAPTCHA) em todas as fases deste robo: lista, detalhes,
+# matriculas e suspeitos. A lista oficial agora chega todo dia pela VPS
+# (~/lista-caixa/robo.sh, 9h10 BRT) em listas-manuais/ e e aplicada pelo
+# workflow lista-manual. O resolvedor de CAPTCHA fica desligado (CAPTCHA_PROVIDER=nenhum).
+# Disparo manual continua possivel; a etapa 1 le a lista da VPS (CSV_LOCAL_DIR).
 
 on:
-  schedule:
-    - cron: '*/45 * * * *'  # a cada 45 min, 24h - ritmo educado
+  # schedule (desligado em 15/12/2026, ver acima):
+  #   - cron: '*/45 * * * *'
   workflow_dispatch:
     inputs:
       cadeia_num:
@@ -59,8 +65,7 @@ jobs:
           AWS_REGION=us-east-005
           S3_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com
           S3_BUCKET_NAME=reginaldo-rosso-docs
-          CAPTCHA_PROVIDER=capsolver
-          CAPSOLVER_API_KEY=${{ secrets.CAPSOLVER_API_KEY }}
+          CAPTCHA_PROVIDER=nenhum
           MAX_WORKERS=2
           MAX_RETRIES=3
           HEADLESS=true
@@ -74,6 +79,8 @@ jobs:
         run: cd scraper && python pipeline.py
         env:
           PYTHONUNBUFFERED: "1"
+          # Lista oficial trazida pela VPS; sem ela fresca, a etapa 1 para sem tentar a Caixa.
+          CSV_LOCAL_DIR: ${{ github.workspace }}/listas-manuais
 
       - name: Publicar paridade-csv.json
         # Este job roda em runner efemero: nada que o pipeline escreve em

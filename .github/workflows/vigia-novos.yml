@@ -1,18 +1,21 @@
 name: Vigia de Imoveis Novos/Encerrados
 # CAMADA 2 — VIGIA DA MANHA (novos e removidos)
-# Roda das 08h45 ate 11h30 BRT a cada 15 minutos.
 # Detecta novos IDs e IDs removidos do CSV da Caixa.
 # Se nada mudou, encerra em ~1 min sem raspagem nem commit.
+#
+# HORARIOS DESLIGADOS (15/12/2026): desde 28/11 a Caixa bloqueia os servidores
+# do GitHub, e este vigia falhava todo dia. A lista oficial agora chega todo dia
+# pela VPS (~/lista-caixa/robo.sh, 9h10 BRT) em listas-manuais/, e o workflow
+# lista-manual faz o mesmo trabalho (novos, encerrados, publicar o site).
+# Disparo manual continua possivel e le a lista da VPS (CSV_LOCAL_DIR), sem
+# tentar baixar da Caixa.
 
 on:
-  schedule:
-    # 08h45 BRT = 11h45 UTC
-    - cron: '45 11 * * *'
-    # 09h00-10h45 BRT = 12h00-13h45 UTC (a cada 15 min)
-    - cron: '0,15,30,45 12 * * *'
-    - cron: '0,15,30,45 13 * * *'
-    # 11h00-11h30 BRT = 14h00-14h30 UTC (a cada 15 min)
-    - cron: '0,15,30 14 * * *'
+  # schedule (desligado em 15/12/2026, ver acima):
+  #   - cron: '45 11 * * *'
+  #   - cron: '0,15,30,45 12 * * *'
+  #   - cron: '0,15,30,45 13 * * *'
+  #   - cron: '0,15,30 14 * * *'
   # Disparo manual com 1 clique na aba Actions
   workflow_dispatch:
 
@@ -65,8 +68,7 @@ jobs:
           AWS_REGION=us-east-005
           S3_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com
           S3_BUCKET_NAME=reginaldo-rosso-docs
-          CAPTCHA_PROVIDER=capsolver
-          CAPSOLVER_API_KEY=${{ secrets.CAPSOLVER_API_KEY }}
+          CAPTCHA_PROVIDER=nenhum
           MAX_WORKERS=2
           MAX_RETRIES=3
           HEADLESS=true
@@ -78,6 +80,8 @@ jobs:
         run: cd scraper && python pipeline.py --vigia
         env:
           PYTHONUNBUFFERED: "1"
+          # Lista oficial trazida pela VPS; sem ela fresca, para sem tentar a Caixa.
+          CSV_LOCAL_DIR: ${{ github.workspace }}/listas-manuais
 
       - name: Gerar paginas HTML (so se houver mudancas)
         if: steps.vigia.outputs.mudancas == 'true'
