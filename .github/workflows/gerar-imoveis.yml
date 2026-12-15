@@ -11,6 +11,9 @@ on:
       - 'imoveis-rs.json'
       - 'imoveis-sc.json'
       - 'gerar-imoveis.js'
+      # Upload manual da lista da Caixa: quem publica e o lista-manual.yml,
+      # depois de gravar o snapshot. Rodar aqui antes geraria com o snapshot velho.
+      - '!listas-manuais/**'
   workflow_run:
     workflows: ["Atualizar imóveis Caixa", "Scraper Caixa Economica Federal"]
     types: [completed]

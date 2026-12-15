@@ -341,37 +341,83 @@ def _queda_liberada(uf: str, total: int) -> bool:
     return f"{uf}:{total}" in pares
 
 
+def _escolher_listas_locais(pasta, hoje=None):
+    """Lista mais nova e utilizavel de cada UF de ESTADOS em `pasta`, qualquer
+    que seja o nome do arquivo: o dono sobe pelo site do GitHub o arquivo como
+    o navegador salvou ("Lista_imoveis_RS (2).csv"), e a UF sai da coluna UF.
+
+    Devolve (escolhidas, faltando, ignorados):
+      escolhidas = {uf: (arquivo, imoveis)} com lista de no maximo
+                   CSV_LOCAL_MAX_DIAS dias (padrao 3);
+      faltando   = {uf: motivo} das UFs sem lista utilizavel;
+      ignorados  = avisos sobre arquivos que nao servem (pagina de CAPTCHA,
+                   sem data, UF fora do foco, UFs misturadas).
+    Nao le banco nem rede."""
+    maximo = int(os.getenv("CSV_LOCAL_MAX_DIAS", "3"))
+    hoje = hoje or datetime.now(timezone.utc).date()
+    candidatas = {}  # uf -> [(gerada, nome, arquivo, imoveis)]
+    ignorados = []
+    for arq in sorted(Path(pasta).iterdir()):
+        if not arq.is_file() or arq.suffix.lower() != ".csv":
+            continue
+        dados = arq.read_bytes()
+        if not _is_csv_valido(dados):
+            ignorados.append(f"{arq.name}: nao e a lista da Caixa (pagina web ou CAPTCHA?)")
+            continue
+        gerada = _data_geracao(dados)
+        if gerada is None:
+            ignorados.append(f"{arq.name}: lista sem data de geracao")
+            continue
+        imoveis = _parse_csv(dados, "?")
+        ufs = {str(im.get("uf", "")).strip().upper() for im in imoveis} - {"", "?"}
+        if len(ufs) != 1:
+            ignorados.append(f"{arq.name}: UF nao identificada ({sorted(ufs) or 'nenhum imovel lido'})")
+            continue
+        uf = ufs.pop()
+        if uf not in ESTADOS:
+            ignorados.append(f"{arq.name}: lista de {uf}, fora de {','.join(ESTADOS)}")
+            continue
+        candidatas.setdefault(uf, []).append((gerada, arq.name, arq, imoveis))
+
+    escolhidas, faltando = {}, {}
+    for uf in ESTADOS:
+        if uf not in candidatas:
+            faltando[uf] = "nenhuma lista desta UF na pasta"
+            continue
+        gerada, _nome, arq, imoveis = max(candidatas[uf], key=lambda c: (c[0], c[1]))
+        idade = (hoje - gerada).days
+        if idade < 0 or idade > maximo:
+            faltando[uf] = (f"a lista mais nova foi gerada em {gerada:%d/%m/%Y} "
+                            f"({idade} dias, maximo {maximo})")
+            continue
+        escolhidas[uf] = (arq, imoveis)
+    return escolhidas, faltando, ignorados
+
+
 def _ler_listas_locais(hoje=None) -> dict:
     """{uf: imoveis} lidos de CSV_LOCAL_DIR; {} sem a variavel. Roda antes de
-    qualquer acesso ao banco: uma lista ausente, velha, invalida ou com queda
-    nao liberada em qualquer UF aborta tudo (RuntimeError)."""
+    qualquer acesso ao banco: uma UF sem lista utilizavel ou com queda nao
+    liberada aborta tudo (RuntimeError)."""
     pasta = os.getenv("CSV_LOCAL_DIR")
     if not pasta:
         return {}
-    maximo = int(os.getenv("CSV_LOCAL_MAX_DIAS", "3"))
+    escolhidas, faltando, ignorados = _escolher_listas_locais(pasta, hoje)
+    for aviso in ignorados:
+        logger.warning(f"etapa1: arquivo ignorado - {aviso}")
+    if faltando:
+        motivos = "; ".join(f"{uf}: {m}" for uf, m in faltando.items())
+        if ignorados:
+            motivos += " | ignorados: " + "; ".join(ignorados)
+        raise RuntimeError(motivos)
     anterior = _ler_snapshot_anterior()
     listas = {}
-    for uf in ESTADOS:
-        arq = Path(pasta) / f"Lista_imoveis_{uf}.csv"
-        if not arq.is_file():
-            raise RuntimeError(f"{uf}: {arq} nao encontrado")
-        dados = arq.read_bytes()
-        if not _is_csv_valido(dados):
-            raise RuntimeError(f"{uf}: arquivo nao e a lista da Caixa (pagina web ou CAPTCHA?)")
-        gerada = _data_geracao(dados)
-        if gerada is None:
-            raise RuntimeError(f"{uf}: lista sem data de geracao")
-        idade = ((hoje or datetime.now(timezone.utc).date()) - gerada).days
-        if idade < 0 or idade > maximo:
-            raise RuntimeError(f"{uf}: lista gerada em {gerada:%d/%m/%Y} ({idade} dias, maximo {maximo})")
-        imoveis = _parse_csv(dados, uf)
+    for uf, (arq, imoveis) in escolhidas.items():
         ids = {im["numero_imovel"] for im in imoveis if im.get("uf") == uf}
-        if not ids:
-            raise RuntimeError(f"{uf}: nenhum imovel lido")
         if anterior.get(uf) and not _uf_csv_confiavel(ids, anterior[uf]) and not _queda_liberada(uf, len(ids)):
             raise RuntimeError(
                 f"{uf}: queda anormal ({len(anterior[uf])} -> {len(ids)}). "
                 f"Se for real, repita com LIBERAR_QUEDA={uf}:{len(ids)}")
+        logger.info(f"etapa1: {uf} usa {arq.name}")
         listas[uf] = imoveis
     return listas
 
