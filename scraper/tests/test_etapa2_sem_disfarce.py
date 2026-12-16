@@ -109,6 +109,18 @@ def test_etapa2_nao_importa_camuflagem_nem_resolvedor_de_captcha():
     assert not hasattr(e2, "_handle_captcha")
 
 
+def test_resolvedor_de_captcha_nao_existe_mais():
+    """Regra do dono (15/12/2026): o robo nao resolve CAPTCHA. O modulo e a
+    dependencia foram apagados em 16/12/2026; este teste impede a volta."""
+    import importlib.util
+    from pathlib import Path
+
+    assert importlib.util.find_spec("captcha") is None
+    reqs = (Path(__file__).resolve().parents[1] / "requirements.txt").read_text().lower()
+    for pacote in ("capsolver", "2captcha", "anticaptcha"):
+        assert pacote not in reqs, pacote
+
+
 def test_navegador_abre_sem_flag_de_camuflagem_e_com_ua_do_robo(monkeypatch):
     browser, context, page = _mock_browser()
     pw = MagicMock()
@@ -183,13 +195,6 @@ def test_captcha_na_pagina_de_detalhe_para_o_lote_sem_resolver(monkeypatch):
     monkeypatch.setattr(e2, "_baixar_pdf_determinisitco", lambda numero, uf: None)
     extrair = AsyncMock(side_effect=AssertionError("leu pagina de CAPTCHA como imovel"))
     monkeypatch.setattr(e2, "_extrair_dados_playwright", extrair)
-
-    import captcha
-
-    async def nao_pode(*a, **k):
-        raise AssertionError("chamou resolvedor de CAPTCHA")
-
-    monkeypatch.setattr(captcha, "solve_captcha", nao_pode)
 
     resultado = asyncio.run(e2.scrape_imovel("555", uf="RS", browser=browser))
 
