@@ -71,7 +71,7 @@ Inscrição e cancelamento vão direto para o Supabase (tabela `alertas_leilao`)
 
 ## Segredos
 
-Todas as credenciais (`DATABASE_URL`, chaves AWS/B2, CapSolver, Resend, Supabase) ficam em **GitHub Secrets**, nunca commitadas. `scraper/.env` é só para desenvolvimento local, está no `.gitignore` e nunca deve ser versionado.
+Todas as credenciais (`DATABASE_URL`, chaves AWS/B2, Resend, Supabase) ficam em **GitHub Secrets**, nunca commitadas. `scraper/.env` é só para desenvolvimento local, está no `.gitignore` e nunca deve ser versionado.
 
 ## Rodar localmente
 

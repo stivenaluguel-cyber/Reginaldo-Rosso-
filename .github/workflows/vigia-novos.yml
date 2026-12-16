@@ -68,7 +68,6 @@ jobs:
           AWS_REGION=us-east-005
           S3_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com
           S3_BUCKET_NAME=reginaldo-rosso-docs
-          CAPTCHA_PROVIDER=nenhum
           MAX_WORKERS=2
           MAX_RETRIES=3
           HEADLESS=true

@@ -6,7 +6,7 @@ name: Scraper Caixa Economica Federal
 # GitHub (HTTP 403 / CAPTCHA) em todas as fases deste robo: lista, detalhes,
 # matriculas e suspeitos. A lista oficial agora chega todo dia pela VPS
 # (~/lista-caixa/robo.sh, 9h10 BRT) em listas-manuais/ e e aplicada pelo
-# workflow lista-manual. O resolvedor de CAPTCHA fica desligado (CAPTCHA_PROVIDER=nenhum).
+# workflow lista-manual. O robo nao resolve CAPTCHA (o resolvedor foi apagado em 16/12/2026).
 # Disparo manual continua possivel; a etapa 1 le a lista da VPS (CSV_LOCAL_DIR).
 
 on:
@@ -65,7 +65,6 @@ jobs:
           AWS_REGION=us-east-005
           S3_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com
           S3_BUCKET_NAME=reginaldo-rosso-docs
-          CAPTCHA_PROVIDER=nenhum
           MAX_WORKERS=2
           MAX_RETRIES=3
           HEADLESS=true
