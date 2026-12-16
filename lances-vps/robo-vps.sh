@@ -69,10 +69,12 @@ fi
 
 python3 "$REPO/scraper/lances_vps.py" "$MODO" --listas "$LISTAS" --saida "$REPO/$ARQ" >> "$LOG" 2>&1
 RC=$?
+SITUACAO="OK"
 case "$RC" in
   0) ;;
   2) touch "$BASE/.bloqueado-$HOJE"
      find "$BASE" -maxdepth 1 -name '.bloqueado-*' -mtime +7 -delete 2>/dev/null
+     SITUACAO="BLOQUEADO pela Caixa (volto amanha)"
      log "a Caixa bloqueou o robo: parei e so volto amanha" ;;
   3) log "sem lista RS/SC baixada: nada a fazer"; estado "SEM LISTA"; exit 0 ;;
   *) log "erro no robo (codigo $RC)"; estado "FALHA: robo saiu com codigo $RC"; exit 1 ;;
@@ -80,7 +82,7 @@ esac
 
 if [ -z "$(git -C "$REPO" status --porcelain -- "$ARQ")" ]; then
   log "nenhuma data mudou"
-  estado "OK: nenhuma data mudou (codigo $RC)"
+  estado "$SITUACAO: nenhuma data mudou"
   exit 0
 fi
 
@@ -97,7 +99,7 @@ for tentativa in 1 2 3; do
   if git -C "$REPO" push -q origin HEAD:main >> "$LOG" 2>&1; then
     rm -f "$BASE/datas-fim.pendente.json"
     log "enviado ao GitHub: commit $(git -C "$REPO" rev-parse --short HEAD)"
-    estado "OK: datas enviadas (codigo $RC)"
+    estado "$SITUACAO: datas enviadas"
     exit 0
   fi
   log "envio ao GitHub recusado (tentativa $tentativa)"
