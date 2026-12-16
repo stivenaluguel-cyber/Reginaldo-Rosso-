@@ -7,11 +7,14 @@ name: Vigia Lances - Descoberta
 # zero conforme o tempo passa. Maximo 40/run, aborta em 429/bloqueio.
 
 on:
-  schedule:
-    # 08h30 BRT = 11h30 UTC
-    - cron: '30 11 * * *'
-    # 14h30 BRT = 17h30 UTC
-    - cron: '30 17 * * *'
+  # Desligado em 16/12/2026: a Caixa bloqueia os servidores do GitHub desde
+  # 28/11. Quem faz este trabalho agora e o robo de lances da VPS
+  # (lances-vps/LEIA-ME.md). Este workflow fica so para rodar a mao.
+  # schedule:
+  #   # 08h30 BRT = 11h30 UTC
+  #   - cron: '30 11 * * *'
+  #   # 14h30 BRT = 17h30 UTC
+  #   - cron: '30 17 * * *'
   workflow_dispatch:
 
 permissions:

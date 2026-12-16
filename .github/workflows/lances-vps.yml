@@ -1,0 +1,50 @@
+name: Lances da VPS (grava data de encerramento)
+
+# O robo de lances da VPS (lances-vps/robo-vps.sh + scraper/lances_vps.py)
+# le no site da Caixa a data de encerramento da Venda Online e envia
+# lances-vps/datas-fim.json. Aqui so gravamos no banco e, se alguma data
+# mudou, mandamos regerar o site. Nada aqui acessa o site da Caixa.
+# Substitui os crons de vigia-lances-descoberta.yml e vigia-lances-reta-final.yml,
+# que a Caixa bloqueia nos servidores do GitHub desde 28/11/2026.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lances-vps/datas-fim.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: lances-vps
+  cancel-in-progress: false
+
+jobs:
+  gravar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Dependencias
+        run: pip install psycopg2-binary==2.9.9 python-dotenv==1.2.2
+
+      - name: Gravar datas no banco
+        id: gravar
+        run: cd scraper && python aplicar_lances_vps.py ../lances-vps/datas-fim.json
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PYTHONUNBUFFERED: "1"
+
+      - name: Publicar site (so se alguma data mudou)
+        if: ${{ steps.gravar.outputs.mudancas == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run gerar-imoveis.yml --repo "${{ github.repository }}" --ref main
