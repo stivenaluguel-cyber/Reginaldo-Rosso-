@@ -798,5 +798,21 @@
   "cidade": "MORRO DA FUMACA",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-16",
+  "uf": "RS",
+  "id": "10171634",
+  "cidade": "MONTENEGRO",
+  "desconto": 71,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-16",
+  "uf": "SC",
+  "id": "10003047",
+  "cidade": "SAO JOAO BATISTA",
+  "desconto": 50,
+  "com_foto": false
  }
 ]
