@@ -11,11 +11,11 @@
    "ativos": 7,
    "total": 7,
    "ids": [
-    "10318264",
     "10318263",
-    "10318267",
-    "10318266",
-    "8444413195083"
+    "8555520105101",
+    "8444413195083",
+    "10318265",
+    "10318266"
    ]
   },
   {
@@ -28,8 +28,8 @@
    "ativos": 2,
    "total": 2,
    "ids": [
-    "1444419994974",
-    "1444421130965"
+    "1444421130965",
+    "1444419994974"
    ]
   },
   {
@@ -81,19 +81,6 @@
    "uf": "RS",
    "municipio": "Alvorada",
    "codigo_ibge": "4300604",
-   "bairro_caixa": "LOT PQ RES SÃO PEDRO",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8444422908704"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Alvorada",
-   "codigo_ibge": "4300604",
    "bairro_caixa": "LOT VILA VASCONCELOS",
    "metodo": "sem_correspondencia",
    "candidatos": null,
@@ -114,19 +101,6 @@
    "total": 1,
    "ids": [
     "1444420393989"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Capão da Canoa",
-   "codigo_ibge": "4304630",
-   "bairro_caixa": "PRAIA CAPAO NOVO",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "1444419175973"
    ]
   },
   {
@@ -231,19 +205,6 @@
    "total": 1,
    "ids": [
     "8444435183584"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Eldorado do Sul",
-   "codigo_ibge": "4306767",
-   "bairro_caixa": "LOT PQ CIDADE VERDE",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8444430185732"
    ]
   },
   {
@@ -511,6 +472,19 @@
   },
   {
    "uf": "RS",
+   "municipio": "Serafina Corrêa",
+   "codigo_ibge": "4320404",
+   "bairro_caixa": "LOT CALGARO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444428509429"
+   ]
+  },
+  {
+   "uf": "RS",
    "municipio": "Tramandaí",
    "codigo_ibge": "4321600",
    "bairro_caixa": "NOVA TRAMANDAI Z N",
@@ -559,32 +533,6 @@
    "total": 1,
    "ids": [
     "1444421847401"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Uruguaiana",
-   "codigo_ibge": "4322400",
-   "bairro_caixa": "LOT GUSTAVO IBARRA",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8444407962558"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Viamão",
-   "codigo_ibge": "4323002",
-   "bairro_caixa": "RINCAO DOS TELLES",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8787711497706"
    ]
   },
   {
@@ -803,6 +751,19 @@
    "uf": "RS",
    "municipio": "Alvorada",
    "codigo_ibge": "4300604",
+   "bairro_caixa": "LOT PQ RES SÃO PEDRO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444422908704"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
    "bairro_caixa": "LOT RES VALE VERDE",
    "metodo": "sem_correspondencia",
    "candidatos": null,
@@ -970,6 +931,19 @@
   },
   {
    "uf": "RS",
+   "municipio": "Capão da Canoa",
+   "codigo_ibge": "4304630",
+   "bairro_caixa": "PRAIA CAPAO NOVO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444419175973"
+   ]
+  },
+  {
+   "uf": "RS",
    "municipio": "Capão do Leão",
    "codigo_ibge": "4304663",
    "bairro_caixa": "Loteamento Zona Sul",
@@ -1083,6 +1057,19 @@
    "total": 1,
    "ids": [
     "1444414440318"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Eldorado do Sul",
+   "codigo_ibge": "4306767",
+   "bairro_caixa": "LOT PQ CIDADE VERDE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444430185732"
    ]
   },
   {
@@ -1583,19 +1570,6 @@
    "uf": "RS",
    "municipio": "Serafina Corrêa",
    "codigo_ibge": "4320404",
-   "bairro_caixa": "LOT CALGARO",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 0,
-   "total": 1,
-   "ids": [
-    "8444428509429"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Serafina Corrêa",
-   "codigo_ibge": "4320404",
    "bairro_caixa": "MONTE GRAPPA",
    "metodo": "sem_correspondencia",
    "candidatos": null,
@@ -1672,6 +1646,19 @@
   },
   {
    "uf": "RS",
+   "municipio": "Uruguaiana",
+   "codigo_ibge": "4322400",
+   "bairro_caixa": "LOT GUSTAVO IBARRA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444407962558"
+   ]
+  },
+  {
+   "uf": "RS",
    "municipio": "Vera Cruz",
    "codigo_ibge": "4322707",
    "bairro_caixa": "BOS DE VILLA THEREZA",
@@ -1707,6 +1694,19 @@
    "total": 1,
    "ids": [
     "8444425900755"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Viamão",
+   "codigo_ibge": "4323002",
+   "bairro_caixa": "RINCAO DOS TELLES",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787711497706"
    ]
   },
   {
