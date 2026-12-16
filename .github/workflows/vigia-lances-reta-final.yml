@@ -19,10 +19,13 @@ name: Vigia Lances - Reta Final
 # vendidos aparecendo como disponiveis).
 
 on:
-  schedule:
-    # 8h-21h BRT = 11h-00h UTC, de 2 em 2 horas
-    - cron: '0 11-23/2 * * *'
-    - cron: '0 0 * * *'
+  # Desligado em 16/12/2026: a Caixa bloqueia os servidores do GitHub desde
+  # 28/11. Quem faz este trabalho agora e o robo de lances da VPS
+  # (lances-vps/LEIA-ME.md). Este workflow fica so para rodar a mao.
+  # schedule:
+  #   # 8h-21h BRT = 11h-00h UTC, de 2 em 2 horas
+  #   - cron: '0 11-23/2 * * *'
+  #   - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
