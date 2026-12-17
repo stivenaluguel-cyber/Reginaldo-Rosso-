@@ -12,10 +12,10 @@
    "total": 7,
    "ids": [
     "10318263",
-    "10318265",
+    "8444413195083",
+    "8555520105101",
     "10318266",
-    "10318264",
-    "8444413195083"
+    "10318264"
    ]
   },
   {
@@ -73,8 +73,8 @@
    "ativos": 1,
    "total": 2,
    "ids": [
-    "8444429469650",
-    "1444418997198"
+    "1444418997198",
+    "8444429469650"
    ]
   },
   {
@@ -461,19 +461,6 @@
    "uf": "RS",
    "municipio": "Serafina Corrêa",
    "codigo_ibge": "4320404",
-   "bairro_caixa": "INDUSTRIAL SALETE",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "10210455"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Serafina Corrêa",
-   "codigo_ibge": "4320404",
    "bairro_caixa": "LOT CALGARO",
    "metodo": "sem_correspondencia",
    "candidatos": null,
@@ -589,19 +576,6 @@
   },
   {
    "uf": "SC",
-   "municipio": "Cunhataí",
-   "codigo_ibge": "4204756",
-   "bairro_caixa": "LOT ERNESTO DIEL",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "1444401657720"
-   ]
-  },
-  {
-   "uf": "SC",
    "municipio": "Herval d'Oeste",
    "codigo_ibge": "4206702",
    "bairro_caixa": "ESTACAO RESERVA",
@@ -628,19 +602,6 @@
   },
   {
    "uf": "SC",
-   "municipio": "Laguna",
-   "codigo_ibge": "4209409",
-   "bairro_caixa": "LOT PRAIA DO SOL",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "1444421168105"
-   ]
-  },
-  {
-   "uf": "SC",
    "municipio": "Morro da Fumaça",
    "codigo_ibge": "4211207",
    "bairro_caixa": "DIST EST DE COCAL",
@@ -663,19 +624,6 @@
    "total": 1,
    "ids": [
     "8444422302520"
-   ]
-  },
-  {
-   "uf": "SC",
-   "municipio": "Quilombo",
-   "codigo_ibge": "4214201",
-   "bairro_caixa": "LOT COLINA DO SOL",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8555516831138"
    ]
   },
   {
@@ -715,8 +663,8 @@
    "ativos": 0,
    "total": 2,
    "ids": [
-    "1043020831993",
-    "8044200428930"
+    "8044200428930",
+    "1043020831993"
    ]
   },
   {
@@ -1570,6 +1518,19 @@
    "uf": "RS",
    "municipio": "Serafina Corrêa",
    "codigo_ibge": "4320404",
+   "bairro_caixa": "INDUSTRIAL SALETE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10210455"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Serafina Corrêa",
+   "codigo_ibge": "4320404",
    "bairro_caixa": "MONTE GRAPPA",
    "metodo": "sem_correspondencia",
    "candidatos": null,
@@ -1792,6 +1753,19 @@
   },
   {
    "uf": "SC",
+   "municipio": "Cunhataí",
+   "codigo_ibge": "4204756",
+   "bairro_caixa": "LOT ERNESTO DIEL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444401657720"
+   ]
+  },
+  {
+   "uf": "SC",
    "municipio": "Guatambú",
    "codigo_ibge": "4206652",
    "bairro_caixa": "B. EXPANSÃO URBANA",
@@ -1834,6 +1808,19 @@
   },
   {
    "uf": "SC",
+   "municipio": "Laguna",
+   "codigo_ibge": "4209409",
+   "bairro_caixa": "LOT PRAIA DO SOL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444421168105"
+   ]
+  },
+  {
+   "uf": "SC",
    "municipio": "Nova Veneza",
    "codigo_ibge": "4211603",
    "bairro_caixa": "LOT TREVIGLIO",
@@ -1856,6 +1843,19 @@
    "total": 1,
    "ids": [
     "8787715865750"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "Quilombo",
+   "codigo_ibge": "4214201",
+   "bairro_caixa": "LOT COLINA DO SOL",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8555516831138"
    ]
   },
   {

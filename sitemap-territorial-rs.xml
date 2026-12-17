@@ -21,8 +21,8 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/arroio-dos-ratos/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/arvorezinha.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/arvorezinha/centro.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bage/getulio-vargas.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bage/industrial-i.html</loc></url>
+ <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bage/sao-jorge.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bage/sao-judas.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bage/tiaraju.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/barao.html</loc></url>
@@ -30,6 +30,7 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bento-goncalves.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bento-goncalves/aparecida.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bento-goncalves/humaita.html</loc></url>
+ <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bento-goncalves/industrial.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bento-goncalves/santa-rita.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bento-goncalves/sao-roque.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/bento-goncalves/universitario.html</loc></url>
@@ -90,7 +91,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/carlos-barbosa/aurora.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/caxias-do-sul/ana-rech.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/caxias-do-sul/bela-vista.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/caxias-do-sul/cidade-nova.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/caxias-do-sul/de-zorzi.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/caxias-do-sul/desvio-rizzo.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/caxias-do-sul/diamantino.html</loc></url>
@@ -126,8 +126,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/cruz-alta/tamoio.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/cruzeiro-do-sul.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/cruzeiro-do-sul/passo-de-estrela.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/dois-irmaos.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/dois-irmaos/travessao.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/eldorado-do-sul.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/eldorado-do-sul/centro-novo.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/encantado.html</loc></url>
@@ -136,11 +134,9 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/entre-rios-do-sul.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/entre-rios-do-sul/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/erechim.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/erechim/novo-atlantico.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/estancia-velha.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/estancia-velha/encosta-do-sol.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/esteio/centro.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/esteio/novo-esteio.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/esteio/olimpica.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/esteio/parque-amador.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/esteio/parque-primavera.html</loc></url>
@@ -162,8 +158,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/general-camara.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gentil.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gentil/centro.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gramado.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gramado/tres-pinheiros.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/barnabe.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/dona-mercedes.html</loc></url>
@@ -178,6 +172,7 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/monte-belo.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/morada-do-vale-i.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/morada-gaucha.html</loc></url>
+ <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/moradas-do-sobrado.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/neopolis.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/nossa-chacara.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/novo-mundo.html</loc></url>
@@ -189,7 +184,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/passo-dos-ferreiros.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/santa-cruz.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/santa-fe.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/sao-judas-tadeu.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/sao-luiz.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/sao-vicente.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/gravatai/sitio-gaucho.html</loc></url>
@@ -217,7 +211,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/ijui/industrial.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/imbe.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/imbe/albatroz.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/imbe/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/itaqui.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/jaguarao.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/julio-de-castilhos.html</loc></url>
@@ -237,7 +230,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/miraguai/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/montenegro/aeroclube.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/montenegro/estacao.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/montenegro/sao-paulo.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/montenegro/senai.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/montenegro/timbauva.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/nonoai.html</loc></url>
@@ -247,19 +239,16 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/alpes-do-vale.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/boa-saude.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/canudos.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/guarani.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/industrial.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/liberdade.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/operario.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/rincao.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/rondonia.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/roselandia.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/santo-afonso.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/sao-jorge.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/novo-hamburgo/vila-rosa.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/osorio.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/osorio/caravagio.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/osorio/laranjeiras.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/osorio/parque-real.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/osorio/serramar.html</loc></url>
@@ -281,7 +270,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/passo-fundo/vera-cruz.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/passo-fundo/vila-cruzeiro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/passo-fundo/vila-luiza.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/passo-fundo/vila-mattos.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/pelotas/areal.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/pelotas/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/pelotas/fragata.html</loc></url>
@@ -372,10 +360,10 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/camobi.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/diacono-joao-luiz-pozzobon.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/dom-antonio-reis.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/itarare.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/jardim-berleze.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/noal.html</loc></url>
+ <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/nossa-senhora-das-dores.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/nossa-senhora-do-rosario.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/patronato.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/santa-maria/pinheiro-machado.html</loc></url>
@@ -399,6 +387,7 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-leopoldo/campestre.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-leopoldo/campina.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-leopoldo/centro.html</loc></url>
+ <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-leopoldo/duque-de-caxias.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-leopoldo/fazenda-sao-borja.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-leopoldo/feitoria.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-leopoldo/rio-dos-sinos.html</loc></url>
@@ -417,7 +406,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-vicente-do-sul.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sao-vicente-do-sul/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sapiranga.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sapiranga/amaral-ribeiro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sapiranga/centenario.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sapiranga/horizonte.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sapiranga/oeste.html</loc></url>
@@ -441,7 +429,6 @@
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/sobradinho/industrial.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/soledade.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/soledade/farroupilha.html</loc></url>
- <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/soledade/missoes.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/tapejara.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/tapejara/centro.html</loc></url>
  <url><loc>https://reginaldorosso.com.br/leilao-caixa/rs/tapera.html</loc></url>
