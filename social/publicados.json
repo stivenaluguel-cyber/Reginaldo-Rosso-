@@ -814,5 +814,21 @@
   "cidade": "SAO JOAO BATISTA",
   "desconto": 50,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-17",
+  "uf": "RS",
+  "id": "10215733",
+  "cidade": "SANTA CRUZ DO SUL",
+  "desconto": 57,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-17",
+  "uf": "SC",
+  "id": "10307857",
+  "cidade": "BOMBINHAS",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
