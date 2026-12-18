@@ -830,5 +830,21 @@
   "cidade": "BOMBINHAS",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-18",
+  "uf": "RS",
+  "id": "10212078",
+  "cidade": "ROLADOR",
+  "desconto": 63,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-18",
+  "uf": "SC",
+  "id": "10309112",
+  "cidade": "HERVAL D'OESTE",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
