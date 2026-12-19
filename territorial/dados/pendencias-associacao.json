@@ -11,10 +11,10 @@
    "ativos": 7,
    "total": 7,
    "ids": [
-    "8444413195083",
     "8555520105101",
-    "10318263",
-    "10318267",
+    "10318265",
+    "10318266",
+    "8444413195083",
     "10318264"
    ]
   },
@@ -42,8 +42,8 @@
    "ativos": 2,
    "total": 2,
    "ids": [
-    "1444422000011",
-    "1444421949727"
+    "1444421949727",
+    "1444422000011"
    ]
   },
   {
@@ -56,8 +56,8 @@
    "ativos": 2,
    "total": 2,
    "ids": [
-    "8787701403318",
-    "8787708639600"
+    "8787708639600",
+    "8787701403318"
    ]
   },
   {
@@ -73,8 +73,21 @@
    "ativos": 1,
    "total": 2,
    "ids": [
-    "1444418997198",
-    "8444429469650"
+    "8444429469650",
+    "1444418997198"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "LOT PQ RES SÃO PEDRO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444422908704"
    ]
   },
   {
@@ -88,6 +101,19 @@
    "total": 1,
    "ids": [
     "8444426847955"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Alvorada",
+   "codigo_ibge": "4300604",
+   "bairro_caixa": "VILA MORUMBY",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444425479502"
    ]
   },
   {
@@ -205,6 +231,19 @@
    "total": 1,
    "ids": [
     "8444435183584"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Eldorado do Sul",
+   "codigo_ibge": "4306767",
+   "bairro_caixa": "LOT PQ CIDADE VERDE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444430185732"
    ]
   },
   {
@@ -446,32 +485,6 @@
   },
   {
    "uf": "RS",
-   "municipio": "Sapiranga",
-   "codigo_ibge": "4319901",
-   "bairro_caixa": "MARIA DE OLIVEIRA",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "1444419777140"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Serafina Corrêa",
-   "codigo_ibge": "4320404",
-   "bairro_caixa": "LOT CALGARO",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8444428509429"
-   ]
-  },
-  {
-   "uf": "RS",
    "municipio": "Tramandaí",
    "codigo_ibge": "4321600",
    "bairro_caixa": "NOVA TRAMANDAI Z N",
@@ -520,6 +533,32 @@
    "total": 1,
    "ids": [
     "1444421847401"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Uruguaiana",
+   "codigo_ibge": "4322400",
+   "bairro_caixa": "LOT GUSTAVO IBARRA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8444407962558"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Viamão",
+   "codigo_ibge": "4323002",
+   "bairro_caixa": "RINCAO DOS TELLES",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 1,
+   "total": 1,
+   "ids": [
+    "8787711497706"
    ]
   },
   {
@@ -627,19 +666,6 @@
    ]
   },
   {
-   "uf": "SC",
-   "municipio": "São José",
-   "codigo_ibge": "4216602",
-   "bairro_caixa": "FORQUILHINHAS LESTE",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8787712889489"
-   ]
-  },
-  {
    "uf": "RS",
    "municipio": "Cachoeirinha",
    "codigo_ibge": "4303103",
@@ -649,8 +675,8 @@
    "ativos": 0,
    "total": 2,
    "ids": [
-    "8787716450724",
-    "8555534094832"
+    "8555534094832",
+    "8787716450724"
    ]
   },
   {
@@ -693,19 +719,6 @@
    "ids": [
     "8787718546028",
     "8787712330392"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Alvorada",
-   "codigo_ibge": "4300604",
-   "bairro_caixa": "LOT PQ RES SÃO PEDRO",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 0,
-   "total": 1,
-   "ids": [
-    "8444422908704"
    ]
   },
   {
@@ -784,19 +797,6 @@
    "total": 1,
    "ids": [
     "8444429802359"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Alvorada",
-   "codigo_ibge": "4300604",
-   "bairro_caixa": "VILA MORUMBY",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 0,
-   "total": 1,
-   "ids": [
-    "8444425479502"
    ]
   },
   {
@@ -1005,19 +1005,6 @@
    "total": 1,
    "ids": [
     "1444414440318"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Eldorado do Sul",
-   "codigo_ibge": "4306767",
-   "bairro_caixa": "LOT PQ CIDADE VERDE",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 0,
-   "total": 1,
-   "ids": [
-    "8444430185732"
    ]
   },
   {
@@ -1479,6 +1466,19 @@
    "uf": "RS",
    "municipio": "Sapiranga",
    "codigo_ibge": "4319901",
+   "bairro_caixa": "MARIA DE OLIVEIRA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444419777140"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Sapiranga",
+   "codigo_ibge": "4319901",
    "bairro_caixa": "ST 10 PLANO DIRETOR",
    "metodo": "sem_correspondencia",
    "candidatos": null,
@@ -1525,6 +1525,19 @@
    "total": 1,
    "ids": [
     "10210455"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Serafina Corrêa",
+   "codigo_ibge": "4320404",
+   "bairro_caixa": "LOT CALGARO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444428509429"
    ]
   },
   {
@@ -1607,19 +1620,6 @@
   },
   {
    "uf": "RS",
-   "municipio": "Uruguaiana",
-   "codigo_ibge": "4322400",
-   "bairro_caixa": "LOT GUSTAVO IBARRA",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 0,
-   "total": 1,
-   "ids": [
-    "8444407962558"
-   ]
-  },
-  {
-   "uf": "RS",
    "municipio": "Vera Cruz",
    "codigo_ibge": "4322707",
    "bairro_caixa": "BOS DE VILLA THEREZA",
@@ -1655,19 +1655,6 @@
    "total": 1,
    "ids": [
     "8444425900755"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Viamão",
-   "codigo_ibge": "4323002",
-   "bairro_caixa": "RINCAO DOS TELLES",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 0,
-   "total": 1,
-   "ids": [
-    "8787711497706"
    ]
   },
   {
@@ -1869,6 +1856,19 @@
    "total": 1,
    "ids": [
     "1444422580328"
+   ]
+  },
+  {
+   "uf": "SC",
+   "municipio": "São José",
+   "codigo_ibge": "4216602",
+   "bairro_caixa": "FORQUILHINHAS LESTE",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8787712889489"
    ]
   },
   {
