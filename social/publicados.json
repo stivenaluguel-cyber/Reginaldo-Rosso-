@@ -846,5 +846,13 @@
   "cidade": "HERVAL D'OESTE",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-19",
+  "uf": "RS",
+  "id": "10174034",
+  "cidade": "ESTRELA",
+  "desconto": 71,
+  "com_foto": false
  }
 ]
