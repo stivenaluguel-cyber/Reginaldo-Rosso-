@@ -854,5 +854,21 @@
   "cidade": "ESTRELA",
   "desconto": 71,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-20",
+  "uf": "RS",
+  "id": "10258767",
+  "cidade": "SAO LOURENCO DO SUL",
+  "desconto": 39,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-20",
+  "uf": "SC",
+  "id": "1444412774456",
+  "cidade": "CRICIUMA",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
