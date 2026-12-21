@@ -870,5 +870,21 @@
   "cidade": "CRICIUMA",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-21",
+  "uf": "RS",
+  "id": "1555534792493",
+  "cidade": "PELOTAS",
+  "desconto": 58,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-21",
+  "uf": "SC",
+  "id": "1444419619510",
+  "cidade": "MAFRA",
+  "desconto": 63,
+  "com_foto": false
  }
 ]
