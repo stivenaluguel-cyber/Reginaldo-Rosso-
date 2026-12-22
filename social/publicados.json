@@ -886,5 +886,21 @@
   "cidade": "MAFRA",
   "desconto": 63,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-22",
+  "uf": "RS",
+  "id": "8444413187110",
+  "cidade": "PORTO ALEGRE",
+  "desconto": 61,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-22",
+  "uf": "SC",
+  "id": "1444423293489",
+  "cidade": "ARARANGUA",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
