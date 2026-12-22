@@ -285,8 +285,8 @@
    "url": "/leilao-caixa/rs/bento-goncalves/industrial.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
-   "indexavel": true,
+   "estado": "C",
+   "indexavel": false,
    "hub": false
   },
   {
@@ -477,7 +477,7 @@
    "url": "/leilao-caixa/rs/cachoeirinha/parque-marechal-rondon.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
+   "estado": "B",
    "indexavel": true,
    "hub": false
   },
@@ -933,7 +933,7 @@
    "url": "/leilao-caixa/rs/caxias-do-sul/nossa-senhora-do-rosario.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
+   "estado": "B",
    "indexavel": true,
    "hub": false
   },
@@ -1653,8 +1653,8 @@
    "url": "/leilao-caixa/rs/gravatai/moradas-do-sobrado.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
-   "indexavel": true,
+   "estado": "C",
+   "indexavel": false,
    "hub": false
   },
   {
@@ -3517,8 +3517,8 @@
    "url": "/leilao-caixa/rs/santa-maria/nossa-senhora-das-dores.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
-   "indexavel": true,
+   "estado": "C",
+   "indexavel": false,
    "hub": false
   },
   {
