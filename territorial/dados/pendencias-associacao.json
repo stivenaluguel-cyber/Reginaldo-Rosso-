@@ -12,24 +12,10 @@
    "total": 7,
    "ids": [
     "8444413195083",
-    "10318265",
+    "10318267",
     "8555520105101",
     "10318264",
-    "10318263"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Eldorado do Sul",
-   "codigo_ibge": "4306767",
-   "bairro_caixa": "LOT RURAL ELDORADO",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 2,
-   "total": 2,
-   "ids": [
-    "1444419994974",
-    "1444421130965"
+    "10318266"
    ]
   },
   {
@@ -73,8 +59,8 @@
    "ativos": 1,
    "total": 2,
    "ids": [
-    "8444429469650",
-    "1444418997198"
+    "1444418997198",
+    "8444429469650"
    ]
   },
   {
@@ -248,19 +234,6 @@
   },
   {
    "uf": "RS",
-   "municipio": "General Câmara",
-   "codigo_ibge": "4308805",
-   "bairro_caixa": "SUBURBIOS",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "10286293"
-   ]
-  },
-  {
-   "uf": "RS",
    "municipio": "Gravataí",
    "codigo_ibge": "4309209",
    "bairro_caixa": "BOM SUCESSO",
@@ -329,19 +302,6 @@
   },
   {
    "uf": "RS",
-   "municipio": "Jaguarão",
-   "codigo_ibge": "4311007",
-   "bairro_caixa": "BAIRRO LUCAS",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8444418151378"
-   ]
-  },
-  {
-   "uf": "RS",
    "municipio": "Marau",
    "codigo_ibge": "4311809",
    "bairro_caixa": "LOTEAMENTO BUSNELLO",
@@ -351,19 +311,6 @@
    "total": 1,
    "ids": [
     "8787718619670"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Nonoai",
-   "codigo_ibge": "4312708",
-   "bairro_caixa": "LOTEAMENTO ANILOC",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "10187974"
    ]
   },
   {
@@ -394,32 +341,6 @@
   },
   {
    "uf": "RS",
-   "municipio": "Passo Fundo",
-   "codigo_ibge": "4314100",
-   "bairro_caixa": "Jaboticabal",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "1444420992696"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "Pelotas",
-   "codigo_ibge": "4314407",
-   "bairro_caixa": "JARDIM EUROPA",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8444424471362"
-   ]
-  },
-  {
-   "uf": "RS",
    "municipio": "Pelotas",
    "codigo_ibge": "4314407",
    "bairro_caixa": "TRES VENDA",
@@ -446,19 +367,6 @@
   },
   {
    "uf": "RS",
-   "municipio": "Sananduva",
-   "codigo_ibge": "4316600",
-   "bairro_caixa": "COHASA",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "1444405970083"
-   ]
-  },
-  {
-   "uf": "RS",
    "municipio": "São Borja",
    "codigo_ibge": "4318002",
    "bairro_caixa": "PASSO DE SAO BORJA",
@@ -468,19 +376,6 @@
    "total": 1,
    "ids": [
     "1444414442116"
-   ]
-  },
-  {
-   "uf": "RS",
-   "municipio": "São Luiz Gonzaga",
-   "codigo_ibge": "4318903",
-   "bairro_caixa": "BAIRRO PAZ",
-   "metodo": "sem_correspondencia",
-   "candidatos": null,
-   "ativos": 1,
-   "total": 1,
-   "ids": [
-    "8444411709748"
    ]
   },
   {
@@ -691,6 +586,20 @@
    "ids": [
     "8044200428930",
     "1043020831993"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Eldorado do Sul",
+   "codigo_ibge": "4306767",
+   "bairro_caixa": "LOT RURAL ELDORADO",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 2,
+   "ids": [
+    "1444421130965",
+    "1444419994974"
    ]
   },
   {
@@ -1048,6 +957,19 @@
   },
   {
    "uf": "RS",
+   "municipio": "General Câmara",
+   "codigo_ibge": "4308805",
+   "bairro_caixa": "SUBURBIOS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10286293"
+   ]
+  },
+  {
+   "uf": "RS",
    "municipio": "Guaíba",
    "codigo_ibge": "4309308",
    "bairro_caixa": "ZONA URBANA",
@@ -1113,6 +1035,19 @@
   },
   {
    "uf": "RS",
+   "municipio": "Jaguarão",
+   "codigo_ibge": "4311007",
+   "bairro_caixa": "BAIRRO LUCAS",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444418151378"
+   ]
+  },
+  {
+   "uf": "RS",
    "municipio": "Marau",
    "codigo_ibge": "4311809",
    "bairro_caixa": "BAIRRO SANTA HELENA",
@@ -1135,6 +1070,19 @@
    "total": 1,
    "ids": [
     "8444408755718"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Nonoai",
+   "codigo_ibge": "4312708",
+   "bairro_caixa": "LOTEAMENTO ANILOC",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "10187974"
    ]
   },
   {
@@ -1258,6 +1206,19 @@
    "uf": "RS",
    "municipio": "Passo Fundo",
    "codigo_ibge": "4314100",
+   "bairro_caixa": "Jaboticabal",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444420992696"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Passo Fundo",
+   "codigo_ibge": "4314100",
    "bairro_caixa": "VILA DONARIA",
    "metodo": "sem_correspondencia",
    "candidatos": null,
@@ -1265,6 +1226,19 @@
    "total": 1,
    "ids": [
     "8787710723567"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "Pelotas",
+   "codigo_ibge": "4314407",
+   "bairro_caixa": "JARDIM EUROPA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444424471362"
    ]
   },
   {
@@ -1373,6 +1347,19 @@
   },
   {
    "uf": "RS",
+   "municipio": "Sananduva",
+   "codigo_ibge": "4316600",
+   "bairro_caixa": "COHASA",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "1444405970083"
+   ]
+  },
+  {
+   "uf": "RS",
    "municipio": "Sant'Ana do Livramento",
    "codigo_ibge": "4317103",
    "bairro_caixa": "JARDIM RESIDENCIAL",
@@ -1408,6 +1395,19 @@
    "total": 1,
    "ids": [
     "8444433448459"
+   ]
+  },
+  {
+   "uf": "RS",
+   "municipio": "São Luiz Gonzaga",
+   "codigo_ibge": "4318903",
+   "bairro_caixa": "BAIRRO PAZ",
+   "metodo": "sem_correspondencia",
+   "candidatos": null,
+   "ativos": 0,
+   "total": 1,
+   "ids": [
+    "8444411709748"
    ]
   },
   {

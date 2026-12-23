@@ -44,14 +44,14 @@
    "municipios_com_bairros_oficiais": 163,
    "municipios_so_com_bairros_nao_oficiais": 334,
    "municipios_sem_bairros": 0,
-   "municipios_A": 110,
-   "municipios_B": 3,
-   "municipios_C": 384,
-   "municipios_com_pagina": 113,
-   "localidades_A": 363,
-   "localidades_B": 16,
+   "municipios_A": 92,
+   "municipios_B": 7,
+   "municipios_C": 398,
+   "municipios_com_pagina": 99,
+   "localidades_A": 319,
+   "localidades_B": 22,
    "localidades_com_imovel_associado": 598,
-   "imoveis_ativos": 1227
+   "imoveis_ativos": 1112
   },
   "SC": {
    "municipios_na_base": 295,
@@ -72,26 +72,26 @@
    "municipios_com_bairros_oficiais": 131,
    "municipios_so_com_bairros_nao_oficiais": 164,
    "municipios_sem_bairros": 0,
-   "municipios_A": 56,
-   "municipios_B": 2,
-   "municipios_C": 237,
-   "municipios_com_pagina": 58,
-   "localidades_A": 119,
+   "municipios_A": 50,
+   "municipios_B": 4,
+   "municipios_C": 241,
+   "municipios_com_pagina": 54,
+   "localidades_A": 109,
    "localidades_B": 12,
    "localidades_com_imovel_associado": 272,
-   "imoveis_ativos": 162
+   "imoveis_ativos": 151
   }
  },
  "associacao": {
-  "imoveis_lidos": 3181,
-  "imoveis_ativos": 1389,
-  "ativos_com_municipio": 1389,
-  "ativos_com_localidade": 1330,
+  "imoveis_lidos": 3182,
+  "imoveis_ativos": 1263,
+  "ativos_com_municipio": 1263,
+  "ativos_com_localidade": 1213,
   "pct_ativos_com_municipio": 100,
-  "pct_ativos_com_localidade": 95.8,
+  "pct_ativos_com_localidade": 96,
   "metodos": {
    "ambiguo_exata": 5,
-   "exata": 2979,
+   "exata": 2980,
    "expandida": 3,
    "nucleo": 2,
    "parenteses_exata": 12,
@@ -107,7 +107,7 @@
   "municipio_hub": 26,
   "municipio_novas": 166,
   "localidade": 615,
-  "indexaveis": 683,
-  "noindex_mantidas": 126
+  "indexaveis": 617,
+  "noindex_mantidas": 192
  }
 }
