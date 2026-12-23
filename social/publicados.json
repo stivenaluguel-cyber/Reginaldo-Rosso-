@@ -902,5 +902,21 @@
   "cidade": "ARARANGUA",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-23",
+  "uf": "RS",
+  "id": "10142695",
+  "cidade": "PASSO FUNDO",
+  "desconto": 47,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-23",
+  "uf": "SC",
+  "id": "8444439020566",
+  "cidade": "GUARAMIRIM",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
