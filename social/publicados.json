@@ -918,5 +918,21 @@
   "cidade": "GUARAMIRIM",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-24",
+  "uf": "RS",
+  "id": "8787711044213",
+  "cidade": "NOVO HAMBURGO",
+  "desconto": 46,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-24",
+  "uf": "SC",
+  "id": "1444419342136",
+  "cidade": "BALNEARIO CAMBORIU",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
