@@ -934,5 +934,21 @@
   "cidade": "BALNEARIO CAMBORIU",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-25",
+  "uf": "RS",
+  "id": "10279394",
+  "cidade": "CACHOEIRA DO SUL",
+  "desconto": 39,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-25",
+  "uf": "SC",
+  "id": "8444415383685",
+  "cidade": "BLUMENAU",
+  "desconto": 37,
+  "com_foto": false
  }
 ]
