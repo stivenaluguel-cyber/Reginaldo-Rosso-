@@ -1717,8 +1717,8 @@
    "url": "/leilao-caixa/rs/gravatai/parque-italia.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
-   "indexavel": true,
+   "estado": "C",
+   "indexavel": false,
    "hub": false
   },
   {
@@ -2765,8 +2765,8 @@
    "url": "/leilao-caixa/rs/porto-alegre/belem-velho.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
-   "indexavel": true,
+   "estado": "C",
+   "indexavel": false,
    "hub": false
   },
   {
