@@ -950,5 +950,13 @@
   "cidade": "BLUMENAU",
   "desconto": 37,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-26",
+  "uf": "RS",
+  "id": "8444429650656",
+  "cidade": "ALVORADA",
+  "desconto": 43,
+  "com_foto": false
  }
 ]
