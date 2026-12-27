@@ -958,5 +958,21 @@
   "cidade": "ALVORADA",
   "desconto": 43,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-27",
+  "uf": "RS",
+  "id": "10284144",
+  "cidade": "TRAMANDAI",
+  "desconto": 36,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-27",
+  "uf": "SC",
+  "id": "8555530894176",
+  "cidade": "ITAJAI",
+  "desconto": 39,
+  "com_foto": false
  }
 ]
