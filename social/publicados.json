@@ -974,5 +974,21 @@
   "cidade": "ITAJAI",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-28",
+  "uf": "RS",
+  "id": "1159500002063",
+  "cidade": "XANGRI-LA",
+  "desconto": 36,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-28",
+  "uf": "SC",
+  "id": "8444413692109",
+  "cidade": "BRUSQUE",
+  "desconto": 39,
+  "com_foto": false
  }
 ]
