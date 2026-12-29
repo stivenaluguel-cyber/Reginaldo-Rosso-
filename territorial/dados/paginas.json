@@ -162,6 +162,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/arroio-do-meio/sao-caetano.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/arroio-dos-ratos.html",
    "tipo": "municipio",
    "uf": "RS",
@@ -191,6 +199,14 @@
    "uf": "RS",
    "estado": "C",
    "indexavel": false,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/aurea.html",
+   "tipo": "municipio",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -291,6 +307,14 @@
   },
   {
    "url": "/leilao-caixa/rs/bento-goncalves/santa-rita.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/bento-goncalves/sao-francisco.html",
    "tipo": "localidade",
    "uf": "RS",
    "estado": "A",
@@ -478,6 +502,14 @@
    "tipo": "localidade",
    "uf": "RS",
    "estado": "B",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/cachoeirinha/vila-eunice-nova.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
    "indexavel": true,
    "hub": false
   },
@@ -1146,6 +1178,22 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/cotipora.html",
+   "tipo": "municipio",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/cotipora/centro.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/cruz-alta.html",
    "tipo": "municipio",
    "uf": "RS",
@@ -1218,6 +1266,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/eldorado-do-sul/medianeira.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/encantado.html",
    "tipo": "municipio",
    "uf": "RS",
@@ -1279,6 +1335,22 @@
    "uf": "RS",
    "estado": "C",
    "indexavel": false,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/espumoso.html",
+   "tipo": "municipio",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/espumoso/maravalha.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -1474,6 +1546,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/garibaldi/bela-vista.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/garibaldi/chacaras.html",
    "tipo": "localidade",
    "uf": "RS",
@@ -1653,8 +1733,8 @@
    "url": "/leilao-caixa/rs/gravatai/moradas-do-sobrado.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -2050,8 +2130,32 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/imbe/santa-teresinha.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/itaqui.html",
    "tipo": "municipio",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/jacutinga.html",
+   "tipo": "municipio",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/jacutinga/centro.html",
+   "tipo": "localidade",
    "uf": "RS",
    "estado": "A",
    "indexavel": true,
@@ -2061,8 +2165,16 @@
    "url": "/leilao-caixa/rs/jaguarao.html",
    "tipo": "municipio",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/jaguarao/centro.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -2107,6 +2219,14 @@
   },
   {
    "url": "/leilao-caixa/rs/lajeado/conventos.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/lajeado/olarias.html",
    "tipo": "localidade",
    "uf": "RS",
    "estado": "A",
@@ -3146,6 +3266,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/porto-alegre/tristeza.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/porto-alegre/vila-ipiranga.html",
    "tipo": "localidade",
    "uf": "RS",
@@ -3474,6 +3602,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/santa-maria/cerrito.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/santa-maria/diacono-joao-luiz-pozzobon.html",
    "tipo": "localidade",
    "uf": "RS",
@@ -3517,8 +3653,8 @@
    "url": "/leilao-caixa/rs/santa-maria/nossa-senhora-das-dores.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -3810,6 +3946,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/sao-leopoldo/sao-joao-batista.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/sao-leopoldo/sao-miguel.html",
    "tipo": "localidade",
    "uf": "RS",
@@ -3859,6 +4003,14 @@
   },
   {
    "url": "/leilao-caixa/rs/sao-marcos/michelon.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/sao-marcos/santo-antonio.html",
    "tipo": "localidade",
    "uf": "RS",
    "estado": "A",
@@ -4170,6 +4322,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/taquara/km-4.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/taquara/mundo-novo.html",
    "tipo": "localidade",
    "uf": "RS",
@@ -4179,6 +4339,22 @@
   },
   {
    "url": "/leilao-caixa/rs/taquara/petropolis.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/taquari.html",
+   "tipo": "municipio",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/taquari/coqueiros.html",
    "tipo": "localidade",
    "uf": "RS",
    "estado": "A",
@@ -4343,6 +4519,14 @@
    "uf": "RS",
    "estado": "C",
    "indexavel": false,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/uruguaiana/bela-vista.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -4522,6 +4706,14 @@
    "hub": false
   },
   {
+   "url": "/leilao-caixa/rs/viamao/centro.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
    "url": "/leilao-caixa/rs/viamao/elsa.html",
    "tipo": "localidade",
    "uf": "RS",
@@ -4531,6 +4723,14 @@
   },
   {
    "url": "/leilao-caixa/rs/viamao/fiuza.html",
+   "tipo": "localidade",
+   "uf": "RS",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/rs/viamao/krahe.html",
    "tipo": "localidade",
    "uf": "RS",
    "estado": "A",
@@ -4661,12 +4861,20 @@
    "url": "/leilao-caixa/sc/ararangua/jardim-das-avenidas.html",
    "tipo": "localidade",
    "uf": "SC",
+   "estado": "C",
+   "indexavel": false,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/sc/ararangua/mato-alto.html",
+   "tipo": "localidade",
+   "uf": "SC",
    "estado": "A",
    "indexavel": true,
    "hub": false
   },
   {
-   "url": "/leilao-caixa/sc/ararangua/mato-alto.html",
+   "url": "/leilao-caixa/sc/ararangua/policia-rodoviaria.html",
    "tipo": "localidade",
    "uf": "SC",
    "estado": "A",
@@ -4987,6 +5195,14 @@
   },
   {
    "url": "/leilao-caixa/sc/brusque/rio-branco.html",
+   "tipo": "localidade",
+   "uf": "SC",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/sc/brusque/souza-cruz.html",
    "tipo": "localidade",
    "uf": "SC",
    "estado": "A",
@@ -5349,8 +5565,8 @@
    "url": "/leilao-caixa/sc/florianopolis/centro.html",
    "tipo": "localidade",
    "uf": "SC",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -5707,6 +5923,14 @@
   },
   {
    "url": "/leilao-caixa/sc/joinville/floresta.html",
+   "tipo": "localidade",
+   "uf": "SC",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/sc/joinville/guanabara.html",
    "tipo": "localidade",
    "uf": "SC",
    "estado": "A",
@@ -6251,6 +6475,22 @@
   },
   {
    "url": "/leilao-caixa/sc/sao-jose/fazenda-santo-antonio.html",
+   "tipo": "localidade",
+   "uf": "SC",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/sc/sao-jose/forquilhas-leste.html",
+   "tipo": "localidade",
+   "uf": "SC",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/sc/sao-jose/ipiranga.html",
    "tipo": "localidade",
    "uf": "SC",
    "estado": "A",
