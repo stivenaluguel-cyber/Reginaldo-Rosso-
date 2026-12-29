@@ -990,5 +990,21 @@
   "cidade": "BRUSQUE",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-29",
+  "uf": "RS",
+  "id": "8444406146323",
+  "cidade": "CACHOEIRINHA",
+  "desconto": 36,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-29",
+  "uf": "SC",
+  "id": "10307864",
+  "cidade": "BALNEARIO ARROIO DO SILVA",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
