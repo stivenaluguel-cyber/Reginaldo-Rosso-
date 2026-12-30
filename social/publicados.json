@@ -1006,5 +1006,21 @@
   "cidade": "BALNEARIO ARROIO DO SILVA",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-30",
+  "uf": "RS",
+  "id": "1444401947850",
+  "cidade": "CRUZ ALTA",
+  "desconto": 36,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-30",
+  "uf": "SC",
+  "id": "1555527978129",
+  "cidade": "BIGUACU",
+  "desconto": 36,
+  "com_foto": false
  }
 ]
