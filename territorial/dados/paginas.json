@@ -2349,8 +2349,8 @@
    "url": "/leilao-caixa/rs/montenegro/sao-paulo.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -2733,8 +2733,8 @@
    "url": "/leilao-caixa/rs/passo-fundo/valinhos.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -3405,16 +3405,16 @@
    "url": "/leilao-caixa/rs/rolador.html",
    "tipo": "municipio",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
    "url": "/leilao-caixa/rs/rolador/centro.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -3453,16 +3453,16 @@
    "url": "/leilao-caixa/rs/salvador-do-sul.html",
    "tipo": "municipio",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
    "url": "/leilao-caixa/rs/salvador-do-sul/bela-vista.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
@@ -3893,7 +3893,7 @@
    "url": "/leilao-caixa/rs/sao-leopoldo/centro.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
+   "estado": "B",
    "indexavel": true,
    "hub": false
   },
@@ -6693,7 +6693,7 @@
    "url": "/leilao-caixa/sc/xanxere.html",
    "tipo": "municipio",
    "uf": "SC",
-   "estado": "B",
+   "estado": "A",
    "indexavel": true,
    "hub": false
   },
@@ -6709,8 +6709,8 @@
    "url": "/leilao-caixa/sc/xanxere/loteamento-bem-morar-ii.html",
    "tipo": "localidade",
    "uf": "SC",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   }
  ]
