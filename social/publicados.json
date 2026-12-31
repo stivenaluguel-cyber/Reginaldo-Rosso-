@@ -1022,5 +1022,21 @@
   "cidade": "BIGUACU",
   "desconto": 36,
   "com_foto": false
+ },
+ {
+  "data": "2026-12-31",
+  "uf": "RS",
+  "id": "1444419064225",
+  "cidade": "BENTO GONCALVES",
+  "desconto": 36,
+  "com_foto": false
+ },
+ {
+  "data": "2026-12-31",
+  "uf": "SC",
+  "id": "8444428155864",
+  "cidade": "SAO JOAO BATISTA",
+  "desconto": 39,
+  "com_foto": false
  }
 ]
