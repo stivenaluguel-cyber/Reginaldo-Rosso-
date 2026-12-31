@@ -1797,8 +1797,8 @@
    "url": "/leilao-caixa/rs/gravatai/parque-italia.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "C",
-   "indexavel": false,
+   "estado": "A",
+   "indexavel": true,
    "hub": false
   },
   {
