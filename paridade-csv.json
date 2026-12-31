@@ -1,14 +1,14 @@
 {
   "RS": {
-    "atualizado": "2026-12-30T12:10:29.990088+00:00",
-    "total_csv": 1200,
+    "atualizado": "2026-12-31T12:10:33.478953+00:00",
+    "total_csv": 1198,
     "total_banco_disponivel": 2260,
     "faltando_count": 0,
     "faltando_ids": [],
-    "sobrando_count": 1060
+    "sobrando_count": 1062
   },
   "SC": {
-    "atualizado": "2026-12-30T12:10:31.370948+00:00",
+    "atualizado": "2026-12-31T12:10:34.528409+00:00",
     "total_csv": 162,
     "total_banco_disponivel": 392,
     "faltando_count": 0,
