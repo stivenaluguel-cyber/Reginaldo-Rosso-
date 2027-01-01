@@ -1,18 +1,18 @@
 {
   "RS": {
-    "atualizado": "2026-12-31T12:10:33.478953+00:00",
-    "total_csv": 1198,
+    "atualizado": "2027-01-01T12:10:33.725987+00:00",
+    "total_csv": 1200,
     "total_banco_disponivel": 2260,
     "faltando_count": 0,
     "faltando_ids": [],
-    "sobrando_count": 1062
+    "sobrando_count": 1060
   },
   "SC": {
-    "atualizado": "2026-12-31T12:10:34.528409+00:00",
-    "total_csv": 162,
+    "atualizado": "2027-01-01T12:10:35.306220+00:00",
+    "total_csv": 163,
     "total_banco_disponivel": 392,
     "faltando_count": 0,
     "faltando_ids": [],
-    "sobrando_count": 230
+    "sobrando_count": 229
   }
 }
