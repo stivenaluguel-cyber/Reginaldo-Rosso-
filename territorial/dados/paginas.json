@@ -3605,8 +3605,8 @@
    "url": "/leilao-caixa/rs/santa-maria/cerrito.html",
    "tipo": "localidade",
    "uf": "RS",
-   "estado": "A",
-   "indexavel": true,
+   "estado": "C",
+   "indexavel": false,
    "hub": false
   },
   {
@@ -6323,6 +6323,14 @@
   },
   {
    "url": "/leilao-caixa/sc/presidente-getulio/centro.html",
+   "tipo": "localidade",
+   "uf": "SC",
+   "estado": "A",
+   "indexavel": true,
+   "hub": false
+  },
+  {
+   "url": "/leilao-caixa/sc/presidente-getulio/mirador.html",
    "tipo": "localidade",
    "uf": "SC",
    "estado": "A",
