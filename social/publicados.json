@@ -1038,5 +1038,21 @@
   "cidade": "SAO JOAO BATISTA",
   "desconto": 39,
   "com_foto": false
+ },
+ {
+  "data": "2027-01-01",
+  "uf": "RS",
+  "id": "10210455",
+  "cidade": "SERAFINA CORREA",
+  "desconto": 70,
+  "com_foto": false
+ },
+ {
+  "data": "2027-01-01",
+  "uf": "SC",
+  "id": "10208585",
+  "cidade": "PRESIDENTE GETULIO",
+  "desconto": 38,
+  "com_foto": false
  }
 ]
