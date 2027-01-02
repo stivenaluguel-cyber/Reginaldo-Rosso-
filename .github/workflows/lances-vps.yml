@@ -3,7 +3,9 @@ name: Lances da VPS (grava data de encerramento)
 # O robo de lances da VPS (lances-vps/robo-vps.sh + scraper/lances_vps.py)
 # le no site da Caixa a data de encerramento da Venda Online e envia
 # lances-vps/datas-fim.json. Aqui so gravamos no banco e, se alguma data
-# mudou, mandamos regerar o site. Nada aqui acessa o site da Caixa.
+# mudou, mandamos regerar o site. As datas dos leiloes SFI (campo "pracas")
+# nao vao para o banco: o gerar-imoveis.js le direto do arquivo.
+# Nada aqui acessa o site da Caixa.
 # Substitui os crons de vigia-lances-descoberta.yml e vigia-lances-reta-final.yml,
 # que a Caixa bloqueia nos servidores do GitHub desde 28/11/2026.
 
@@ -28,6 +30,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # o commit anterior serve para saber se as pracas mudaram
 
       - uses: actions/setup-python@v5
         with:
@@ -43,8 +47,16 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           PYTHONUNBUFFERED: "1"
 
+      - name: Ver se mudou data de leilao
+        id: leiloes
+        run: |
+          ARQ=lances-vps/datas-fim.json
+          ANTES=$(git show "HEAD^:$ARQ" 2>/dev/null | jq -cS '.pracas // {}' || echo '{}')
+          DEPOIS=$(jq -cS '.pracas // {}' "$ARQ")
+          if [ "$ANTES" = "$DEPOIS" ]; then echo "mudancas=false" >> "$GITHUB_OUTPUT"; else echo "mudancas=true" >> "$GITHUB_OUTPUT"; fi
+
       - name: Publicar site (so se alguma data mudou)
-        if: ${{ steps.gravar.outputs.mudancas == 'true' }}
+        if: ${{ steps.gravar.outputs.mudancas == 'true' || steps.leiloes.outputs.mudancas == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run gerar-imoveis.yml --repo "${{ github.repository }}" --ref main

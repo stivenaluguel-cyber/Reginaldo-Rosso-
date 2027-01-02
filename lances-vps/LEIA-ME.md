@@ -1,6 +1,6 @@
 # Robô de lances da VPS
 
-Acompanha a **data de encerramento** dos imóveis de **Venda Online** da Caixa (RS e SC) e manda essa data para o site.
+Acompanha a **data de encerramento** dos imóveis de **Venda Online** da Caixa (RS e SC) e as **datas do 1º e do 2º leilão** dos imóveis de **Leilão SFI**, e manda essas datas para o site.
 
 ## Por que na VPS
 
@@ -18,9 +18,10 @@ Da VPS, o mesmo pedido identificado recebe a página normal. A data de encerrame
 ## Como funciona
 
 1. **Descoberta (1 vez por dia, 10h20).** Lê a lista RS/SC que o robô da lista baixou (`~/lista-caixa/baixadas`). Abre a página de cada imóvel de Venda Online que ainda não tem data futura conhecida. A Caixa só mostra a data nas ~48 horas finais, então uma volta por dia pega todos com folga.
+   Na mesma volta, lê a ficha dos leilões SFI que estão em `leiloes-sem-data.json` (lista escrita pelo gerador do site). Venda Online e leilões dividem o limite de 250 páginas por dia: fila maior que isso continua no dia seguinte. Ficha que veio sem data só é reaberta depois de 7 dias.
 2. **Reta final (de 2 em 2 horas, 8h50 às 20h50).** Abre de novo só quem encerra nas próximas 4 horas, para pegar prorrogação.
 3. Se alguma data mudou, a VPS envia `lances-vps/datas-fim.json` ao GitHub.
-4. O workflow `lances-vps.yml` grava as datas no banco (só `data_fim` de imóveis de Venda Online que já existem) e, se mudou algo, manda regerar o site.
+4. O workflow `lances-vps.yml` grava as datas no banco (só `data_fim` de imóveis de Venda Online que já existem) e, se mudou algo, manda regerar o site. As datas dos leilões não vão para o banco: o `gerar-imoveis.js` lê direto do arquivo.
 
 ## Arquivos
 
@@ -28,7 +29,8 @@ Da VPS, o mesmo pedido identificado recebe a página normal. A data de encerrame
 |---|---|
 | `scraper/lances_vps.py` | Robô em Python, só biblioteca padrão (a VPS não precisa de pip) |
 | `lances-vps/robo-vps.sh` | Roda o robô na VPS e envia o arquivo ao GitHub |
-| `lances-vps/datas-fim.json` | Datas lidas, criado pelo robô |
+| `lances-vps/datas-fim.json` | Datas lidas, criado pelo robô (`datas_fim`: Venda Online; `pracas`: leilões) |
+| `lances-vps/leiloes-sem-data.json` | Leilões sem data futura, criado pelo `gerar-imoveis.js` |
 | `scraper/aplicar_lances_vps.py` | Grava as datas no banco (roda no GitHub) |
 | `.github/workflows/lances-vps.yml` | Workflow que chama o script acima |
 

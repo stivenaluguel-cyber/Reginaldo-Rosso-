@@ -1,6 +1,6 @@
 """Robo de lances da VPS (scraper/lances_vps.py): sem rede, sem banco."""
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -17,6 +17,9 @@ function carregaContador(){
 		},
 </script>"""
 PAGINA_SEM_DATA = PAGINA_COM_DATA.replace("17/12/2026 18:00:00", "")
+# main() usa o relogio de verdade: data fixa vence e o teste quebra sozinho.
+DAQUI_A_2_DIAS = (datetime.now(lv.TZ_BRT) + timedelta(days=2)).strftime("%d/%m/%Y")
+PAGINA_DATA_FUTURA = PAGINA_COM_DATA.replace("17/12/2026", DAQUI_A_2_DIAS)
 PAGINA_VAZIA = "<html><title>Caixa - Imoveis a venda</title><body></body></html>"
 PAGINA_CAPTCHA = "<html><title>Radware Bot Manager Captcha</title><div data-sitekey='x'></div></html>"
 
@@ -171,26 +174,26 @@ class TestMain:
 
         def buscar(numero, timeout=30):
             pedidos.append(numero)
-            return (200, "text/html", PAGINA_COM_DATA if numero == "10214912" else PAGINA_SEM_DATA)
+            return (200, "text/html", PAGINA_DATA_FUTURA if numero == "10214912" else PAGINA_SEM_DATA)
 
         monkeypatch.setattr(lv, "buscar_pagina", buscar)
         monkeypatch.setattr(lv.time, "sleep", lambda s: None)
         saida = tmp_path / "saida" / "datas-fim.json"
         assert lv.main(["descoberta", "--listas", str(listas), "--saida", str(saida)]) == 0
         assert pedidos == ["10214912", "8444427528276", "8555530894176"]
-        assert lv.carregar(saida) == {"10214912": "17/12/2026 18:00"}
+        assert lv.carregar(saida) == {"10214912": f"{DAQUI_A_2_DIAS} 18:00"}
 
     def test_bloqueio_sai_com_2_e_guarda_o_que_leu(self, listas, tmp_path, monkeypatch):
         def buscar(numero, timeout=30):
             if numero == "8444427528276":
                 return (403, "text/html", "Forbidden")
-            return (200, "text/html", PAGINA_COM_DATA)
+            return (200, "text/html", PAGINA_DATA_FUTURA)
 
         monkeypatch.setattr(lv, "buscar_pagina", buscar)
         monkeypatch.setattr(lv.time, "sleep", lambda s: None)
         saida = tmp_path / "datas-fim.json"
         assert lv.main(["descoberta", "--listas", str(listas), "--saida", str(saida)]) == 2
-        assert lv.carregar(saida) == {"10214912": "17/12/2026 18:00"}
+        assert lv.carregar(saida) == {"10214912": f"{DAQUI_A_2_DIAS} 18:00"}
 
     def test_sem_lista_sai_com_3(self, tmp_path):
         assert lv.main(["descoberta", "--listas", str(tmp_path), "--saida", str(tmp_path / "x.json")]) == 3
@@ -200,3 +203,108 @@ def test_robo_se_identifica_e_nao_finge_ser_navegador():
     assert lv.USER_AGENT.startswith("ReginaldoRossoBot/")
     for disfarce in ("Mozilla", "Chrome", "Safari", "AppleWebKit"):
         assert disfarce not in lv.USER_AGENT
+
+
+# --- leiloes SFI -----------------------------------------------------------
+
+PAGINA_LEILAO = """<html><body><h5>CIDADE</h5>
+<p>Valor de avalia&ccedil;&atilde;o: R$ 400.000,00<br>Valor m&iacute;nimo de venda 1&ordm; Leil&atilde;o: R$ 400.000,00<br>
+Valor mínimo de venda 2º Leilão: R$ 212.345,67</p>
+<span><i class="fa fa-gavel"></i>&nbsp;Leiloeiro(a): FULANO DE TAL</span>
+<span><i></i>&nbsp;Data do 1º Leilão - 24/02/2027 - 10h00</span><br>
+<span><i></i>&nbsp;Data do 2&ordm; Leil&atilde;o - <b>02/03/2027</b> - 10h00</span>
+<script>var x = "Data do 1º Leilão - 01/01/2001 - 10h00";</script></body></html>"""
+PRACAS = {"primeira": {"data": "24/02/2027", "hora": "10:00", "valor": 400000.0},
+          "segunda": {"data": "02/03/2027", "hora": "10:00", "valor": 212345.67}}
+
+
+class TestLeiloes:
+    def test_extrai_datas_e_valores(self):
+        assert lv.extrair_pracas(PAGINA_LEILAO) == PRACAS
+
+    def test_sem_data_ou_data_impossivel(self):
+        assert lv.extrair_pracas(PAGINA_VAZIA) is None
+        assert lv.extrair_pracas("Valor mínimo de venda 1º Leilão: R$ 10,00") is None
+        assert lv.extrair_pracas("Data do 1º Leilão - 32/13/2027") is None
+        assert lv.extrair_pracas("") is None
+
+    def test_le_so_leilao_sfi(self, listas):
+        assert lv.ler_leiloes(listas) == [("111", "RS")]
+
+    def test_fila_pula_fora_da_lista_e_lido_ha_pouco(self):
+        lista = [("1", "RS"), ("2", "RS"), ("3", "SC")]
+        pracas = {"2": {"lido_em": "15/12/2026"}, "3": {"lido_em": "01/12/2026"}}
+        assert lv.candidatos_leilao(["1", "1", "2", "3", "9"], lista, pracas, AGORA) == ["1", "3"]
+
+    def _rodar(self, respostas, pausas=None):
+        pedidos = []
+
+        def buscar(n):
+            pedidos.append(n)
+            return respostas[n]
+        novo, r = lv.rodar_leiloes(list(respostas), {}, AGORA, buscar=buscar,
+                                   dormir=(pausas if pausas is not None else []).append, log=lambda m: None)
+        return novo, r, pedidos
+
+    def test_guarda_o_que_leu_com_pausa_antes_de_cada_um(self):
+        pausas = []
+        novo, r, _ = self._rodar({"1": (200, "text/html", PAGINA_LEILAO), "2": (200, "text/html", PAGINA_VAZIA),
+                                  "3": (500, "text/html", "erro")}, pausas)
+        assert novo == {"1": {**PRACAS, "lido_em": "16/12/2026"}, "2": {"lido_em": "16/12/2026"}}
+        assert (r["com_data"], r["sem_dados"], pausas) == (1, 2, [5.0, 5.0, 5.0])
+
+    @pytest.mark.parametrize("resposta", [(403, "text/html", "x"), (429, "text/html", "x"),
+                                          (200, "text/html", PAGINA_CAPTCHA)])
+    def test_para_no_primeiro_bloqueio(self, resposta):
+        novo, r, pedidos = self._rodar({"1": (200, "text/html", PAGINA_LEILAO), "2": resposta,
+                                        "3": (200, "text/html", PAGINA_LEILAO)})
+        assert pedidos == ["1", "2"] and list(novo) == ["1"] and r["bloqueio"].startswith("2:")
+
+    def _main(self, listas, tmp_path, monkeypatch, buscar, *extra, fila=("111", "999")):
+        monkeypatch.setattr(lv, "buscar_pagina", buscar)
+        monkeypatch.setattr(lv.time, "sleep", lambda s: None)
+        saida = tmp_path / "s" / "datas-fim.json"
+        saida.parent.mkdir(exist_ok=True)
+        (saida.parent / lv.FILA_LEILOES).write_text(json.dumps({"numeros": list(fila)}), encoding="utf-8")
+        return lv.main(["descoberta", "--listas", str(listas), "--saida", str(saida), *extra]), saida
+
+    def test_descoberta_le_venda_online_e_depois_leiloes(self, listas, tmp_path, monkeypatch):
+        pedidos = []
+
+        def buscar(n, timeout=30):
+            pedidos.append(n)
+            return (200, "text/html", PAGINA_LEILAO if n == "111" else PAGINA_COM_DATA)
+        rc, saida = self._main(listas, tmp_path, monkeypatch, buscar)
+        assert rc == 0 and pedidos[-1] == "111" and len(pedidos) == 4
+        assert lv.carregar_pracas(saida)["111"]["segunda"] == PRACAS["segunda"]
+        # a reta final regrava datas_fim e nao pode apagar as pracas
+        assert lv.salvar(saida, {"1": "18/12/2026 18:00"}, AGORA) is True
+        assert "111" in lv.carregar_pracas(saida)
+
+    def test_limite_diario_e_dividido(self, listas, tmp_path, monkeypatch):
+        pedidos = []
+
+        def buscar(n, timeout=30):
+            pedidos.append(n)
+            return (200, "text/html", PAGINA_SEM_DATA)
+        self._main(listas, tmp_path, monkeypatch, buscar, "--max", "3")
+        assert "111" not in pedidos
+
+    def test_bloqueio_na_venda_online_nao_abre_leilao(self, listas, tmp_path, monkeypatch):
+        pedidos = []
+
+        def buscar(n, timeout=30):
+            pedidos.append(n)
+            return (403, "text/html", "Forbidden")
+        rc, _ = self._main(listas, tmp_path, monkeypatch, buscar)
+        assert rc == 2 and len(pedidos) == 1
+
+    def test_bloqueio_no_leilao_sai_com_2(self, listas, tmp_path, monkeypatch):
+        def buscar(n, timeout=30):
+            return (403, "text/html", "x") if n == "111" else (200, "text/html", PAGINA_DATA_FUTURA)
+        rc, saida = self._main(listas, tmp_path, monkeypatch, buscar)
+        assert rc == 2 and lv.carregar(saida)["10214912"] == f"{DAQUI_A_2_DIAS} 18:00"
+
+    def test_sem_fila_nada_muda(self, tmp_path):
+        assert lv.carregar_fila(tmp_path / "x.json") == []
+        assert lv.carregar_pracas(tmp_path / "x.json") == {}

@@ -316,6 +316,17 @@ return mapa;
 
 // rotulos amigaveis para os campos do banco
 function simNao(v){ return v===true?"Sim":(v===false?"Não":null); }
+// Dia (Brasilia) em que a lista oficial da Caixa foi aplicada pela ultima vez.
+// Toda pagina disponivel esta nessa lista, entao preco e modalidade valem para
+// esse dia - diferente de scraped_at, que e quando a ficha completa foi lida.
+let LISTA_CAIXA_EM = null;
+function diaBRT(d){ const x = d ? new Date(d) : null; return x && !isNaN(x) ? x.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : null; }
+function notaFicha(temDetalhe, listaEm, fichaEm){
+const conferido = listaEm ? "Preço e modalidade conferidos na lista oficial da Caixa em "+esc(listaEm)+". " : "";
+const fim = "Preparo seu <b>Relatório Confidencial</b> sem custo.";
+if (!temDetalhe) return '<div class="note">'+conferido+'Matrícula, FGTS, parcelamento, tributos/condomínio e valores de praça constam na ficha oficial da Caixa. Eu confiro tudo com você antes de qualquer lance - e preparo seu <b>Relatório Confidencial</b> sem custo.</div>';
+return '<div class="note">'+conferido+(listaEm ? "Os demais dados vêm da ficha oficial da Caixa" : "Informações extraídas da ficha oficial da Caixa")+(fichaEm ? " (lida em "+esc(fichaEm)+")" : "")+". Confirme sempre no edital antes de dar um lance. "+fim+'</div>';
+}
 function dataBR(d){ if(!d)return null; try{ const x=new Date(d); if(isNaN(x))return null; return x.toLocaleDateString("pt-BR"); }catch(_){return null;} }
 
 // Parseia data no formato 'DD/MM/YYYY' (manual, evita new Date(string) que inverte mes/dia)
@@ -960,7 +971,7 @@ if(i.avaliacao>0) mais.push(["Valor de avaliação", brl(i.avaliacao)]);
 if(areaTot) mais.push(["Área total", Math.round(areaTot)+" m2"]);
 if(areaPriv) mais.push(["Área útil/privativa", Math.round(areaPriv)+" m2"]);
 if(det.cidade||i.cidade) mais.push(["Localização", cap(det.cidade||i.cidade)+(bairro?" / "+bairro:"")+" / "+i.uf]);
-if(atualizado) mais.push(["Dados atualizados em", atualizado]);
+if(LISTA_CAIXA_EM || atualizado) mais.push([LISTA_CAIXA_EM ? "Preço conferido em" : "Dados atualizados em", LISTA_CAIXA_EM || atualizado]);
 const maisHTML = '<div class="mais"><h2>Mais sobre o imóvel</h2><div class="mais-grid">'+mais.map(m=>'<div><span>'+esc(m[0])+'</span><b>'+esc(m[1])+'</b></div>').join("")+'</div></div>';
 
 // ---- documentos ----
@@ -970,9 +981,7 @@ else docs.push(['<a class="doc" href="'+esc(fichaCaixa)+'" target="_blank" rel="
 const docsHTML = '<div class="docs"><h2>Documentos</h2><div class="docs-row">'+docs.join("")+'</div></div>';
 
 const temDetalhe = (fgts!=null||fin!=null||tributos||condominio||matriculaUrl||areaPriv);
-const notaHTML = temDetalhe
-? '<div class="note">Informações extraídas da ficha oficial da Caixa'+(atualizado?" (atualizado em "+esc(atualizado)+")":"")+'. Confirme sempre no edital antes de dar um lance. Preparo seu <b>Relatório Confidencial</b> sem custo.</div>'
-: '<div class="note">Matrícula, FGTS, parcelamento, tributos/condomínio e valores de praça constam na ficha oficial da Caixa. Eu confiro tudo com você antes de qualquer lance - e preparo seu <b>Relatório Confidencial</b> sem custo.</div>';
+const notaHTML = notaFicha(temDetalhe, LISTA_CAIXA_EM, atualizado);
 
 const ld = {
 "@context": "https://schema.org",
@@ -1431,6 +1440,37 @@ if(p && _quandoBRT(p.data, p.hora) > t) return p.data + (p.hora ? " "+p.hora : "
 }
 return null;
 }
+// Pracas dos leiloes SFI lidas pelo robo da VPS (lances-vps/datas-fim.json,
+// campo "pracas"). O arquivo vem de fora do GitHub: so passa o que estiver no
+// formato. Devolve { numero: { primeira, segunda } }, como parsePracas.
+function carregarPracasVps(caminho){
+let bruto;
+try { bruto = JSON.parse(fs.readFileSync(caminho, "utf8")).pracas; } catch (e) { return {}; }
+const out = {};
+for (const [id, p] of Object.entries(bruto && typeof bruto === "object" ? bruto : {})) {
+if (!/^\d{5,20}$/.test(id) || !p || typeof p !== "object") continue;
+const lim = s => {
+if (!s || typeof s !== "object" || !/^\d{2}\/\d{2}\/\d{4}$/.test(s.data) || !parseDateBR(s.data)) return null;
+const o = { data: s.data };
+if (/^([01]\d|2[0-3]):[0-5]\d$/.test(s.hora)) o.hora = s.hora;
+if (typeof s.valor === "number" && s.valor > 0) o.valor = s.valor;
+return o;
+};
+const primeira = lim(p.primeira), segunda = lim(p.segunda);
+if (primeira || segunda) out[id] = { primeira, segunda };
+}
+return out;
+}
+// Fica com as pracas do banco enquanto elas tiverem data por vir; senao, usa as da VPS.
+function escolherPracas(doBanco, daVps, agora){
+if (!daVps || dataFimPublicavel(null, doBanco, agora)) return doBanco || null;
+return dataFimPublicavel(null, daVps, agora) || !doBanco ? daVps : doBanco;
+}
+// Leiloes SFI no ar sem nenhuma data futura: fila que o robo da VPS le no dia seguinte.
+function leiloesSemData(imoveis, agora){
+return imoveis.filter(im => (im.status||"Disponivel")==="Disponivel" && /^leil[aã]o sfi/i.test(im.modalidade||"") &&
+!dataFimPublicavel(im._det && im._det.data_fim, im._det && im._det._pracas, agora)).map(im => String(im.id)).sort();
+}
 function separarPorSnapshot(lista, snap){
 const noCsv=[], fora=[];
 for(const i of lista) (estaNoSnapshotCsvOficial({uf:i.uf, id:String(i.numero_imovel).replace(/\D/g,"")}, snap) ? noCsv : fora).push(i);
@@ -1554,6 +1594,26 @@ console.log("Imoveis: "+imoveis.length+" | com ficha detalhada do banco: "+comDe
       }
     }
     console.log("Fora do CSV oficial da Caixa (viram encerrados): " + nForaSnapshot + (snapshotCsvOficial ? "" : " (snapshot ausente - sem filtro)"));
+  }
+  LISTA_CAIXA_EM = snapshotCsvOficial ? diaBRT(snapshotCsvOficial.atualizado) : null;
+
+  // ===== Datas dos leiloes SFI lidas pelo robo da VPS =====
+  {
+    const daVps = carregarPracasVps(path.join(__dirname, "lances-vps", "datas-fim.json"));
+    let nVps = 0;
+    for (const im of imoveis) {
+      const p = daVps[String(im.id)];
+      if (!p || !/leil/i.test(im.modalidade||"")) continue;
+      if (!im._det) im._det = {};
+      const escolhida = escolherPracas(im._det._pracas, p);
+      if (escolhida === p) nVps++;
+      im._det._pracas = escolhida;
+    }
+    const fila = leiloesSemData(imoveis);
+    const arqFila = path.join(__dirname, "lances-vps", "leiloes-sem-data.json");
+    fs.mkdirSync(path.dirname(arqFila), { recursive: true });
+    fs.writeFileSync(arqFila, JSON.stringify({ numeros: fila }, null, 1) + "\n");
+    console.log("Leiloes com data lida pela VPS: " + nVps + " | ainda sem data (fila do robo): " + fila.length);
   }
 
   // ===== Hubs de cidade: recalcula TOP 10 por volume + mantem fixas e ja existentes vivos =====
@@ -1823,4 +1883,4 @@ console.log("Geradas "+n+" paginas em /imovel/ ("+nDisp+" disponiveis, "+nEnc+" 
 
 // Exports para testes (tests/gerar-imoveis.test.js) - nao afeta a execucao
 // via `node gerar-imoveis.js` (guardada por require.main acima).
-module.exports = { gerarHubCidade, calcularHubCidades, hubSlugify, parsePracas, htmlPracasDetalhe, resolverFinanciamento, resolverFgts, detectarAVistaExclusivo, htmlPrazoDetalhe, htmlPrazoCard, diasAteEncerramento, quedaDePublicacaoSuspeita, resolverTextoDebito, estaNoSnapshotCsvOficial, carregarSnapshotCsvOficial, dataFimPublicavel, separarPorSnapshot };
+module.exports = { gerarHubCidade, calcularHubCidades, hubSlugify, parsePracas, htmlPracasDetalhe, resolverFinanciamento, resolverFgts, detectarAVistaExclusivo, htmlPrazoDetalhe, htmlPrazoCard, diasAteEncerramento, quedaDePublicacaoSuspeita, resolverTextoDebito, estaNoSnapshotCsvOficial, carregarSnapshotCsvOficial, dataFimPublicavel, separarPorSnapshot, carregarPracasVps, escolherPracas, leiloesSemData, notaFicha, diaBRT };
