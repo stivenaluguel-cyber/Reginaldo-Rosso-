@@ -60,6 +60,9 @@ MODALIDADE_LEILAO = "Leilão SFI"  # a lista traz "Leilão SFI - Edital Único"
 FILA_LEILOES = "leiloes-sem-data.json"
 # Ficha de leilao lida ha menos que isso nao e reaberta (ex.: veio sem data).
 RELER_LEILAO = timedelta(days=7)
+# As primeiras N fichas de leilao vieram todas sem data: a pagina deve ter
+# mudado de formato. Para e nao marca nenhuma como lida.
+LEILOES_SEM_DATA_PARA_PARAR = 10
 UFS = ("RS", "SC")
 JANELA_RETA_FINAL = timedelta(hours=4)
 GUARDAR_ENCERRADOS = timedelta(days=2)
@@ -290,7 +293,7 @@ def rodar_leiloes(alvo, pracas, agora, buscar, dormir=time.sleep, pausa=5.0, log
     """
     novo = dict(pracas)
     resumo = {"candidatos": len(alvo), "visitados": 0, "com_data": 0, "sem_dados": 0,
-              "erros": 0, "bloqueio": None}
+              "erros": 0, "bloqueio": None, "formato_estranho": False}
     erros_seguidos = 0
     for numero in alvo:
         dormir(pausa)  # inclusive antes do primeiro: vem logo depois da Venda Online
@@ -315,6 +318,10 @@ def rodar_leiloes(alvo, pracas, agora, buscar, dormir=time.sleep, pausa=5.0, log
         resumo["com_data" if achado else "sem_dados"] += 1
         if status == 200:  # erro do servidor nao conta como lido: tenta amanha
             novo[numero] = {**novo.get(numero, {}), **(achado or {}), "lido_em": agora.strftime("%d/%m/%Y")}
+        if not resumo["com_data"] and resumo["sem_dados"] >= LEILOES_SEM_DATA_PARA_PARAR:
+            resumo["formato_estranho"] = True
+            log(f"{resumo['sem_dados']} fichas de leilao seguidas sem data: a pagina mudou? Parando.")
+            return dict(pracas), resumo
     return novo, resumo
 
 

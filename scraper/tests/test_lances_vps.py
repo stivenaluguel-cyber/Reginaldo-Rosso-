@@ -260,6 +260,14 @@ class TestLeiloes:
                                         "3": (200, "text/html", PAGINA_LEILAO)})
         assert pedidos == ["1", "2"] and list(novo) == ["1"] and r["bloqueio"].startswith("2:")
 
+    def test_para_se_as_primeiras_10_vierem_sem_data(self):
+        vazia, cheia = (200, "text/html", PAGINA_VAZIA), (200, "text/html", PAGINA_LEILAO)
+        novo, r, pedidos = self._rodar({str(i): vazia for i in range(1, 30)})
+        assert len(pedidos) == 10 and novo == {} and r["formato_estranho"]
+        # com uma data achada antes, ficha sem data e normal: segue ate o fim
+        novo, r, pedidos = self._rodar({"0": cheia, **{str(i): vazia for i in range(1, 30)}})
+        assert len(pedidos) == 30 and len(novo) == 30 and not r["formato_estranho"]
+
     def _main(self, listas, tmp_path, monkeypatch, buscar, *extra, fila=("111", "999")):
         monkeypatch.setattr(lv, "buscar_pagina", buscar)
         monkeypatch.setattr(lv.time, "sleep", lambda s: None)
