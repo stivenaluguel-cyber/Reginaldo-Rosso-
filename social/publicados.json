@@ -1054,5 +1054,13 @@
   "cidade": "PRESIDENTE GETULIO",
   "desconto": 38,
   "com_foto": false
+ },
+ {
+  "data": "2027-01-02",
+  "uf": "RS",
+  "id": "8444426570929",
+  "cidade": "SAPUCAIA DO SUL",
+  "desconto": 49,
+  "com_foto": false
  }
 ]
